@@ -220,7 +220,9 @@
 							"smee",
 							"smoo",
 							"smull",
-							"smelly"
+							"smelly",
+							"flambal",
+							"prisbal"
 						],
 						"name": "Sprout-4",
 						"orig": {
@@ -3531,9 +3533,27 @@
 							"sliming",
 							"friming",
 							"wabering",
-							"budding"
+							"budding",
+							"smoo",
+							"smee",
+							"smull",
+							"dumbird",
+							"smella"
 						],
-						"name": "Dino-2"
+						"name": "Dino-2",
+						"orig": {
+							"boss": "tobiak",
+							"enemies": [
+								"tobiak",
+								"minogullet",
+								"sliming",
+								"friming",
+								"wabering",
+								"budding"
+							],
+							"drops": []
+						},
+						"waves": 4
 					},
 					{
 						"boss": "tobiak",
@@ -3543,9 +3563,27 @@
 							"sliming",
 							"friming",
 							"wabering",
-							"budding"
+							"budding",
+							"smulling",
+							"smoovie",
+							"smish",
+							"smoo",
+							"smelly",
+							"smella"
 						],
-						"name": "Dino-3"
+						"name": "Dino-3",
+						"orig": {
+							"boss": "tobiak",
+							"enemies": [
+								"tobiak",
+								"minothring",
+								"sliming",
+								"friming",
+								"wabering",
+								"budding"
+							],
+							"drops": []
+						}
 					},
 					{
 						"boss": "tobiak",
@@ -3998,7 +4036,8 @@
 							"smull",
 							"smelly",
 							"smoovie",
-							"smella"
+							"smella",
+							"reditula"
 						],
 						"name": "Dino-1",
 						"orig": {
@@ -4284,7 +4323,8 @@
 							"tramix",
 							"surakan",
 							"toriz",
-							"ibismash"
+							"ibismash",
+							"grass_kong"
 						],
 						"name": "Dino-14",
 						"orig": {

@@ -52,7 +52,7 @@ fix("boneyard_island", "normal", 13, boss="trean")
 fix("dino_gorge", "normal", 12, boss="jadefang")
 fix("dino_gorge", "normal", 14, boss="rubyfang")
 fix("sky_island", "hell", 4, boss="unacorn")
-fix("dino_gorge", "normal", 2, waves=4)
+fix("dino_gorge", "normal,hard", 2, waves=4)
 fix("robo_island", "hard", [13, 14], waves=4)
 fix("sprout_island", "hell", 1, add=["firbal"])
 fix("lake_island", "normal", 5, add=["o_fruit"])
@@ -157,16 +157,19 @@ for (island, diff, stage), adds in {
     ("dino_gorge", "hard", 14): ["redmula"], ("dino_gorge", "hell", 3): ["dera", "smoovie", "derakon", "nadri"],
     ("dino_gorge", "hell", 4): ["twirly", "smoo", "smoovie"], ("dino_gorge", "hell", 6): ["beetort"],
     ("dino_gorge", "hell", 7): ["pragon", "cetrop"], ("dino_gorge", "hell", 9): ["yakkadin"],
-    ("dino_gorge", "normal", 1): ["smoovie", "smella"], ("dino_gorge", "normal", 3): ["smoo"],
+    ("dino_gorge", "normal", 1): ["smoovie", "smella", "reditula"], ("dino_gorge", "normal", 3): ["smoo"],
     ("dino_gorge", "normal", 4): ["smee", "smoo", "smoovie", "smelly", "smull", "smella", "smish"],
     ("dino_gorge", "normal", 10): ["ferdog"], ("dino_gorge", "normal", 11): ["marshowl", "ibismash"],
-    ("dino_gorge", "normal", 14): ["surakan", "toriz", "ibismash"],
+    ("dino_gorge", "normal", 14): ["surakan", "toriz", "ibismash", "grass_kong"],
     ("moonlight_desert", "hard", 8): ["spike_bonk"], ("moonlight_desert", "hard", 9): ["dawnspook"],
     ("moonlight_desert", "hell", 6): ["antlar", "greenspook"], ("moonlight_desert", "normal", 4): ["crabterror"],
     ("robo_island", "hard", 1): ["li_l_drip"], ("robo_island", "hard", 14): ["king_flame"],
     ("robo_island", "hell", 12): ["picore"], ("sky_island", "hard", 3): ["glacion", "soosoo"],
     ("sky_island", "hard", 6): ["stoneheart", "wamia"], ("sky_island", "hard", 7): ["doorbot_v2"],
     ("sky_island", "hard", 8): ["icikel"],
+    ("dino_gorge", "hard", 2): ["smoo", "smee", "smull", "dumbird", "smella"],
+    ("dino_gorge", "hard", 3): ["smulling", "smoovie", "smish", "smoo", "smelly", "smella"],
+    ("sprout_island", "hell", 4): ["flambal", "prisbal"],
 }.items():
     fix(island, diff, stage, add=adds)
 
