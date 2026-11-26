@@ -33660,10 +33660,10 @@
 		"location": "Dino-11 as Glinthide",
 		"material": false,
 		"name": "Glintfang",
-		"passive": "Increases Normal Monster's Critical Hit by 30",
+		"passive": "Increases Normal Monster's Critical Hit by 30%",
 		"passive_effect": {
 			"element": "normal",
-			"flat": 30.0,
+			"pct": 0.3,
 			"stat": "crit"
 		},
 		"quote": "Stop hoping and DO IT!",

@@ -550,7 +550,7 @@ func _fill_evolution(t: Dictionary) -> void:
 		var ev := Save.can_evolve(uid)
 		ok = ev.ok
 		cost = 0 if Save.dev("dev_free_evolve") else DB.evolve_cost(t.id)
-		lay.text("ID_probabilityText", "Touch and Select me (all)" if mat.is_empty() else ("All materials need [+5] & [Lv.30], too" if not ok else "I can evolve"))
+		lay.text("ID_probabilityText", String(ev.reason) if ev.get("team", false) else "Touch and Select me (all)" if mat.is_empty() else ("All materials need [+5] & [Lv.30], too" if not ok else "I can evolve"))
 	else:
 		var p := Save.fusion_preview(uid, mat_uid) if mat_uid >= 0 else {"ok": false, "reason": "Pick a partner"}
 		ok = p.ok

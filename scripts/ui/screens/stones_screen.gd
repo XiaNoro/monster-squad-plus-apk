@@ -6,6 +6,7 @@ const TYPE_TINT := {"bravery": Color("ff6a4a"), "windfury": Color("9cf06a"), "th
 	"vitality": Color("ff9a9a"), "steel": Color("b8c8d8"), "blessed": Color("7affc8"), "time": Color("8ab8ff"), "clarity": Color("6ae8ff"), "spirit": Color("c88aff")}
 const SORTS := ["Rank", "Type", "Recent"]
 const RANK_FILTERS := ["ALL", "E", "D", "C", "B", "A", "S", "S+"]
+const SHORT_STATS := {"speed": "Speed", "crit": "Crit", "crit_dmg": "Crit Dmg", "cooldown": "Cooldown", "mp_regen": "MP Rec"}
 const STAT_ROWS := [["hp", "ID_textHp2", "ID_textHp2_1"], ["atk", "ID_textAp2", "ID_textAp2_1"], ["def", "ID_textDp2", "ID_textDp2_1"], ["rec", "ID_textRe2", "ID_textRe2_1"], ["max_mp", "ID_textMana2", "ID_textMana2_1"]]
 const LIST_CUT := 58.0
 const CRAFT_SELL_SCALE := 0.8
@@ -536,25 +537,72 @@ func _refresh_equip() -> void:
 	var extra := []
 	for k in preview:
 		if not k in ["hp", "atk", "def", "rec", "max_mp"] and float(preview[k]) != 0.0:
-			extra.append("%s %s%d%%" % [MagicStones.STAT_NAMES[k], "-" if k == "cooldown" else "+", roundi(float(preview[k]) * 100.0)])
-	lay.text("ID_textMana_2", ", ".join(extra) if not extra.is_empty() else "")
-	(lay.node("ID_textMana_2") as Label).clip_text = true
+			extra.append([k, "%s%d%%" % ["-" if k == "cooldown" else "+", roundi(float(preview[k]) * 100.0)]])
+	_fit_effects(lay.node("ID_textMana_2") as Label, extra)
 	var lines := []
 	for i in slots:
-		var s := Save.stone_in_slot(m, i)
+		var s := st_sel if i == _slot and not st_sel.is_empty() else Save.stone_in_slot(m, i)
 		if not s.is_empty():
 			lines.append("- " + MagicStones.label(s) + ": " + MagicStones.describe(s))
 	if lines.is_empty():
 		lines.append("- Select a slot, then a stone from the list.")
-	for k in 3:
-		var l := _brown(lay.text("ID_ef%dText_1" % (k + 1), String(lines[k]) if k < lines.size() else ""), 15)
-		l.clip_text = true
-		l.size.x = 320
 	var slot_stone := Save.stone_in_slot(m, _slot)
 	lay.show("ID_btnRemove", not slot_stone.is_empty())
+	for k in 3:
+		var l := _brown(lay.text("ID_ef%dText_1" % (k + 1), String(lines[k]) if k < lines.size() else ""), 15)
+		var w := 316.0 if not slot_stone.is_empty() else 400.0
+		if l.get_theme_font("font").get_string_size(l.text, HORIZONTAL_ALIGNMENT_LEFT, -1, 13).x > w:
+			for k2 in SHORT_STATS:
+				l.text = l.text.replace(MagicStones.STAT_NAMES[k2], SHORT_STATS[k2])
+		UI.fit_text(l, 15, 10, w)
+		l.autowrap_mode = TextServer.AUTOWRAP_OFF
+		l.clip_text = true
+		l.size.x = w
 	var cost: int = MagicStones.EQUIP_COST[int(st_sel.rank)] if not st_sel.is_empty() else 0
 	lay.text("ID_goldText", Screen._thousands(cost))
 	lay.node("ID_btnEquip").modulate = Color.WHITE if not st_sel.is_empty() else Color(0.55, 0.55, 0.55)
+
+
+func _fit_effects(fx: Label, extra: Array) -> void:
+	if not fx.has_meta("base_y"):
+		fx.set_meta("base_y", fx.position.y)
+	fx.clip_text = false
+	fx.autowrap_mode = TextServer.AUTOWRAP_OFF
+	fx.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	var font := fx.get_theme_font("font")
+	var width := 210.0
+	var rows := []
+	var fs := 19
+	for names in [MagicStones.STAT_NAMES, SHORT_STATS]:
+		var parts := extra.map(func(e): return "%s %s" % [names[e[0]], e[1]])
+		fs = 19
+		while fs >= 11:
+			rows = _wrap(parts, font, fs, width)
+			if rows.size() <= 1 or (rows.size() == 2 and fs <= 14):
+				break
+			fs -= 1
+		if rows.size() <= 2 and fs >= 11:
+			break
+	fx.text = "\n".join(rows)
+	fx.add_theme_font_size_override("font_size", fs)
+	fx.add_theme_constant_override("line_spacing", roundi(fs + 1 - font.get_height(fs)) if rows.size() > 1 else 0)
+	fx.size.y = 24.0
+	fx.position.y = float(fx.get_meta("base_y")) + 12.0 - fx.get_minimum_size().y / 2.0 - (2.0 if rows.size() > 1 else 0.0)
+
+
+static func _wrap(parts: Array, font: Font, fs: int, width: float) -> Array:
+	var rows := []
+	var cur := ""
+	for p in parts:
+		var next: String = p if cur == "" else cur + ", " + p
+		if cur != "" and font.get_string_size(next, HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x > width:
+			rows.append(cur)
+			cur = p
+		else:
+			cur = next
+	if cur != "":
+		rows.append(cur)
+	return rows
 
 
 func _pressed(e: InputEvent) -> bool:

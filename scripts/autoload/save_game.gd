@@ -33,8 +33,8 @@ func load_game() -> void:
 			reset()
 			for k in parsed:
 				data[k] = parsed[k]
-			data.team = _uids(data.team)
-			data.teams = data.teams.map(_uids)
+			data.team = _unique_ids(_uids(data.team))
+			data.teams = data.teams.map(func(t): return _unique_ids(_uids(t)))
 			while data.teams.size() < TEAM_PRESETS:
 				data.teams.append([])
 			if data.league.has("team"):
@@ -535,6 +535,8 @@ func can_evolve(uid: int) -> Dictionary:
 	var def := DB.monster(m.id)
 	if def.evolves_into == "":
 		return {"ok": false, "reason": "Final form"}
+	if _team_has_other(uid, def.evolves_into):
+		return {"ok": false, "team": true, "reason": "%s is already in a team with it" % DB.monster(def.evolves_into).get("name", def.evolves_into)}
 	if dev("dev_free_evolve"):
 		return {"ok": true}
 	if not is_maxed(m):
@@ -546,6 +548,24 @@ func can_evolve(uid: int) -> Dictionary:
 	if int(data.gold) < DB.evolve_cost(m.id):
 		return {"ok": false, "reason": "Needs %d gold" % DB.evolve_cost(m.id)}
 	return {"ok": true}
+
+
+func _team_has_other(uid: int, id: String) -> bool:
+	for t in [data.team] + data.teams:
+		if t.any(func(u): return int(u) == uid) and t.any(func(u): return int(u) != uid and get_owned(int(u)).get("id", "") == id):
+			return true
+	return false
+
+
+func _unique_ids(uids: Array) -> Array:
+	var seen := {}
+	var out := []
+	for u in uids:
+		var id: String = get_owned(int(u)).get("id", "")
+		if not seen.has(id):
+			seen[id] = true
+			out.append(u)
+	return out
 
 
 func evolve_materials(uid: int) -> Array:

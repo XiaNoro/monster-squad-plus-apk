@@ -146,6 +146,7 @@ func _progress_page() -> Control:
 	var p := _page()
 	var prog := _section(p, "Story & Tutorial")
 	_btn(prog, "Unlock all islands", _unlock_islands, "orange", 230)
+	_btn(prog, "Unlock all Sky Tower floors", _unlock_tower, "orange", 320)
 	_btn(prog, "Skip tutorial", _tut.bind(false), "blue")
 	_btn(prog, "Replay tutorial", _tut.bind(true), "blue")
 	var ev := _section(p, "Events")
@@ -442,6 +443,11 @@ func _unlock_islands() -> void:
 			p[d] = island.difficulties[d].stages.size()
 		Save.data.progress[island.id] = p
 	_saved("All story islands cleared")
+
+
+func _unlock_tower() -> void:
+	Save.mark_floor_cleared(SkyTower.FLOORS)
+	_saved("All %d Sky Tower floors unlocked" % SkyTower.FLOORS)
 
 
 func _saved(msg: String) -> void:

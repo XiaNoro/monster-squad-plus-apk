@@ -25,6 +25,7 @@ const HIGHLIGHT_SCALE := Vector2(1.333, 1.212)
 const MYSTERY_SIZE := 50
 const MYSTERY_MIX := {5: 5, 4: 15, 3: 25}
 const MYSTERY_RESET_GOLD := 100
+const MYSTERY_RESET_MAX := 30000
 const MYSTERY_FREE_RESET := 30
 const MB_BREATHE := 0.015
 const MB_SWAY := 0.01
@@ -628,7 +629,7 @@ func _reset_cost() -> int:
 	var st := _box_state()
 	if Array(st.opened).size() >= MYSTERY_FREE_RESET:
 		return 0
-	return MYSTERY_RESET_GOLD * int(pow(2, int(st.get("resets", 0))))
+	return mini(MYSTERY_RESET_MAX, MYSTERY_RESET_GOLD * int(pow(2, mini(int(st.get("resets", 0)), 20))))
 
 
 static func _on_stair(b: Control, id: String, grow := Vector2(1.0, 0.72)) -> void:

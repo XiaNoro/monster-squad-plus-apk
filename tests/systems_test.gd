@@ -24,6 +24,26 @@ func _ready() -> void:
 		total += DB.exp_to_next(l, 6)
 	check(total == 4754, "6★ total to Lv30 = 4754 (got %d)" % total)
 
+	print("passives")
+	var flat_pct := []
+	for id in DB.monsters:
+		var pe: Dictionary = DB.monsters[id].get("passive_effect", {})
+		if pe.has("flat") and String(pe.get("stat", "")) in ["crit", "crit_dmg", "mp_regen", "speed"]:
+			flat_pct.append(id)
+	check(flat_pct.is_empty(), "no flat crit/speed/mp-regen passives %s" % [flat_pct])
+	check(is_equal_approx(float(DB.monster("glintfang").passive_effect.get("pct", 0.0)), 0.3), "Glintfang Normal crit +30%")
+
+	print("sky tower bought drops")
+	var bad_floors := []
+	for f in range(1, SkyTower.FLOORS + 1):
+		var normal := SkyTower.possible_drops(f)
+		var bought := SkyTower.possible_drops(f, true)
+		var types := normal.map(func(s): return s.type)
+		var best: int = normal.map(func(s): return int(s.rank)).max()
+		if bought[1] != normal[normal.size() - 1] or int(bought[0].rank) >= best or not types.has(bought[0].type):
+			bad_floors.append(f)
+	check(bad_floors.is_empty(), "bought ticket list is the floor's own list, one rank lower %s" % [bad_floors])
+
 	print("boost")
 	var t := Save.add_monster("balrog", 30)
 	check(DB.boost_chance("balrog", "balrog") == 1.0, "same rank 100%")
@@ -73,6 +93,20 @@ func _ready() -> void:
 	var gold_before := int(Save.data.gold)
 	var er := Save.evolve(int(evo.uid))
 	check(er.ok and int(Save.data.gold) == gold_before, "evolved without gold (%s)" % er.get("into", er.get("reason", "")))
+
+	print("no duplicate by evolving in a team")
+	var low_evo := Save.add_monster("firepaw", 30)
+	low_evo.boost = 5
+	var mat2 := Save.add_monster("rubi", 30)
+	mat2.boost = 5
+	var saved_team: Array = Save.data.team.duplicate()
+	Save.data.team = [int(low_evo.uid), int(evo.uid)]
+	check(not Save.can_evolve(int(low_evo.uid)).ok and Save.get_owned(int(low_evo.uid)).id == "firepaw", "blocked while %s is in the team" % evo.id)
+	Save.data.team = [int(low_evo.uid)]
+	check(Save.can_evolve(int(low_evo.uid)).ok, "allowed once the other is out")
+	Save.data.team = saved_team
+	Save.remove_monster(int(low_evo.uid))
+	Save.remove_monster(int(mat2.uid))
 
 	print("missions & attendance")
 	var m: Dictionary = Missions.DAILY[0]

@@ -334,7 +334,7 @@ func sprite_paths(id: String) -> Array:
 	return [cut] if ResourceLoader.exists(cut) else [portrait_path(id)]
 
 
-const FACES_LEFT := ["imuki", "blue_dragongod"]
+const FACES_LEFT := ["imuki", "blue_dragongod", "burn_bot", "blaze_bot", "frost_bot", "freeze_bot", "seed_bot", "sap_bot", "jag_bot", "smash_bot"]
 
 
 func battle_sprite(id: String) -> Texture2D:

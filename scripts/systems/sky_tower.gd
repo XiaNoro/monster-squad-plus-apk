@@ -113,21 +113,20 @@ static func floor_quest(floor: int) -> Dictionary:
 
 static func possible_drops(floor: int, bought: bool = false) -> Array:
 	var info := known(floor)
-	if info.has("drops") and not bought:
-		var out := []
+	var out := []
+	if info.has("drops"):
 		for d in info.drops:
 			out.append({"type": String(d[0]), "rank": MagicStones.RANKS.find(String(d[1])), "variant": int(d[2])})
+	else:
+		var pair := pair_for(floor)
+		var ranks := drop_ranks(floor)
+		var variant := 3 - ((floor - 1) / 5) % 3
+		out = [{"type": pair[0], "rank": ranks.y, "variant": variant}, {"type": pair[1], "rank": ranks.y, "variant": variant}, {"type": pair[0], "rank": ranks.x, "variant": 0 if ranks.x < MagicStones.B else variant}]
+	if not bought:
 		return out
-	var pair := pair_for(floor)
-	var ranks := drop_ranks(floor)
-	var variant := 3 - ((floor - 1) / 5) % 3
-	var rare := {"type": pair[0], "rank": ranks.y, "variant": variant}
-	var rare2 := {"type": pair[1], "rank": ranks.y, "variant": variant}
-	var common := {"type": pair[0], "rank": ranks.x, "variant": 0 if ranks.x < MagicStones.B else variant}
-	if bought:
-		var lower := maxi(0, ranks.y - 1)
-		return [{"type": pair[1], "rank": lower, "variant": variant if lower >= MagicStones.B else 0}, common]
-	return [rare, rare2, common]
+	var rare: Dictionary = out[out.size() - 2]
+	var lower := maxi(0, int(rare.rank) - 1)
+	return [{"type": rare.type, "rank": lower, "variant": int(rare.variant) if lower >= MagicStones.B else 0}, out[out.size() - 1]]
 
 
 static func roll_stones(floor: int, rng: RandomNumberGenerator, bought: bool = false) -> Array:

@@ -108,6 +108,8 @@ func _build_monster(title: String, p: Dictionary, images: Dictionary) -> Diction
 	if p.has("stathp50"):
 		m["stats_50"] = {"hp": _int(p.get("stathp50", "0")), "atk": _int(p.get("statatk50", "0")), "def": _int(p.get("statdef50", "0")), "rec": _int(p.get("statrec50", "0"))}
 	m["passive_effect"] = _parse_passive(m.passive)
+	if m.passive_effect.has("pct") and m.passive.ends_with(" by %d" % roundi(m.passive_effect.pct * 100.0)):
+		m.passive += "%"
 
 	var skills: Array = []
 	for i in range(1, 5):
@@ -352,7 +354,7 @@ func _parse_passive(text: String) -> Dictionary:
 		scope = "leader" if t.contains("leader") else "all"
 	var stat := _stat_key(r.get_string(2))
 	# "Increases leader's HP by 300" is a flat bonus; everything else is a percentage.
-	if r.get_string(4) == "":
+	if r.get_string(4) == "" and not stat in ["crit", "crit_dmg", "mp_regen", "speed"]:
 		return {"element": scope, "stat": stat, "flat": float(r.get_string(3))}
 	return {"element": scope, "stat": stat, "pct": float(r.get_string(3)) / 100.0}
 
