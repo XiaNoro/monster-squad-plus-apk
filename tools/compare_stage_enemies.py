@@ -11,7 +11,7 @@ import numpy as np
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SCAN = os.path.join(ROOT, "research", "videos", "stage_scan")
-STAGES_PER_QUEST = [2, 3, 4, 4, 4, 5, 5, 4]
+STAGES_PER_QUEST = [2, 3, 4, 4, 4, 5, 4, 4]
 SURE_Z = 6.5
 
 monsters = json.load(open(os.path.join(ROOT, "data", "monsters.json"), encoding="utf-8"))

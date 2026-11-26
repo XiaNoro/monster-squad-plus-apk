@@ -4437,9 +4437,24 @@
 							"king_drip",
 							"frost_bot",
 							"sir_flame",
-							"sir_drip"
+							"sir_drip",
+							"sir_clip",
+							"burn_bot",
+							"precore"
 						],
-						"name": "Robo-7"
+						"name": "Robo-7",
+						"orig": {
+							"boss": "picore",
+							"enemies": [
+								"picore",
+								"king_flame",
+								"king_drip",
+								"frost_bot",
+								"sir_flame",
+								"sir_drip"
+							],
+							"drops": []
+						}
 					},
 					{
 						"boss": "toriz",

@@ -170,6 +170,7 @@ for (island, diff, stage), adds in {
     ("dino_gorge", "hard", 2): ["smoo", "smee", "smull", "dumbird", "smella"],
     ("dino_gorge", "hard", 3): ["smulling", "smoovie", "smish", "smoo", "smelly", "smella"],
     ("sprout_island", "hell", 4): ["flambal", "prisbal"],
+    ("robo_island", "hard", 7): ["sir_clip", "burn_bot", "precore"],
 }.items():
     fix(island, diff, stage, add=adds)
 

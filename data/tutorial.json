@@ -1066,6 +1066,10 @@
 		"sprout_island:normal:5": {
 			"say": "ulmigrand",
 			"text": "It really was a regular seed...\nWhy are you even here?"
+		},
+		"robo_island:hard:6": {
+			"say": "precore",
+			"text": "The soldiers had too much down time!\nHow could they fall to you?"
 		}
 	},
 	"monster_lines": {

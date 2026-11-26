@@ -1,7 +1,7 @@
 class_name StageBuilder
 extends RefCounted
 
-const STAGES_PER_QUEST := [2, 3, 4, 4, 4, 5, 5, 4]
+const STAGES_PER_QUEST := [2, 3, 4, 4, 4, 5, 4, 4]
 const SPECIAL_STAGES := 3
 const DIFF_LEVEL_BONUS := {"normal": 0, "hard": 6, "hell": 12}
 const DIFF_REWARD_MULT := {"normal": 1.0, "hard": 1.85, "hell": 2.7}

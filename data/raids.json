@@ -505,11 +505,11 @@
                     "finosaur"
                 ],
                 [
+                    "fire_sprite",
                     "furion",
                     "furion",
-                    "furion",
-                    "finosaur",
-                    "finosaur"
+                    "lil_flame",
+                    "lil_flame"
                 ],
                 [
                     "flame_sprite"
@@ -528,7 +528,7 @@
                 "fire_sprite",
                 "flame_sprite"
             ],
-            "source": "Wiki rooms 1-6 and drops; rooms 7-12 and bosses 8/12 follow the other raids pattern (estimate). Rooms 3/4 confirmed in iBtH_TGXbrU."
+            "source": "Wiki rooms 1-6 and drops; rooms 7-10 follow the other raids pattern (estimate). Rooms 3/4 confirmed in iBtH_TGXbrU; room 11 (Fire Sprite, 2 Furion, 2 Lil Flame), boss room 12 Flame Sprite and boss rooms 4/8/12 from res9WCzra4g."
         },
         {
             "id": "nature_spirits_forest",
