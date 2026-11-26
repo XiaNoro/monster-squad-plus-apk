@@ -467,7 +467,7 @@ func _cast(caster: BattleUnit, skill: Dictionary, source: String) -> void:
 			"damage":
 				last_damage_targets = targets
 				for t in targets:
-					_deal_damage(caster, t, float(e.mult), "skill")
+					_deal_damage(caster, t, float(e.mult), "skill", bool(e.get("crit", false)))
 			"heal":
 				for t in targets:
 					_heal(caster, t, float(e.mult), "skill")
@@ -479,6 +479,8 @@ func _cast(caster: BattleUnit, skill: Dictionary, source: String) -> void:
 					t.shield_time = float(e.duration)
 					_emit({"kind": "status", "unit": t, "status": "shield"})
 			"buff":
+				if _rng.randf() > float(e.get("chance", 1.0)):
+					continue
 				for t in targets:
 					_add_status(t, {"type": "buff", "stat": e.stat, "pct": float(e.pct), "time": float(e.duration)})
 			"debuff", "stun", "silence", "dot", "time_bomb":
@@ -487,6 +489,8 @@ func _cast(caster: BattleUnit, skill: Dictionary, source: String) -> void:
 					_apply_negative(caster, t, e)
 			"dispel":
 				for t in targets:
+					if _rng.randf() > float(e.get("chance", 1.0)):
+						continue
 					t.statuses = t.statuses.filter(func(s): return s.type != "buff" and s.type != "reflect" and s.type != "immune")
 					t.shield = 0.0
 			"cleanse":
@@ -501,7 +505,8 @@ func _cast(caster: BattleUnit, skill: Dictionary, source: String) -> void:
 					_add_status(t, {"type": "immune", "time": float(e.duration)})
 			"shield_break":
 				for t in targets:
-					t.shield = 0.0
+					if _rng.randf() <= float(e.get("chance", 1.0)):
+						t.shield = 0.0
 			"revive":
 				var fallen := _fallen(caster.side)
 				if not fallen.is_empty():
@@ -532,16 +537,16 @@ func _apply_negative(caster: BattleUnit, t: BattleUnit, e: Dictionary) -> void:
 		"silence":
 			_add_status(t, {"type": "silence", "time": float(e.duration)})
 		"dot":
-			_add_status(t, {"type": "dot", "kind": e.kind, "stage": int(e.stage), "power": caster.stat("atk"), "time": float(e.duration)})
+			_add_status(t, {"type": "dot", "kind": e.kind, "stage": int(e.stage), "tick": float(e.get("tick", 0.0)), "power": caster.stat("atk"), "time": float(e.duration)})
 		"time_bomb":
 			_add_status(t, {"type": "time_bomb", "damage": float(e.damage), "time": float(e.delay)})
 
 
-func _deal_damage(attacker: BattleUnit, target: BattleUnit, mult: float, source: String) -> float:
+func _deal_damage(attacker: BattleUnit, target: BattleUnit, mult: float, source: String, sure_crit := false) -> float:
 	if not target.alive():
 		return 0.0
 	var raw := attacker.stat("atk") * mult * DB.element_mult(attacker.element, target.element)
-	var crit := (pvp or attacker.side == BattleUnit.PLAYER) and _rng.randf() < attacker.stat("crit")
+	var crit := sure_crit or ((pvp or attacker.side == BattleUnit.PLAYER) and _rng.randf() < attacker.stat("crit"))
 	if crit:
 		raw *= 1.0 + attacker.stat("crit_dmg")
 	var def := maxf(0.0, target.stat("def"))
@@ -629,7 +634,7 @@ func _tick_dots(u: BattleUnit) -> void:
 	for s in u.statuses:
 		if s.type != "dot":
 			continue
-		var dmg := float(s.power) * DOT_PER_STAGE * float(s.stage)
+		var dmg := float(s.power) * (float(s.tick) if float(s.get("tick", 0.0)) > 0.0 else DOT_PER_STAGE * float(s.stage))
 		if s.kind == "poison":
 			dmg = maxf(dmg, u.max_hp * POISON_PER_STAGE * float(s.stage))
 		u.hp = maxf(0.0, u.hp - dmg)

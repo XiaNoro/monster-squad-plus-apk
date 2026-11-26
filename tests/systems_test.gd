@@ -33,6 +33,32 @@ func _ready() -> void:
 	check(flat_pct.is_empty(), "no flat crit/speed/mp-regen passives %s" % [flat_pct])
 	check(is_equal_approx(float(DB.monster("glintfang").passive_effect.get("pct", 0.0)), 0.3), "Glintfang Normal crit +30%")
 
+	print("skill numbers")
+	var pct_re := RegEx.create_from_string("(\\d+)%")
+	var crit_re := RegEx.create_from_string("\\(?100%\\s*crit\\w*\\s*\\w*\\)?")
+	var off := []
+	var checked := 0
+	for id in DB.monsters:
+		var m: Dictionary = DB.monsters[id]
+		var skills: Array = m.get("skills", []).duplicate()
+		if m.has("support_skill"):
+			skills.append(m.support_skill)
+		for s in skills:
+			var desc := String(s.get("description", "")).to_lower()
+			if "[" in desc or "shield" in desc:
+				continue
+			checked += 1
+			var vals := {}
+			for e in s.get("effects", []):
+				for f in ["mult", "pct", "chance", "tick"]:
+					if e.has(f):
+						vals[roundi(float(e[f]) * 100.0)] = true
+			for r in pct_re.search_all(crit_re.sub(desc, "", true)):
+				if not vals.has(int(r.get_string(1))):
+					off.append("%s/%s" % [id, s.get("name", "")])
+					break
+	check(off.is_empty() and checked > 1000, "every percentage in %d skill descriptions is in its effects %s" % [checked, off.slice(0, 8)])
+
 	print("sky tower bought drops")
 	var bad_floors := []
 	for f in range(1, SkyTower.FLOORS + 1):

@@ -621,7 +621,7 @@
 			"description": "Heals most hurt ally for 250% REC",
 			"effects": [
 				{
-					"mult": 1.5,
+					"mult": 2.5,
 					"target": "most_hurt",
 					"type": "heal"
 				}
@@ -719,10 +719,11 @@
 						"type": "damage"
 					},
 					{
-						"duration": 10.0,
+						"duration": 3.0,
 						"kind": "poison",
 						"stage": 2,
 						"target": "all_enemies",
+						"tick": 1.0,
 						"type": "dot"
 					}
 				],
@@ -761,10 +762,11 @@
 					"type": "damage"
 				},
 				{
-					"duration": 10.0,
+					"duration": 3.0,
 					"kind": "poison",
 					"stage": 2,
 					"target": "all_enemies",
+					"tick": 1.0,
 					"type": "dot"
 				}
 			],
@@ -897,10 +899,11 @@
 					"type": "damage"
 				},
 				{
-					"duration": 10.0,
+					"duration": 3.0,
 					"kind": "poison",
 					"stage": 1,
 					"target": "all_enemies",
+					"tick": 0.75,
 					"type": "dot"
 				}
 			],
@@ -2609,6 +2612,7 @@
 						"kind": "freeze",
 						"stage": 5,
 						"target": "enemy",
+						"tick": 1.25,
 						"type": "dot"
 					}
 				],
@@ -2651,6 +2655,7 @@
 					"kind": "freeze",
 					"stage": 5,
 					"target": "enemy",
+					"tick": 1.25,
 					"type": "dot"
 				}
 			],
@@ -3276,6 +3281,7 @@
 				"description": "Attacks one enemy with 250% ATK (100% Critical Chance)",
 				"effects": [
 					{
+						"crit": true,
 						"mult": 2.5,
 						"target": "enemy",
 						"type": "damage"
@@ -3311,6 +3317,7 @@
 			"description": "Attacks one enemy with 250% ATK (100% Critical Chance)",
 			"effects": [
 				{
+					"crit": true,
 					"mult": 2.5,
 					"target": "enemy",
 					"type": "damage"
@@ -3506,7 +3513,7 @@
 				"description": "Heals almost hurt ally with 100% REC",
 				"effects": [
 					{
-						"mult": 1.5,
+						"mult": 1.0,
 						"target": "most_hurt",
 						"type": "heal"
 					}
@@ -3757,6 +3764,7 @@
 						"type": "damage"
 					},
 					{
+						"chance": 0.3,
 						"duration": 3.0,
 						"target": "enemy",
 						"type": "silence"
@@ -5039,8 +5047,8 @@
 				"effects": [
 					{
 						"duration": 20.0,
-						"pct": 0.3,
-						"stat": "atk",
+						"pct": 0.45,
+						"stat": "def",
 						"target": "all_allies",
 						"type": "buff"
 					}
@@ -5058,7 +5066,7 @@
 						"type": "damage"
 					},
 					{
-						"chance": 1.0,
+						"chance": 0.25,
 						"duration": 2.0,
 						"target": "all_enemies",
 						"type": "stun"
@@ -5197,8 +5205,8 @@
 				"effects": [
 					{
 						"duration": 20.0,
-						"pct": 0.3,
-						"stat": "atk",
+						"pct": 0.25,
+						"stat": "def",
 						"target": "all_allies",
 						"type": "buff"
 					}
@@ -5216,7 +5224,7 @@
 						"type": "damage"
 					},
 					{
-						"chance": 1.0,
+						"chance": 0.25,
 						"duration": 2.0,
 						"target": "all_enemies",
 						"type": "stun"
@@ -5329,8 +5337,8 @@
 				"effects": [
 					{
 						"duration": 20.0,
-						"pct": 0.3,
-						"stat": "atk",
+						"pct": 0.25,
+						"stat": "def",
 						"target": "all_allies",
 						"type": "buff"
 					}
@@ -5348,7 +5356,7 @@
 						"type": "damage"
 					},
 					{
-						"chance": 1.0,
+						"chance": 0.25,
 						"duration": 2.0,
 						"target": "all_enemies",
 						"type": "stun"
@@ -5461,8 +5469,8 @@
 				"effects": [
 					{
 						"duration": 20.0,
-						"pct": 0.3,
-						"stat": "atk",
+						"pct": 0.45,
+						"stat": "def",
 						"target": "all_allies",
 						"type": "buff"
 					}
@@ -5480,7 +5488,7 @@
 						"type": "damage"
 					},
 					{
-						"chance": 1.0,
+						"chance": 0.25,
 						"duration": 2.0,
 						"target": "all_enemies",
 						"type": "stun"
@@ -5683,6 +5691,7 @@
 					"kind": "bleed",
 					"stage": 4,
 					"target": "enemy",
+					"tick": 0.95,
 					"type": "dot"
 				}
 			],
@@ -5867,6 +5876,7 @@
 						"type": "damage"
 					},
 					{
+						"chance": 0.7,
 						"duration": 3.0,
 						"target": "enemy",
 						"type": "silence"
@@ -7668,7 +7678,7 @@
 				"effects": [
 					{
 						"duration": 20.0,
-						"pct": 0.3,
+						"pct": 0.5,
 						"stat": "atk",
 						"target": "all_allies",
 						"type": "buff"
@@ -7696,8 +7706,15 @@
 				"effects": [
 					{
 						"duration": 20.0,
-						"pct": 0.3,
+						"pct": 0.5,
 						"stat": "atk",
+						"target": "all_allies",
+						"type": "buff"
+					},
+					{
+						"duration": 20.0,
+						"pct": 0.5,
+						"stat": "speed",
 						"target": "all_allies",
 						"type": "buff"
 					}
@@ -7750,8 +7767,15 @@
 			"effects": [
 				{
 					"duration": 20.0,
-					"pct": 0.3,
+					"pct": 0.5,
 					"stat": "atk",
+					"target": "all_allies",
+					"type": "buff"
+				},
+				{
+					"duration": 20.0,
+					"pct": 0.5,
+					"stat": "speed",
 					"target": "all_allies",
 					"type": "buff"
 				}
@@ -9103,6 +9127,7 @@
 						"type": "damage"
 					},
 					{
+						"chance": 0.4,
 						"duration": 3.0,
 						"target": "enemy",
 						"type": "silence"
@@ -9137,6 +9162,7 @@
 					"type": "damage"
 				},
 				{
+					"chance": 0.4,
 					"duration": 3.0,
 					"target": "enemy",
 					"type": "silence"
@@ -9604,8 +9630,15 @@
 				"effects": [
 					{
 						"duration": 20.0,
-						"pct": 0.3,
+						"pct": 0.4,
 						"stat": "atk",
+						"target": "all_allies",
+						"type": "buff"
+					},
+					{
+						"duration": 20.0,
+						"pct": 0.4,
+						"stat": "speed",
 						"target": "all_allies",
 						"type": "buff"
 					}
@@ -9648,8 +9681,15 @@
 			"effects": [
 				{
 					"duration": 20.0,
-					"pct": 0.3,
+					"pct": 0.4,
 					"stat": "atk",
+					"target": "all_allies",
+					"type": "buff"
+				},
+				{
+					"duration": 20.0,
+					"pct": 0.4,
+					"stat": "speed",
 					"target": "all_allies",
 					"type": "buff"
 				}
@@ -10760,7 +10800,15 @@
 				"effects": [
 					{
 						"duration": 20.0,
-						"pct": 0.3,
+						"pct": 0.15,
+						"stat": "def",
+						"target": "all_allies",
+						"type": "buff"
+					},
+					{
+						"chance": 0.2,
+						"duration": 20.0,
+						"pct": 0.15,
 						"stat": "atk",
 						"target": "all_allies",
 						"type": "buff"
@@ -10775,7 +10823,15 @@
 				"effects": [
 					{
 						"duration": 20.0,
-						"pct": 0.3,
+						"pct": 0.15,
+						"stat": "crit",
+						"target": "all_allies",
+						"type": "buff"
+					},
+					{
+						"chance": 0.2,
+						"duration": 20.0,
+						"pct": 0.15,
 						"stat": "atk",
 						"target": "all_allies",
 						"type": "buff"
@@ -10794,6 +10850,7 @@
 						"type": "reflect"
 					},
 					{
+						"chance": 0.2,
 						"duration": 15.0,
 						"pct": 0.15,
 						"stat": "atk",
@@ -11421,6 +11478,7 @@
 						"type": "damage"
 					},
 					{
+						"chance": 0.5,
 						"duration": 10.0,
 						"kind": "bleed",
 						"stage": 2,
@@ -11687,6 +11745,7 @@
 						"type": "damage"
 					},
 					{
+						"chance": 0.3,
 						"duration": 10.0,
 						"kind": "bleed",
 						"stage": 2,
@@ -12421,6 +12480,7 @@
 			"description": "Removes boosts from all enemies (25%); attacks all with 75% ATK",
 			"effects": [
 				{
+					"chance": 0.25,
 					"target": "all_enemies",
 					"type": "dispel"
 				},
@@ -14459,8 +14519,8 @@
 				"description": "Team ATK+20% (10sec)",
 				"effects": [
 					{
-						"duration": 20.0,
-						"pct": 0.3,
+						"duration": 10.0,
+						"pct": 0.2,
 						"stat": "atk",
 						"target": "all_allies",
 						"type": "buff"
@@ -14477,6 +14537,21 @@
 						"mult": 0.75,
 						"target": "all_enemies",
 						"type": "damage"
+					},
+					{
+						"duration": 10.0,
+						"pct": 0.35,
+						"stat": "def",
+						"target": "all_enemies",
+						"type": "debuff"
+					},
+					{
+						"chance": 0.25,
+						"duration": 10.0,
+						"pct": 0.25,
+						"stat": "atk",
+						"target": "all_enemies",
+						"type": "debuff"
 					}
 				],
 				"icon": "Unknown.png",
@@ -14505,7 +14580,8 @@
 						"type": "damage"
 					},
 					{
-						"target": "enemy",
+						"chance": 0.8,
+						"target": "all_enemies",
 						"type": "shield_break"
 					}
 				],
@@ -14544,7 +14620,8 @@
 					"type": "damage"
 				},
 				{
-					"target": "enemy",
+					"chance": 0.8,
+					"target": "all_enemies",
 					"type": "shield_break"
 				}
 			],
@@ -15986,6 +16063,7 @@
 						"type": "damage"
 					},
 					{
+						"chance": 0.5,
 						"duration": 2.0,
 						"target": "enemy",
 						"type": "silence"
@@ -16006,6 +16084,7 @@
 						"type": "debuff"
 					},
 					{
+						"chance": 0.6,
 						"target": "all_enemies",
 						"type": "dispel"
 					},
@@ -16046,6 +16125,7 @@
 					"type": "debuff"
 				},
 				{
+					"chance": 0.6,
 					"target": "all_enemies",
 					"type": "dispel"
 				},
@@ -16864,10 +16944,10 @@
 			"description": "Decreases enemy's ATK by 50% for 20s",
 			"effects": [
 				{
-					"duration": 10.0,
-					"pct": 0.3,
+					"duration": 20.0,
+					"pct": 0.5,
 					"stat": "atk",
-					"target": "all_enemies",
+					"target": "enemy",
 					"type": "debuff"
 				}
 			],
@@ -17070,7 +17150,7 @@
 						"type": "damage"
 					},
 					{
-						"chance": 1.0,
+						"chance": 0.2,
 						"duration": 2.0,
 						"target": "enemy",
 						"type": "stun"
@@ -17089,7 +17169,7 @@
 						"type": "damage"
 					},
 					{
-						"chance": 1.0,
+						"chance": 0.2,
 						"duration": 2.0,
 						"target": "all_enemies",
 						"type": "stun"
@@ -17361,7 +17441,7 @@
 						"type": "damage"
 					},
 					{
-						"chance": 1.0,
+						"chance": 0.2,
 						"duration": 2.0,
 						"target": "enemy",
 						"type": "stun"
@@ -17380,7 +17460,7 @@
 						"type": "damage"
 					},
 					{
-						"chance": 1.0,
+						"chance": 0.2,
 						"duration": 2.0,
 						"target": "all_enemies",
 						"type": "stun"
@@ -18754,7 +18834,7 @@
 				"description": "Recover leader HP + 160%",
 				"effects": [
 					{
-						"mult": 1.0,
+						"mult": 1.6,
 						"target": "leader",
 						"type": "heal"
 					}
@@ -19187,6 +19267,7 @@
 						"kind": "freeze",
 						"stage": 2,
 						"target": "all_enemies",
+						"tick": 0.4,
 						"type": "dot"
 					}
 				],
@@ -19451,6 +19532,7 @@
 						"type": "damage"
 					},
 					{
+						"chance": 0.3,
 						"duration": 10.0,
 						"kind": "freeze",
 						"stage": 2,
@@ -20628,6 +20710,7 @@
 						"kind": "freeze",
 						"stage": 1,
 						"target": "all_enemies",
+						"tick": 0.2,
 						"type": "dot"
 					}
 				],
@@ -20864,7 +20947,7 @@
 				"description": "Heal (Recover 100%)",
 				"effects": [
 					{
-						"mult": 1.5,
+						"mult": 1.0,
 						"target": "most_hurt",
 						"type": "heal"
 					}
@@ -20997,7 +21080,7 @@
 				"description": "Heal (Recover 100%)",
 				"effects": [
 					{
-						"mult": 1.5,
+						"mult": 1.0,
 						"target": "most_hurt",
 						"type": "heal"
 					}
@@ -22461,6 +22544,7 @@
 						"type": "damage"
 					},
 					{
+						"chance": 0.5,
 						"duration": 3.0,
 						"target": "enemy",
 						"type": "silence"
@@ -22495,6 +22579,7 @@
 					"type": "damage"
 				},
 				{
+					"chance": 0.5,
 					"duration": 3.0,
 					"target": "enemy",
 					"type": "silence"
@@ -22954,7 +23039,7 @@
 						"type": "damage"
 					},
 					{
-						"chance": 1.0,
+						"chance": 0.2,
 						"duration": 2.0,
 						"target": "enemy",
 						"type": "stun"
@@ -22973,7 +23058,7 @@
 						"type": "damage"
 					},
 					{
-						"chance": 1.0,
+						"chance": 0.25,
 						"duration": 2.0,
 						"target": "all_enemies",
 						"type": "stun"
@@ -23098,7 +23183,7 @@
 						"type": "damage"
 					},
 					{
-						"chance": 1.0,
+						"chance": 0.2,
 						"duration": 2.0,
 						"target": "enemy",
 						"type": "stun"
@@ -23117,7 +23202,7 @@
 						"type": "damage"
 					},
 					{
-						"chance": 1.0,
+						"chance": 0.25,
 						"duration": 2.0,
 						"target": "all_enemies",
 						"type": "stun"
@@ -23209,7 +23294,7 @@
 				"description": "Recover leader HP + 160%",
 				"effects": [
 					{
-						"mult": 1.0,
+						"mult": 1.6,
 						"target": "leader",
 						"type": "heal"
 					}
@@ -23552,6 +23637,7 @@
 						"kind": "burn",
 						"stage": 2,
 						"target": "all_enemies",
+						"tick": 0.3,
 						"type": "dot"
 					}
 				],
@@ -23594,6 +23680,7 @@
 					"kind": "burn",
 					"stage": 2,
 					"target": "all_enemies",
+					"tick": 0.3,
 					"type": "dot"
 				}
 			],
@@ -23656,6 +23743,11 @@
 				"description": "Single damage 130%, Stun 2sec",
 				"effects": [
 					{
+						"mult": 1.3,
+						"target": "enemy",
+						"type": "damage"
+					},
+					{
 						"chance": 1.0,
 						"duration": 2.0,
 						"target": "enemy",
@@ -23701,9 +23793,16 @@
 			"description": "Damage to all enemy 100%, Debuff attack 20%",
 			"effects": [
 				{
-					"mult": 0.2,
+					"mult": 1.0,
 					"target": "all_enemies",
 					"type": "damage"
+				},
+				{
+					"duration": 10.0,
+					"pct": 0.2,
+					"stat": "atk",
+					"target": "all_enemies",
+					"type": "debuff"
 				}
 			],
 			"icon": "ATK Down All.png",
@@ -23778,6 +23877,7 @@
 						"type": "damage"
 					},
 					{
+						"chance": 0.7,
 						"duration": 5.0,
 						"target": "enemy",
 						"type": "silence"
@@ -25612,8 +25712,8 @@
 				"effects": [
 					{
 						"duration": 10.0,
-						"pct": 0.3,
-						"stat": "atk",
+						"pct": 0.23,
+						"stat": "def",
 						"target": "all_enemies",
 						"type": "debuff"
 					}
@@ -26468,6 +26568,7 @@
 						"kind": "burn",
 						"stage": 5,
 						"target": "enemy",
+						"tick": 1.25,
 						"type": "dot"
 					}
 				],
@@ -26510,6 +26611,7 @@
 					"kind": "burn",
 					"stage": 5,
 					"target": "enemy",
+					"tick": 1.25,
 					"type": "dot"
 				}
 			],
@@ -26977,7 +27079,7 @@
 						"type": "damage"
 					},
 					{
-						"chance": 1.0,
+						"chance": 0.2,
 						"duration": 2.0,
 						"target": "enemy",
 						"type": "stun"
@@ -27096,7 +27198,7 @@
 				"effects": [
 					{
 						"duration": 20.0,
-						"pct": 0.3,
+						"pct": 0.8,
 						"stat": "atk",
 						"target": "all_allies",
 						"type": "buff"
@@ -27153,7 +27255,7 @@
 			"effects": [
 				{
 					"duration": 20.0,
-					"pct": 0.3,
+					"pct": 0.8,
 					"stat": "atk",
 					"target": "all_allies",
 					"type": "buff"
@@ -27448,8 +27550,8 @@
 				"effects": [
 					{
 						"duration": 10.0,
-						"pct": 0.3,
-						"stat": "atk",
+						"pct": 0.5,
+						"stat": "def",
 						"target": "all_enemies",
 						"type": "debuff"
 					}
@@ -27932,6 +28034,11 @@
 			{
 				"description": "300% percent damage to single enemy, reduce attack damage",
 				"effects": [
+					{
+						"mult": 3.0,
+						"target": "enemy",
+						"type": "damage"
+					},
 					{
 						"duration": 10.0,
 						"pct": 0.3,
@@ -29062,7 +29169,7 @@
 				"description": "Heals most hurt alley with 100% REC",
 				"effects": [
 					{
-						"mult": 1.5,
+						"mult": 1.0,
 						"target": "most_hurt",
 						"type": "heal"
 					}
@@ -29174,7 +29281,7 @@
 				"description": "Heals most hurt alley with 100% REC",
 				"effects": [
 					{
-						"mult": 1.5,
+						"mult": 1.0,
 						"target": "most_hurt",
 						"type": "heal"
 					}
@@ -30625,7 +30732,7 @@
 						"type": "damage"
 					},
 					{
-						"chance": 1.0,
+						"chance": 0.2,
 						"duration": 2.0,
 						"target": "enemy",
 						"type": "stun"
@@ -31832,6 +31939,7 @@
 						"type": "damage"
 					},
 					{
+						"chance": 0.5,
 						"duration": 3.0,
 						"target": "enemy",
 						"type": "silence"
@@ -31872,6 +31980,7 @@
 					"type": "damage"
 				},
 				{
+					"chance": 0.5,
 					"duration": 3.0,
 					"target": "enemy",
 					"type": "silence"
@@ -32677,6 +32786,7 @@
 						"kind": "bleed",
 						"stage": 1,
 						"target": "all_enemies",
+						"tick": 0.2,
 						"type": "dot"
 					},
 					{
@@ -32724,6 +32834,7 @@
 					"kind": "bleed",
 					"stage": 1,
 					"target": "all_enemies",
+					"tick": 0.2,
 					"type": "dot"
 				},
 				{
@@ -32823,6 +32934,7 @@
 						"kind": "bleed",
 						"stage": 1,
 						"target": "all_enemies",
+						"tick": 0.2,
 						"type": "dot"
 					},
 					{
@@ -32870,6 +32982,7 @@
 					"kind": "bleed",
 					"stage": 1,
 					"target": "all_enemies",
+					"tick": 0.2,
 					"type": "dot"
 				},
 				{
@@ -34865,6 +34978,7 @@
 						"kind": "poison",
 						"stage": 5,
 						"target": "enemy",
+						"tick": 1.0,
 						"type": "dot"
 					}
 				],
@@ -34907,6 +35021,7 @@
 					"kind": "poison",
 					"stage": 5,
 					"target": "enemy",
+					"tick": 1.25,
 					"type": "dot"
 				}
 			],
@@ -35029,6 +35144,7 @@
 					"kind": "bleed",
 					"stage": 1,
 					"target": "enemy",
+					"tick": 0.2,
 					"type": "dot"
 				}
 			],
@@ -36244,6 +36360,7 @@
 				"description": "Attacks 1 enemy with 120% ATK (100% Critical Rate)",
 				"effects": [
 					{
+						"crit": true,
 						"mult": 1.2,
 						"target": "enemy",
 						"type": "damage"
@@ -36277,6 +36394,7 @@
 			"description": "Attacks 1 enemy with 120% ATK (100% Critical Rate)",
 			"effects": [
 				{
+					"crit": true,
 					"mult": 1.2,
 					"target": "enemy",
 					"type": "damage"
@@ -36363,6 +36481,7 @@
 				"description": "Attacks 1 enemy with 100% ATK (100% Critical Rate)",
 				"effects": [
 					{
+						"crit": true,
 						"mult": 1.0,
 						"target": "enemy",
 						"type": "damage"
@@ -36392,6 +36511,7 @@
 			"description": "Attacks 1 enemy with 100% ATK (100% Critical Rate)",
 			"effects": [
 				{
+					"crit": true,
 					"mult": 1.0,
 					"target": "enemy",
 					"type": "damage"
@@ -37521,7 +37641,7 @@
 				"description": "Heals the most hurt ally with 100% REC",
 				"effects": [
 					{
-						"mult": 1.5,
+						"mult": 1.0,
 						"target": "most_hurt",
 						"type": "heal"
 					}
@@ -38156,8 +38276,8 @@
 			"description": "Decreases enemies ATK by 50% for 20s",
 			"effects": [
 				{
-					"duration": 10.0,
-					"pct": 0.3,
+					"duration": 20.0,
+					"pct": 0.5,
 					"stat": "atk",
 					"target": "all_enemies",
 					"type": "debuff"
@@ -38406,6 +38526,7 @@
 						"kind": "poison",
 						"stage": 3,
 						"target": "enemy",
+						"tick": 0.5,
 						"type": "dot"
 					}
 				],
@@ -38448,6 +38569,7 @@
 					"kind": "poison",
 					"stage": 3,
 					"target": "enemy",
+					"tick": 0.5,
 					"type": "dot"
 				}
 			],
@@ -38593,10 +38715,10 @@
 				"description": "Descreases 1 enemy's DEF by 40% for 20s",
 				"effects": [
 					{
-						"duration": 10.0,
-						"pct": 0.3,
-						"stat": "atk",
-						"target": "all_enemies",
+						"duration": 20.0,
+						"pct": 0.4,
+						"stat": "def",
+						"target": "enemy",
 						"type": "debuff"
 					}
 				],
@@ -42578,8 +42700,8 @@
 				"description": "Heals all team with 75% REC",
 				"effects": [
 					{
-						"mult": 1.5,
-						"target": "most_hurt",
+						"mult": 0.75,
+						"target": "all_allies",
 						"type": "heal"
 					}
 				],
@@ -43475,6 +43597,7 @@
 						"kind": "poison",
 						"stage": 3,
 						"target": "enemy",
+						"tick": 0.5,
 						"type": "dot"
 					}
 				],
@@ -43753,6 +43876,7 @@
 					"kind": "poison",
 					"stage": 3,
 					"target": "enemy",
+					"tick": 0.5,
 					"type": "dot"
 				}
 			],
@@ -43806,6 +43930,7 @@
 						"kind": "poison",
 						"stage": 1,
 						"target": "enemy",
+						"tick": 0.2,
 						"type": "dot"
 					}
 				],
@@ -43889,6 +44014,7 @@
 					"kind": "poison",
 					"stage": 3,
 					"target": "enemy",
+					"tick": 0.5,
 					"type": "dot"
 				}
 			],
@@ -44956,7 +45082,7 @@
 				"description": "Heals with all 75% Rec",
 				"effects": [
 					{
-						"mult": 1.0,
+						"mult": 0.75,
 						"target": "all_allies",
 						"type": "heal"
 					}
@@ -45467,7 +45593,15 @@
 				"effects": [
 					{
 						"duration": 20.0,
-						"pct": 0.3,
+						"pct": 0.25,
+						"stat": "def",
+						"target": "all_allies",
+						"type": "buff"
+					},
+					{
+						"chance": 0.3,
+						"duration": 20.0,
+						"pct": 0.15,
 						"stat": "atk",
 						"target": "all_allies",
 						"type": "buff"
@@ -45482,7 +45616,15 @@
 				"effects": [
 					{
 						"duration": 20.0,
-						"pct": 0.3,
+						"pct": 0.2,
+						"stat": "crit",
+						"target": "all_allies",
+						"type": "buff"
+					},
+					{
+						"chance": 0.3,
+						"duration": 20.0,
+						"pct": 0.15,
 						"stat": "atk",
 						"target": "all_allies",
 						"type": "buff"
@@ -45501,6 +45643,7 @@
 						"type": "reflect"
 					},
 					{
+						"chance": 0.3,
 						"duration": 15.0,
 						"pct": 0.15,
 						"stat": "atk",
@@ -46740,6 +46883,7 @@
 						"kind": "bleed",
 						"stage": 4,
 						"target": "enemy",
+						"tick": 0.6,
 						"type": "dot"
 					}
 				],
@@ -48350,8 +48494,8 @@
 				"effects": [
 					{
 						"duration": 10.0,
-						"pct": 0.3,
-						"stat": "atk",
+						"pct": 0.25,
+						"stat": "def",
 						"target": "all_enemies",
 						"type": "debuff"
 					}
@@ -48947,8 +49091,8 @@
 				"description": "Team ATK+20% (10 sec)",
 				"effects": [
 					{
-						"duration": 20.0,
-						"pct": 0.3,
+						"duration": 10.0,
+						"pct": 0.2,
 						"stat": "atk",
 						"target": "all_allies",
 						"type": "buff"
@@ -48965,6 +49109,21 @@
 						"mult": 0.5,
 						"target": "all_enemies",
 						"type": "damage"
+					},
+					{
+						"duration": 10.0,
+						"pct": 0.35,
+						"stat": "def",
+						"target": "all_enemies",
+						"type": "debuff"
+					},
+					{
+						"chance": 0.25,
+						"duration": 10.0,
+						"pct": 0.25,
+						"stat": "atk",
+						"target": "all_enemies",
+						"type": "debuff"
 					}
 				],
 				"icon": "Attack_All.png",
@@ -48993,7 +49152,8 @@
 						"type": "damage"
 					},
 					{
-						"target": "enemy",
+						"chance": 0.8,
+						"target": "all_enemies",
 						"type": "shield_break"
 					}
 				],
@@ -49026,7 +49186,8 @@
 					"type": "damage"
 				},
 				{
-					"target": "enemy",
+					"chance": 0.8,
+					"target": "all_enemies",
 					"type": "shield_break"
 				}
 			],
@@ -49261,9 +49422,9 @@
 				"effects": [
 					{
 						"duration": 20.0,
-						"pct": 0.3,
+						"pct": 0.5,
 						"stat": "atk",
-						"target": "all_allies",
+						"target": "leader",
 						"type": "buff"
 					}
 				],
@@ -49297,6 +49458,7 @@
 						"kind": "poison",
 						"stage": 3,
 						"target": "enemy",
+						"tick": 0.5,
 						"type": "dot"
 					}
 				],
@@ -50719,7 +50881,7 @@
 				"description": "Recover leader HP + 150%",
 				"effects": [
 					{
-						"mult": 1.0,
+						"mult": 1.5,
 						"target": "leader",
 						"type": "heal"
 					}
@@ -53304,6 +53466,7 @@
 						"type": "damage"
 					},
 					{
+						"chance": 0.3,
 						"duration": 3.0,
 						"target": "enemy",
 						"type": "silence"
@@ -54189,6 +54352,7 @@
 						"kind": "bleed",
 						"stage": 2,
 						"target": "all_enemies",
+						"tick": 0.3,
 						"type": "dot"
 					}
 				],
@@ -54231,6 +54395,7 @@
 					"kind": "bleed",
 					"stage": 2,
 					"target": "all_enemies",
+					"tick": 0.3,
 					"type": "dot"
 				}
 			],
@@ -54456,6 +54621,7 @@
 						"kind": "poison",
 						"stage": 1,
 						"target": "all_enemies",
+						"tick": 0.15,
 						"type": "dot"
 					}
 				],
@@ -54492,6 +54658,7 @@
 					"kind": "poison",
 					"stage": 1,
 					"target": "all_enemies",
+					"tick": 0.15,
 					"type": "dot"
 				}
 			],
@@ -56903,6 +57070,7 @@
 						"kind": "bleed",
 						"stage": 1,
 						"target": "enemy",
+						"tick": 0.2,
 						"type": "dot"
 					}
 				],
@@ -56986,6 +57154,7 @@
 					"kind": "bleed",
 					"stage": 3,
 					"target": "enemy",
+					"tick": 0.5,
 					"type": "dot"
 				}
 			],
@@ -57355,6 +57524,12 @@
 				"description": "Attacks 1 enemy with 450 ATK(50% chance to silence for 5 seconds)",
 				"effects": [
 					{
+						"mult": 4.5,
+						"target": "enemy",
+						"type": "damage"
+					},
+					{
+						"chance": 0.5,
 						"duration": 5.0,
 						"target": "enemy",
 						"type": "silence"
@@ -57390,6 +57565,12 @@
 			"description": "Attacks 1 enemy with 450 ATK(50% chance to silence for 5 seconds)",
 			"effects": [
 				{
+					"mult": 4.5,
+					"target": "enemy",
+					"type": "damage"
+				},
+				{
+					"chance": 0.5,
 					"duration": 5.0,
 					"target": "enemy",
 					"type": "silence"
@@ -57877,6 +58058,11 @@
 				"description": "Single damage 200%, stun 2sec",
 				"effects": [
 					{
+						"mult": 2.0,
+						"target": "enemy",
+						"type": "damage"
+					},
+					{
 						"chance": 1.0,
 						"duration": 2.0,
 						"target": "enemy",
@@ -57906,9 +58092,16 @@
 				"description": "Damage all enemy 120%,Debuff attack 40%",
 				"effects": [
 					{
-						"mult": 0.4,
+						"mult": 1.2,
 						"target": "all_enemies",
 						"type": "damage"
+					},
+					{
+						"duration": 10.0,
+						"pct": 0.4,
+						"stat": "atk",
+						"target": "all_enemies",
+						"type": "debuff"
 					}
 				],
 				"icon": "ATK_Down_All.png",
@@ -57941,9 +58134,16 @@
 			"description": "Damage all enemy 120%,Debuff attack 40%",
 			"effects": [
 				{
-					"mult": 0.4,
+					"mult": 1.2,
 					"target": "all_enemies",
 					"type": "damage"
+				},
+				{
+					"duration": 10.0,
+					"pct": 0.4,
+					"stat": "atk",
+					"target": "all_enemies",
+					"type": "debuff"
 				}
 			],
 			"icon": "ATK_Down.png",
@@ -58183,6 +58383,7 @@
 						"kind": "freeze",
 						"stage": 1,
 						"target": "enemy",
+						"tick": 0.2,
 						"type": "dot"
 					}
 				],
@@ -58266,6 +58467,7 @@
 					"kind": "freeze",
 					"stage": 3,
 					"target": "enemy",
+					"tick": 0.5,
 					"type": "dot"
 				}
 			],
@@ -58396,6 +58598,7 @@
 					"kind": "freeze",
 					"stage": 3,
 					"target": "enemy",
+					"tick": 0.5,
 					"type": "dot"
 				}
 			],
@@ -58608,6 +58811,7 @@
 						"kind": "poison",
 						"stage": 1,
 						"target": "all_enemies",
+						"tick": 0.15,
 						"type": "dot"
 					}
 				],
@@ -58644,6 +58848,7 @@
 					"kind": "poison",
 					"stage": 1,
 					"target": "all_enemies",
+					"tick": 0.15,
 					"type": "dot"
 				}
 			],
@@ -58753,6 +58958,7 @@
 						"kind": "bleed",
 						"stage": 3,
 						"target": "all_enemies",
+						"tick": 0.4,
 						"type": "dot"
 					}
 				],
@@ -58795,6 +59001,7 @@
 					"kind": "bleed",
 					"stage": 3,
 					"target": "all_enemies",
+					"tick": 0.4,
 					"type": "dot"
 				}
 			],
@@ -59939,6 +60146,7 @@
 						"kind": "burn",
 						"stage": 3,
 						"target": "all_enemies",
+						"tick": 0.6,
 						"type": "dot"
 					}
 				],
@@ -59990,16 +60198,17 @@
 					"type": "damage"
 				},
 				{
-					"chance": 1.0,
+					"chance": 0.5,
 					"duration": 3.0,
 					"target": "all_enemies",
 					"type": "stun"
 				},
 				{
-					"duration": 3.0,
+					"duration": 10.0,
 					"kind": "burn",
 					"stage": 3,
 					"target": "all_enemies",
+					"tick": 0.6,
 					"type": "dot"
 				}
 			],
@@ -60266,6 +60475,7 @@
 				"description": "Removes boosts from all enemies (50%); attacks all with 175% ATK",
 				"effects": [
 					{
+						"chance": 0.5,
 						"target": "all_enemies",
 						"type": "dispel"
 					},
@@ -60299,6 +60509,7 @@
 			"description": "Removes boosts from all enemies (50%); attacks all with 175% ATK",
 			"effects": [
 				{
+					"chance": 0.5,
 					"target": "all_enemies",
 					"type": "dispel"
 				},
@@ -60345,8 +60556,8 @@
 				"description": "Heals all wit 100% REC",
 				"effects": [
 					{
-						"mult": 1.5,
-						"target": "most_hurt",
+						"mult": 1.0,
+						"target": "all_allies",
 						"type": "heal"
 					}
 				],
@@ -60562,8 +60773,8 @@
 				"effects": [
 					{
 						"duration": 10.0,
-						"pct": 0.3,
-						"stat": "atk",
+						"pct": 0.5,
+						"stat": "def",
 						"target": "all_enemies",
 						"type": "debuff"
 					}
@@ -60613,10 +60824,11 @@
 						"type": "damage"
 					},
 					{
-						"duration": 10.0,
+						"duration": 3.0,
 						"kind": "burn",
 						"stage": 3,
 						"target": "all_enemies",
+						"tick": 1.25,
 						"type": "dot"
 					}
 				],
@@ -60655,10 +60867,11 @@
 					"type": "damage"
 				},
 				{
-					"duration": 10.0,
+					"duration": 3.0,
 					"kind": "burn",
 					"stage": 3,
 					"target": "all_enemies",
+					"tick": 1.25,
 					"type": "dot"
 				}
 			],
@@ -60943,6 +61156,7 @@
 						"type": "debuff"
 					},
 					{
+						"chance": 0.4,
 						"target": "all_enemies",
 						"type": "dispel"
 					}
@@ -60978,6 +61192,7 @@
 					"type": "debuff"
 				},
 				{
+					"chance": 0.4,
 					"target": "all_enemies",
 					"type": "dispel"
 				}
@@ -61799,6 +62014,7 @@
 			"description": "Removes boosts from all enemies (50%); attacks all with 100% ATK",
 			"effects": [
 				{
+					"chance": 0.5,
 					"target": "all_enemies",
 					"type": "dispel"
 				},
@@ -62038,7 +62254,7 @@
 						"type": "damage"
 					},
 					{
-						"chance": 1.0,
+						"chance": 0.2,
 						"duration": 1.0,
 						"target": "enemy",
 						"type": "stun"
@@ -62831,10 +63047,10 @@
 				"description": "Decreases one enemy's Speed by 25% for 20s",
 				"effects": [
 					{
-						"duration": 10.0,
-						"pct": 0.3,
-						"stat": "atk",
-						"target": "all_enemies",
+						"duration": 20.0,
+						"pct": 0.25,
+						"stat": "speed",
+						"target": "enemy",
 						"type": "debuff"
 					}
 				],
@@ -63225,9 +63441,9 @@
 				"effects": [
 					{
 						"duration": 20.0,
-						"pct": 0.3,
-						"stat": "atk",
-						"target": "all_allies",
+						"pct": 0.15,
+						"stat": "crit",
+						"target": "leader",
 						"type": "buff"
 					}
 				],
@@ -64467,9 +64683,9 @@
 				"effects": [
 					{
 						"duration": 20.0,
-						"pct": 0.3,
-						"stat": "atk",
-						"target": "all_allies",
+						"pct": 0.5,
+						"stat": "speed",
+						"target": "leader",
 						"type": "buff"
 					}
 				],
@@ -64580,9 +64796,9 @@
 				"effects": [
 					{
 						"duration": 20.0,
-						"pct": 0.3,
-						"stat": "atk",
-						"target": "all_allies",
+						"pct": 0.5,
+						"stat": "speed",
+						"target": "leader",
 						"type": "buff"
 					}
 				],
@@ -64723,6 +64939,7 @@
 						"kind": "poison",
 						"stage": 2,
 						"target": "all_enemies",
+						"tick": 0.4,
 						"type": "dot"
 					}
 				],
@@ -64869,6 +65086,7 @@
 						"type": "damage"
 					},
 					{
+						"chance": 0.3,
 						"duration": 10.0,
 						"kind": "poison",
 						"stage": 2,
@@ -65378,7 +65596,7 @@
 				"description": "Recover leader HP 150%",
 				"effects": [
 					{
-						"mult": 1.0,
+						"mult": 1.5,
 						"target": "leader",
 						"type": "heal"
 					}
@@ -65671,6 +65889,7 @@
 						"kind": "burn",
 						"stage": 3,
 						"target": "enemy",
+						"tick": 0.5,
 						"type": "dot"
 					}
 				],
@@ -65931,6 +66150,7 @@
 						"kind": "burn",
 						"stage": 2,
 						"target": "enemy",
+						"tick": 0.4,
 						"type": "dot"
 					}
 				],
@@ -65967,6 +66187,7 @@
 					"kind": "burn",
 					"stage": 2,
 					"target": "enemy",
+					"tick": 0.4,
 					"type": "dot"
 				}
 			],
@@ -67626,6 +67847,7 @@
 						"kind": "burn",
 						"stage": 3,
 						"target": "enemy",
+						"tick": 0.5,
 						"type": "dot"
 					}
 				],
@@ -67668,6 +67890,7 @@
 					"kind": "burn",
 					"stage": 3,
 					"target": "enemy",
+					"tick": 0.5,
 					"type": "dot"
 				}
 			],
@@ -68386,10 +68609,10 @@
 			"description": "Decreases enemy's ATK by 25% for 20s",
 			"effects": [
 				{
-					"duration": 10.0,
-					"pct": 0.3,
+					"duration": 20.0,
+					"pct": 0.25,
 					"stat": "atk",
-					"target": "all_enemies",
+					"target": "enemy",
 					"type": "debuff"
 				}
 			],
@@ -70847,9 +71070,9 @@
 				"effects": [
 					{
 						"duration": 20.0,
-						"pct": 0.3,
-						"stat": "atk",
-						"target": "all_allies",
+						"pct": 0.35,
+						"stat": "crit",
+						"target": "leader",
 						"type": "buff"
 					}
 				],
@@ -71657,6 +71880,11 @@
 				"description": "Single damage 180%, Stun 2sec",
 				"effects": [
 					{
+						"mult": 1.8,
+						"target": "enemy",
+						"type": "damage"
+					},
+					{
 						"chance": 1.0,
 						"duration": 2.0,
 						"target": "enemy",
@@ -71686,9 +71914,16 @@
 				"description": "Damage to all enemies 110%, Debuff attack 30%",
 				"effects": [
 					{
-						"mult": 0.3,
+						"mult": 1.1,
 						"target": "all_enemies",
 						"type": "damage"
+					},
+					{
+						"duration": 10.0,
+						"pct": 0.3,
+						"stat": "atk",
+						"target": "all_enemies",
+						"type": "debuff"
 					}
 				],
 				"icon": "ATK Down All.png",
@@ -71715,9 +71950,16 @@
 			"description": "Damage to all enemies 110%, Debuff attack 40%",
 			"effects": [
 				{
-					"mult": 0.4,
+					"mult": 1.1,
 					"target": "all_enemies",
 					"type": "damage"
+				},
+				{
+					"duration": 10.0,
+					"pct": 0.4,
+					"stat": "atk",
+					"target": "all_enemies",
+					"type": "debuff"
 				}
 			],
 			"icon": "ATK Down All.png",
@@ -73447,8 +73689,8 @@
 			"description": "Decreases enemies ATK by 50% for 20s",
 			"effects": [
 				{
-					"duration": 10.0,
-					"pct": 0.3,
+					"duration": 20.0,
+					"pct": 0.5,
 					"stat": "atk",
 					"target": "all_enemies",
 					"type": "debuff"
@@ -73555,8 +73797,8 @@
 			"description": "Decreases enemies ATK by 25% for 20s",
 			"effects": [
 				{
-					"duration": 10.0,
-					"pct": 0.3,
+					"duration": 20.0,
+					"pct": 0.25,
 					"stat": "atk",
 					"target": "all_enemies",
 					"type": "debuff"
@@ -73914,7 +74156,7 @@
 						"type": "damage"
 					},
 					{
-						"chance": 1.0,
+						"chance": 0.2,
 						"duration": 2.0,
 						"target": "enemy",
 						"type": "stun"
@@ -74040,7 +74282,7 @@
 						"type": "damage"
 					},
 					{
-						"chance": 1.0,
+						"chance": 0.2,
 						"duration": 2.0,
 						"target": "enemy",
 						"type": "stun"
@@ -74253,6 +74495,7 @@
 						"kind": "poison",
 						"stage": 1,
 						"target": "enemy",
+						"tick": 0.2,
 						"type": "dot"
 					}
 				],
@@ -74331,6 +74574,7 @@
 					"kind": "bleed",
 					"stage": 5,
 					"target": "enemy",
+					"tick": 1.05,
 					"type": "dot"
 				}
 			],
@@ -75738,6 +75982,7 @@
 				"description": "Removes boosts from all enemies (80%); attacks all with 190% ATK",
 				"effects": [
 					{
+						"chance": 0.8,
 						"target": "all_enemies",
 						"type": "dispel"
 					},
@@ -75777,6 +76022,7 @@
 			"description": "Removes boosts from all enemies (80%); attacks all with 190% ATK",
 			"effects": [
 				{
+					"chance": 0.8,
 					"target": "all_enemies",
 					"type": "dispel"
 				},
@@ -75850,7 +76096,7 @@
 						"type": "damage"
 					},
 					{
-						"chance": 1.0,
+						"chance": 0.3,
 						"duration": 1.0,
 						"target": "enemy",
 						"type": "stun"
@@ -75962,7 +76208,7 @@
 						"type": "damage"
 					},
 					{
-						"chance": 1.0,
+						"chance": 0.3,
 						"duration": 1.0,
 						"target": "enemy",
 						"type": "stun"
@@ -76074,7 +76320,7 @@
 						"type": "damage"
 					},
 					{
-						"chance": 1.0,
+						"chance": 0.3,
 						"duration": 1.0,
 						"target": "enemy",
 						"type": "stun"
@@ -76186,7 +76432,7 @@
 						"type": "damage"
 					},
 					{
-						"chance": 1.0,
+						"chance": 0.3,
 						"duration": 1.0,
 						"target": "enemy",
 						"type": "stun"
@@ -76298,7 +76544,7 @@
 						"type": "damage"
 					},
 					{
-						"chance": 1.0,
+						"chance": 0.3,
 						"duration": 1.0,
 						"target": "enemy",
 						"type": "stun"
@@ -76488,7 +76734,7 @@
 						"type": "damage"
 					},
 					{
-						"chance": 1.0,
+						"chance": 0.3,
 						"duration": 1.0,
 						"target": "enemy",
 						"type": "stun"
@@ -76678,7 +76924,7 @@
 						"type": "damage"
 					},
 					{
-						"chance": 1.0,
+						"chance": 0.3,
 						"duration": 1.0,
 						"target": "enemy",
 						"type": "stun"
@@ -76777,7 +77023,7 @@
 						"type": "damage"
 					},
 					{
-						"chance": 1.0,
+						"chance": 0.3,
 						"duration": 1.0,
 						"target": "enemy",
 						"type": "stun"
@@ -76876,7 +77122,7 @@
 						"type": "damage"
 					},
 					{
-						"chance": 1.0,
+						"chance": 0.3,
 						"duration": 1.0,
 						"target": "enemy",
 						"type": "stun"
@@ -78761,6 +79007,7 @@
 						"kind": "bleed",
 						"stage": 2,
 						"target": "enemy",
+						"tick": 0.2,
 						"type": "dot"
 					}
 				],
@@ -78803,6 +79050,7 @@
 					"kind": "bleed",
 					"stage": 1,
 					"target": "enemy",
+					"tick": 0.2,
 					"type": "dot"
 				}
 			],
@@ -80322,6 +80570,7 @@
 						"type": "damage"
 					},
 					{
+						"chance": 0.35,
 						"duration": 3.0,
 						"target": "enemy",
 						"type": "silence"
@@ -81129,6 +81378,7 @@
 						"type": "debuff"
 					},
 					{
+						"chance": 0.4,
 						"target": "all_enemies",
 						"type": "dispel"
 					}
@@ -81168,6 +81418,7 @@
 					"type": "debuff"
 				},
 				{
+					"chance": 0.4,
 					"target": "all_enemies",
 					"type": "dispel"
 				}
@@ -81765,6 +82016,7 @@
 				"description": "Attacks 1 enemy with 190% ATK (100% Critical Rate)",
 				"effects": [
 					{
+						"crit": true,
 						"mult": 1.9,
 						"target": "enemy",
 						"type": "damage"
@@ -81794,6 +82046,7 @@
 			"description": "Attacks 1 enemy with 190% ATK (100% Critical Rate)",
 			"effects": [
 				{
+					"crit": true,
 					"mult": 1.9,
 					"target": "enemy",
 					"type": "damage"
@@ -83107,6 +83360,7 @@
 						"type": "damage"
 					},
 					{
+						"chance": 0.5,
 						"duration": 3.0,
 						"target": "enemy",
 						"type": "silence"
@@ -83127,6 +83381,7 @@
 						"type": "debuff"
 					},
 					{
+						"chance": 0.6,
 						"target": "all_enemies",
 						"type": "dispel"
 					},
@@ -83173,6 +83428,7 @@
 					"type": "debuff"
 				},
 				{
+					"chance": 0.6,
 					"target": "all_enemies",
 					"type": "dispel"
 				},
@@ -83756,7 +84012,7 @@
 			"effects": [
 				{
 					"duration": 20.0,
-					"pct": 0.3,
+					"pct": 0.25,
 					"stat": "atk",
 					"target": "all_allies",
 					"type": "buff"
@@ -83997,6 +84253,7 @@
 						"kind": "freeze",
 						"stage": 2,
 						"target": "enemy",
+						"tick": 0.4,
 						"type": "dot"
 					}
 				],
@@ -84033,6 +84290,7 @@
 					"kind": "freeze",
 					"stage": 2,
 					"target": "enemy",
+					"tick": 0.4,
 					"type": "dot"
 				}
 			],
@@ -84279,6 +84537,7 @@
 						"kind": "freeze",
 						"stage": 3,
 						"target": "enemy",
+						"tick": 0.5,
 						"type": "dot"
 					}
 				],
@@ -84321,6 +84580,7 @@
 					"kind": "freeze",
 					"stage": 3,
 					"target": "enemy",
+					"tick": 0.5,
 					"type": "dot"
 				}
 			],
@@ -84754,6 +85014,7 @@
 						"type": "damage"
 					},
 					{
+						"chance": 0.3,
 						"duration": 10.0,
 						"kind": "burn",
 						"stage": 2,
@@ -84902,6 +85163,7 @@
 						"kind": "burn",
 						"stage": 2,
 						"target": "all_enemies",
+						"tick": 0.4,
 						"type": "dot"
 					}
 				],
@@ -87020,6 +87282,7 @@
 						"kind": "freeze",
 						"stage": 3,
 						"target": "all_enemies",
+						"tick": 0.6,
 						"type": "dot"
 					}
 				],
@@ -87085,6 +87348,7 @@
 					"kind": "freeze",
 					"stage": 3,
 					"target": "all_enemies",
+					"tick": 0.6,
 					"type": "dot"
 				}
 			],
@@ -87268,7 +87532,7 @@
 						"type": "damage"
 					},
 					{
-						"chance": 1.0,
+						"chance": 0.2,
 						"duration": 1.0,
 						"target": "enemy",
 						"type": "stun"
@@ -88036,6 +88300,7 @@
 					"kind": "poison",
 					"stage": 1,
 					"target": "all_enemies",
+					"tick": 0.2,
 					"type": "dot"
 				}
 			],
@@ -88223,6 +88488,7 @@
 						"kind": "poison",
 						"stage": 3,
 						"target": "all_enemies",
+						"tick": 0.6,
 						"type": "dot"
 					}
 				],
@@ -90232,6 +90498,7 @@
 						"type": "damage"
 					},
 					{
+						"chance": 0.3,
 						"duration": 3.0,
 						"target": "enemy",
 						"type": "silence"
@@ -90673,6 +90940,7 @@
 						"kind": "burn",
 						"stage": 2,
 						"target": "all_enemies",
+						"tick": 0.6,
 						"type": "dot"
 					}
 				],
@@ -93927,6 +94195,7 @@
 						"kind": "bleed",
 						"stage": 1,
 						"target": "enemy",
+						"tick": 0.2,
 						"type": "dot"
 					}
 				],
