@@ -98,26 +98,8 @@ static func _received_popup(parent: Control, from: String, r: Dictionary) -> voi
 
 
 static func _receive_all(parent: Control, lay: Layout) -> void:
-	if Mail.inbox().is_empty():
-		UI.toast(parent, "No messages to receive")
-		return
 	var got := Mail.claim_all()
 	_fill(parent, lay)
-	if got.is_empty():
-		UI.toast(parent, "Your monster box is full", Color("ff8080"))
-		return
-	var totals := {}
-	var extras := []
-	for r in got:
-		for k in ["gold", "gems", "energy", "fp", "honor"]:
-			if r.has(k):
-				totals[k] = int(totals.get(k, 0)) + int(r[k])
-		if r.has("cube") or r.has("monster"):
-			extras.append(Mail.text(r))
-	var parts := []
-	for k in totals:
-		parts.append(Mail.text({k: totals[k]}))
-	Sfx.play("buff_big")
-	UI.toast(parent, "Received " + ", ".join(parts + extras), UI.GOLD)
-	if Mail.inbox().size() > 0:
-		UI.toast(parent, "Some monsters stayed in the mail — your box is full", Color("ff8080"))
+	if not got.is_empty():
+		Sfx.play("buff_big")
+	UI.notice(parent, "Notice", "All gift(s) received.\n(Cube, Monsters excluded)")

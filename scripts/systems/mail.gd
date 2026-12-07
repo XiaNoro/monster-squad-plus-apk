@@ -82,7 +82,7 @@ static func claim(id: int) -> Dictionary:
 static func claim_all() -> Array:
 	var got := []
 	for m in inbox().duplicate():
-		if _monster_blocked(m.reward):
+		if m.reward.has("cube") or m.reward.has("monster"):
 			continue
 		got.append(claim(int(m.id)))
 	return got
