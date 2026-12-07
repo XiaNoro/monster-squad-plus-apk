@@ -7,6 +7,7 @@ const DIFF_LEVEL_BONUS := {"normal": 0, "hard": 6, "hell": 12}
 const DIFF_REWARD_MULT := {"normal": 1.0, "hard": 1.85, "hell": 2.7}
 const DIFF_STAT_MULT := {"normal": 1.2, "hard": 1.45, "hell": 1.7}
 const DIFF_MULT_PER_ISLAND := {"normal": 0.05, "hard": 0.05, "hell": 0.1}
+const HP_TUNE := {"hard": [1.25, 0.25], "hell": [1.5, 0.35]}
 const ATK_BONUS_SHARE := 0.5
 const FIRST_CLEAR_GEMS := [2, 3, 4, 4, 4, 7, 7, 7]
 const ISLAND_CLEAR_GEMS := [10, 20, 20, 40, 60, 100, 120, 150]
@@ -44,6 +45,11 @@ static func stage_count(island_order: int, stage_index: int) -> int:
 	return STAGES_PER_QUEST[clampi(island_order, 0, STAGES_PER_QUEST.size() - 1)]
 
 
+static func hp_tune(difficulty: String, order: int) -> float:
+	var t: Array = HP_TUNE.get(difficulty, [1.0, 0.0])
+	return float(t[0]) + float(t[1]) * order
+
+
 static func story_quest(island: Dictionary, difficulty: String, stage_index: int) -> Dictionary:
 	var info: Dictionary = island.difficulties[difficulty]
 	var stage: Dictionary = info.stages[stage_index]
@@ -73,7 +79,7 @@ static func story_quest(island: Dictionary, difficulty: String, stage_index: int
 		"level": int(stage.get("level", enemy_level(order, stage_index, difficulty))),
 		"boss": boss,
 		"enemies": enemies,
-		"hp_mult": stat_mult,
+		"hp_mult": stat_mult * hp_tune(difficulty, order),
 		"atk_mult": 1.0 + (stat_mult - 1.0) * ATK_BONUS_SHARE,
 		"boost": DB.MAX_BOOST if difficulty == "hell" else 0,
 		"stages": int(stage.get("waves", stage_count(order, stage_index))),
