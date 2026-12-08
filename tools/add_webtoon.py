@@ -82,7 +82,7 @@ NEW = [
         "passive": ("Increases Normal Monsters' DEF by 15%", {"element": "normal", "stat": "def", "pct": 0.15}),
     },
     {
-        "kr": 457, "id": "raizel", "art": "raizel_promo", "name": "Raizel", "element": "normal", "stars": 5, "class": "S",
+        "kr": 457, "id": "raizel", "art": "raizel_lineup_hand", "name": "Raizel", "element": "normal", "stars": 5, "class": "S",
         "rarity": "epic", "size": 2.0, "from": "rai",
         "quote": "I did not permit you to move.",
         "skills": [sk("Noblesse's Blessing", "Increases leader's ATK by 25% for 20s", 40, "ATK Up.png",
