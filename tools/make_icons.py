@@ -16,12 +16,10 @@ BADGE, BADGE_R = (205, 203), 45
 STARS = ((60, 11), (243, 46))
 KR = os.path.join(ROOT, "research", "hungryapp", "img")
 PORTRAITS = {
-    "park_ilpyo": "K-375.gif", "awakened_park_ilpyo": "K-376.gif",
-    "yu_mira": "K-378.gif", "awakened_yu_mira": "K-379.gif",
-    "jin_mori": "K-380.gif", "awakened_jin_mori": "K-381.gif",
-    "han_daewi": "K-382.gif", "awakened_han_daewi": "K-383.gif",
+    "awakened_park_ilpyo": "K-376.gif", "awakened_yu_mira": "K-379.gif",
+    "awakened_jin_mori": "K-381.gif", "awakened_han_daewi": "K-383.gif",
 }
-HEADS = {"rai": 0.62, "raizel": 0.62}
+HEADS = {"rai": 0.62, "raizel": 0.62, "park_ilpyo": 0.88, "yu_mira": 0.88, "jin_mori": 0.82, "han_daewi": 0.88}
 PORTRAIT_INSET = 6
 
 

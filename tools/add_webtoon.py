@@ -35,6 +35,8 @@ def sup(name, desc, icon, effects, cd=12.0):
     return {"name": name, "description": desc, "cooldown": cd, "icon": icon, "effects": effects}
 
 
+HUB_ART = {"park_ilpyo": "park_ilpyo_hub", "yu_mira": "yu_mira_hub", "jin_mori": "jin_mori_hub"}
+
 REC_DOWN = sk("Recovery Down", "Decreases 1 enemy's REC by 33% for 20s", 40, "REC Down.png",
               [{"type": "debuff", "stat": "rec", "pct": 0.33, "duration": 20.0, "target": "enemy"}])
 LEADER_HP = ("Increases leader's HP by 50%", {"element": "leader", "stat": "hp", "pct": 0.5})
@@ -152,7 +154,7 @@ def main():
         }
         M[n["id"]] = entry
         sizes.setdefault("guess", {})[n["id"]] = n["size"]
-        install_art(n["id"], n.get("art", n["id"]))
+        install_art(n["id"], n.get("art", HUB_ART.get(n["id"], n["id"])))
         print(n["id"], st["stats_max"], "from", twins[:5])
     for n in NEW:
         line = [n["id"]]
