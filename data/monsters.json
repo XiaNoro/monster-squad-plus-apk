@@ -38186,6 +38186,110 @@
 			"name": "Basic Total Offense Down"
 		}
 	},
+	"han_daewi": {
+		"class": "A",
+		"element": "water",
+		"evolution_tree": [
+			{
+				"material": "",
+				"monster": "han_daewi",
+				"quantity": 1
+			}
+		],
+		"evolve_material": "",
+		"evolve_quantity": 1,
+		"evolves_from": "",
+		"evolves_into": "",
+		"id": "han_daewi",
+		"image": "",
+		"location": "Korean collab (God of High School)",
+		"material": false,
+		"name": "Han Daewi",
+		"passive": "Increases leader's HP by 50%",
+		"passive_effect": {
+			"element": "leader",
+			"pct": 0.5,
+			"stat": "hp"
+		},
+		"quote": "",
+		"rarity": "rare",
+		"skills": [
+			{
+				"description": "Decreases 1 enemy's REC by 33% for 20s",
+				"effects": [
+					{
+						"duration": 20.0,
+						"pct": 0.33,
+						"stat": "rec",
+						"target": "enemy",
+						"type": "debuff"
+					}
+				],
+				"icon": "REC Down.png",
+				"mp": 40,
+				"name": "Recovery Down"
+			},
+			{
+				"description": "Attacks 1 enemy with 200% ATK",
+				"effects": [
+					{
+						"mult": 2.0,
+						"target": "enemy",
+						"type": "damage"
+					}
+				],
+				"icon": "Attack.png",
+				"mp": 60,
+				"name": "Vermilion Bird Kick"
+			},
+			{
+				"description": "Stage 3 shield that absorbs damage for all allies",
+				"effects": [
+					{
+						"duration": 15.0,
+						"stage": 3,
+						"target": "all_allies",
+						"type": "shield"
+					}
+				],
+				"icon": "Shield All.png",
+				"mp": 100,
+				"name": "Water Shield"
+			}
+		],
+		"stars": 3,
+		"stats": {
+			"atk": 160,
+			"def": 32,
+			"hp": 545,
+			"mp": 120,
+			"rec": 141
+		},
+		"stats_estimated": true,
+		"stats_estimated_parts": [
+			"stats",
+			"stats_max"
+		],
+		"stats_max": {
+			"atk": 276,
+			"def": 32,
+			"hp": 806,
+			"rec": 257
+		},
+		"support_skill": {
+			"cooldown": 12.0,
+			"description": "Attacks 1 enemy with 200% ATK",
+			"effects": [
+				{
+					"mult": 2.0,
+					"target": "enemy",
+					"type": "damage"
+				}
+			],
+			"icon": "Attack.png",
+			"name": "Vermilion Bird Kick"
+		}
+	},
 	"hark": {
 		"class": "A",
 		"element": "nature",
@@ -43170,6 +43274,111 @@
 			],
 			"icon": "Silence All.png",
 			"name": "White and Black"
+		}
+	},
+	"jin_mori": {
+		"class": "A",
+		"element": "normal",
+		"evolution_tree": [
+			{
+				"material": "",
+				"monster": "jin_mori",
+				"quantity": 1
+			}
+		],
+		"evolve_material": "",
+		"evolve_quantity": 1,
+		"evolves_from": "",
+		"evolves_into": "",
+		"id": "jin_mori",
+		"image": "",
+		"location": "Korean collab (God of High School)",
+		"material": false,
+		"name": "Jin Mori",
+		"passive": "Increases leader's HP by 50%",
+		"passive_effect": {
+			"element": "leader",
+			"pct": 0.5,
+			"stat": "hp"
+		},
+		"quote": "",
+		"rarity": "rare",
+		"skills": [
+			{
+				"description": "Decreases 1 enemy's REC by 33% for 20s",
+				"effects": [
+					{
+						"duration": 20.0,
+						"pct": 0.33,
+						"stat": "rec",
+						"target": "enemy",
+						"type": "debuff"
+					}
+				],
+				"icon": "REC Down.png",
+				"mp": 40,
+				"name": "Recovery Down"
+			},
+			{
+				"description": "Attacks 1 enemy with 200% ATK",
+				"effects": [
+					{
+						"mult": 2.0,
+						"target": "enemy",
+						"type": "damage"
+					}
+				],
+				"icon": "Attack.png",
+				"mp": 60,
+				"name": "Ruyi"
+			},
+			{
+				"description": "Increases leader's ATK by 80% for 20s",
+				"effects": [
+					{
+						"duration": 20.0,
+						"pct": 0.8,
+						"stat": "atk",
+						"target": "leader",
+						"type": "buff"
+					}
+				],
+				"icon": "ATK Up.png",
+				"mp": 100,
+				"name": "Je-a Bongchim"
+			}
+		],
+		"stars": 3,
+		"stats": {
+			"atk": 160,
+			"def": 32,
+			"hp": 545,
+			"mp": 120,
+			"rec": 141
+		},
+		"stats_estimated": true,
+		"stats_estimated_parts": [
+			"stats",
+			"stats_max"
+		],
+		"stats_max": {
+			"atk": 276,
+			"def": 32,
+			"hp": 806,
+			"rec": 257
+		},
+		"support_skill": {
+			"cooldown": 12.0,
+			"description": "Attacks 1 enemy with 200% ATK",
+			"effects": [
+				{
+					"mult": 2.0,
+					"target": "enemy",
+					"type": "damage"
+				}
+			],
+			"icon": "Attack.png",
+			"name": "Ruyi"
 		}
 	},
 	"jinglbelle": {
@@ -64849,6 +65058,111 @@
 			"name": "Basic Total Defense Down"
 		}
 	},
+	"park_ilpyo": {
+		"class": "A",
+		"element": "fire",
+		"evolution_tree": [
+			{
+				"material": "",
+				"monster": "park_ilpyo",
+				"quantity": 1
+			}
+		],
+		"evolve_material": "",
+		"evolve_quantity": 1,
+		"evolves_from": "",
+		"evolves_into": "",
+		"id": "park_ilpyo",
+		"image": "",
+		"location": "Korean collab (God of High School)",
+		"material": false,
+		"name": "Park Ilpyo",
+		"passive": "Increases leader's HP by 50%",
+		"passive_effect": {
+			"element": "leader",
+			"pct": 0.5,
+			"stat": "hp"
+		},
+		"quote": "",
+		"rarity": "rare",
+		"skills": [
+			{
+				"description": "Decreases 1 enemy's REC by 33% for 20s",
+				"effects": [
+					{
+						"duration": 20.0,
+						"pct": 0.33,
+						"stat": "rec",
+						"target": "enemy",
+						"type": "debuff"
+					}
+				],
+				"icon": "REC Down.png",
+				"mp": 40,
+				"name": "Recovery Down"
+			},
+			{
+				"description": "Attacks 1 enemy with 200% ATK",
+				"effects": [
+					{
+						"mult": 2.0,
+						"target": "enemy",
+						"type": "damage"
+					}
+				],
+				"icon": "Attack.png",
+				"mp": 60,
+				"name": "Three Flame Slash"
+			},
+			{
+				"description": "Increases leader's attack speed by 50% for 20s",
+				"effects": [
+					{
+						"duration": 20.0,
+						"pct": 0.5,
+						"stat": "speed",
+						"target": "leader",
+						"type": "buff"
+					}
+				],
+				"icon": "Speed Up.png",
+				"mp": 100,
+				"name": "Charyeok: Gumiho"
+			}
+		],
+		"stars": 3,
+		"stats": {
+			"atk": 160,
+			"def": 32,
+			"hp": 545,
+			"mp": 120,
+			"rec": 141
+		},
+		"stats_estimated": true,
+		"stats_estimated_parts": [
+			"stats",
+			"stats_max"
+		],
+		"stats_max": {
+			"atk": 276,
+			"def": 32,
+			"hp": 806,
+			"rec": 257
+		},
+		"support_skill": {
+			"cooldown": 12.0,
+			"description": "Attacks 1 enemy with 200% ATK",
+			"effects": [
+				{
+					"mult": 2.0,
+					"target": "enemy",
+					"type": "damage"
+				}
+			],
+			"icon": "Attack.png",
+			"name": "Three Flame Slash"
+		}
+	},
 	"patchee": {
 		"boost_for": {
 			"element": "nature",
@@ -69231,6 +69545,133 @@
 			"name": "Fire of ancient dragon"
 		}
 	},
+	"rai": {
+		"class": "A",
+		"element": "normal",
+		"evolution_tree": [
+			{
+				"material": "rai",
+				"monster": "rai",
+				"quantity": 1
+			},
+			{
+				"material": "",
+				"monster": "raizel",
+				"quantity": 1
+			}
+		],
+		"evolve_material": "rai",
+		"evolve_quantity": 1,
+		"evolves_from": "",
+		"evolves_into": "raizel",
+		"id": "rai",
+		"image": "",
+		"location": "Korean collab (Noblesse)",
+		"material": false,
+		"name": "Rai",
+		"passive": "Increases Normal Monsters' DEF by 15%",
+		"passive_effect": {
+			"element": "normal",
+			"pct": 0.15,
+			"stat": "def"
+		},
+		"quote": "",
+		"rarity": "super_rare",
+		"skills": [
+			{
+				"description": "Attacks 1 enemy with 100% ATK; stuns for 2s",
+				"effects": [
+					{
+						"mult": 1.0,
+						"target": "enemy",
+						"type": "damage"
+					},
+					{
+						"chance": 1.0,
+						"duration": 2.0,
+						"target": "enemy",
+						"type": "stun"
+					}
+				],
+				"icon": "Stun.png",
+				"mp": 60,
+				"name": "Kneel"
+			},
+			{
+				"description": "Stage 2 shield that absorbs damage for all allies",
+				"effects": [
+					{
+						"duration": 15.0,
+						"stage": 2,
+						"target": "all_allies",
+						"type": "shield"
+					}
+				],
+				"icon": "Shield All.png",
+				"mp": 60,
+				"name": "Noblesse's Protection"
+			},
+			{
+				"description": "Attacks all with 75% ATK; inflicts Stage 1 Bleed",
+				"effects": [
+					{
+						"mult": 0.75,
+						"target": "all_enemies",
+						"type": "damage"
+					},
+					{
+						"duration": 10.0,
+						"kind": "bleed",
+						"stage": 1,
+						"target": "all_enemies",
+						"type": "dot"
+					}
+				],
+				"icon": "Bleed All.png",
+				"mp": 100,
+				"name": "Blood Field"
+			}
+		],
+		"stars": 4,
+		"stats": {
+			"atk": 182,
+			"def": 44,
+			"hp": 734,
+			"mp": 160,
+			"rec": 270
+		},
+		"stats_estimated": true,
+		"stats_estimated_parts": [
+			"stats",
+			"stats_max"
+		],
+		"stats_max": {
+			"atk": 240,
+			"def": 44,
+			"hp": 995,
+			"rec": 502
+		},
+		"support_skill": {
+			"cooldown": 12.0,
+			"description": "Attacks all with 75% ATK; inflicts Stage 1 Bleed",
+			"effects": [
+				{
+					"mult": 0.75,
+					"target": "all_enemies",
+					"type": "damage"
+				},
+				{
+					"duration": 10.0,
+					"kind": "bleed",
+					"stage": 1,
+					"target": "all_enemies",
+					"type": "dot"
+				}
+			],
+			"icon": "Bleed All.png",
+			"name": "Blood Field"
+		}
+	},
 	"raingull": {
 		"class": "B",
 		"element": "water",
@@ -69321,6 +69762,147 @@
 			],
 			"icon": "ATK Up.png",
 			"name": "Leader Offense Up"
+		}
+	},
+	"raizel": {
+		"class": "S",
+		"element": "normal",
+		"evolution_tree": [
+			{
+				"material": "rai",
+				"monster": "rai",
+				"quantity": 1
+			},
+			{
+				"material": "",
+				"monster": "raizel",
+				"quantity": 1
+			}
+		],
+		"evolve_material": "",
+		"evolve_quantity": 1,
+		"evolves_from": "rai",
+		"evolves_into": "",
+		"id": "raizel",
+		"image": "",
+		"location": "Korean collab (Noblesse)",
+		"material": false,
+		"name": "Raizel",
+		"passive": "Increases Normal Monsters' ATK by 30%",
+		"passive_effect": {
+			"element": "normal",
+			"pct": 0.3,
+			"stat": "atk"
+		},
+		"quote": "I did not permit you to move.",
+		"rarity": "epic",
+		"skills": [
+			{
+				"description": "Increases leader's ATK by 25% for 20s",
+				"effects": [
+					{
+						"duration": 20.0,
+						"pct": 0.25,
+						"stat": "atk",
+						"target": "leader",
+						"type": "buff"
+					}
+				],
+				"icon": "ATK Up.png",
+				"mp": 40,
+				"name": "Noblesse's Blessing"
+			},
+			{
+				"description": "Attacks 1 enemy with 100% ATK; stuns for 2s",
+				"effects": [
+					{
+						"mult": 1.0,
+						"target": "enemy",
+						"type": "damage"
+					},
+					{
+						"chance": 1.0,
+						"duration": 2.0,
+						"target": "enemy",
+						"type": "stun"
+					}
+				],
+				"icon": "Stun.png",
+				"mp": 60,
+				"name": "Kneel"
+			},
+			{
+				"description": "Attacks all with 75% ATK; inflicts Stage 1 Bleed",
+				"effects": [
+					{
+						"mult": 0.75,
+						"target": "all_enemies",
+						"type": "damage"
+					},
+					{
+						"duration": 10.0,
+						"kind": "bleed",
+						"stage": 1,
+						"target": "all_enemies",
+						"type": "dot"
+					}
+				],
+				"icon": "Bleed All.png",
+				"mp": 100,
+				"name": "Blood Field"
+			},
+			{
+				"description": "Attacks 1 enemy with 450% ATK",
+				"effects": [
+					{
+						"mult": 4.5,
+						"target": "enemy",
+						"type": "damage"
+					}
+				],
+				"icon": "Attack.png",
+				"mp": 150,
+				"name": "Wings of Blood"
+			}
+		],
+		"stars": 5,
+		"stats": {
+			"atk": 391,
+			"def": 60,
+			"hp": 1833,
+			"mp": 200,
+			"rec": 529
+		},
+		"stats_estimated": true,
+		"stats_estimated_parts": [
+			"stats",
+			"stats_max"
+		],
+		"stats_max": {
+			"atk": 507,
+			"def": 60,
+			"hp": 2355,
+			"rec": 848
+		},
+		"support_skill": {
+			"cooldown": 12.0,
+			"description": "Attacks all with 100% ATK; inflicts Stage 1 Bleed",
+			"effects": [
+				{
+					"mult": 1.0,
+					"target": "all_enemies",
+					"type": "damage"
+				},
+				{
+					"duration": 10.0,
+					"kind": "bleed",
+					"stage": 1,
+					"target": "all_enemies",
+					"type": "dot"
+				}
+			],
+			"icon": "Bleed All.png",
+			"name": "Blood Field"
 		}
 	},
 	"rean": {
@@ -95574,6 +96156,111 @@
 			],
 			"icon": "ATK Up.png",
 			"name": "Basic Leader Offense Up"
+		}
+	},
+	"yu_mira": {
+		"class": "A",
+		"element": "nature",
+		"evolution_tree": [
+			{
+				"material": "",
+				"monster": "yu_mira",
+				"quantity": 1
+			}
+		],
+		"evolve_material": "",
+		"evolve_quantity": 1,
+		"evolves_from": "",
+		"evolves_into": "",
+		"id": "yu_mira",
+		"image": "",
+		"location": "Korean collab (God of High School)",
+		"material": false,
+		"name": "Yu Mira",
+		"passive": "Increases leader's HP by 50%",
+		"passive_effect": {
+			"element": "leader",
+			"pct": 0.5,
+			"stat": "hp"
+		},
+		"quote": "",
+		"rarity": "rare",
+		"skills": [
+			{
+				"description": "Decreases 1 enemy's REC by 33% for 20s",
+				"effects": [
+					{
+						"duration": 20.0,
+						"pct": 0.33,
+						"stat": "rec",
+						"target": "enemy",
+						"type": "debuff"
+					}
+				],
+				"icon": "REC Down.png",
+				"mp": 40,
+				"name": "Recovery Down"
+			},
+			{
+				"description": "Attacks 1 enemy with 200% ATK",
+				"effects": [
+					{
+						"mult": 2.0,
+						"target": "enemy",
+						"type": "damage"
+					}
+				],
+				"icon": "Attack.png",
+				"mp": 60,
+				"name": "Moonlight Sword: Ultimate"
+			},
+			{
+				"description": "Increases leader's Critical Hit by 50% for 20s",
+				"effects": [
+					{
+						"duration": 20.0,
+						"pct": 0.5,
+						"stat": "crit",
+						"target": "leader",
+						"type": "buff"
+					}
+				],
+				"icon": "Critical Up.png",
+				"mp": 100,
+				"name": "Charyeok: Lu Bu"
+			}
+		],
+		"stars": 3,
+		"stats": {
+			"atk": 160,
+			"def": 32,
+			"hp": 545,
+			"mp": 120,
+			"rec": 141
+		},
+		"stats_estimated": true,
+		"stats_estimated_parts": [
+			"stats",
+			"stats_max"
+		],
+		"stats_max": {
+			"atk": 276,
+			"def": 32,
+			"hp": 806,
+			"rec": 257
+		},
+		"support_skill": {
+			"cooldown": 12.0,
+			"description": "Attacks 1 enemy with 200% ATK",
+			"effects": [
+				{
+					"mult": 2.0,
+					"target": "enemy",
+					"type": "damage"
+				}
+			],
+			"icon": "Attack.png",
+			"name": "Moonlight Sword: Ultimate"
 		}
 	},
 	"zakum": {
