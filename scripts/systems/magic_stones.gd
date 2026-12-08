@@ -42,6 +42,11 @@ const STONE_SLOT_STEP := 12
 const STONE_SLOT_GEMS := 60
 
 
+static func name_of(stone: Dictionary) -> String:
+	var v := int(stone.get("variant", 0))
+	return "%s Stone%s" % [TYPES[stone.type].name, (" " + VARIANTS[v]) if v > 0 else ""]
+
+
 static func label(stone: Dictionary) -> String:
 	var r := int(stone.rank)
 	var v := int(stone.get("variant", 0))
@@ -75,7 +80,7 @@ static func describe(stone: Dictionary) -> String:
 
 
 static func badge(rank: int) -> Texture2D:
-	return UI.tex("betaGacha00/K_stoneRarity%s_01.png" % ["E", "D", "C", "B", "A", "S", "S"][rank])
+	return UI.tex("betaUI00/Q_class%s_02.png" % RANKS[clampi(rank, 0, RANKS.size() - 1)])
 
 
 static func total_bonuses(stones: Array) -> Dictionary:

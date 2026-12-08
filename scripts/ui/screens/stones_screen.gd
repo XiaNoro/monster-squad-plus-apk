@@ -4,7 +4,11 @@ extends Screen
 const CAT_TABS := {"attack": "ID_tapATK", "defense": "ID_tapDEF", "skill": "ID_tapSK"}
 const TYPE_TINT := {"bravery": Color("ff6a4a"), "windfury": Color("9cf06a"), "thunder": Color("ffe24a"), "destruction": Color("ff4aa8"),
 	"vitality": Color("ff9a9a"), "steel": Color("b8c8d8"), "blessed": Color("7affc8"), "time": Color("8ab8ff"), "clarity": Color("6ae8ff"), "spirit": Color("c88aff")}
-const SORTS := ["Rank", "Type", "Recent"]
+const SORTS := ["Stats", "Rank", "Recent"]
+const VARIANT_GREEN := Color("8be04a")
+const TILE_DARK := Color("524e5a")
+const COUNT_OK := Color("4ad8ff")
+const COUNT_SHORT := Color("ff4a3a")
 const RANK_FILTERS := ["ALL", "E", "D", "C", "B", "A", "S", "S+"]
 const SHORT_STATS := {"speed": "Speed", "crit": "Crit", "crit_dmg": "Crit Dmg", "cooldown": "Cooldown", "mp_regen": "MP Rec"}
 const STAT_ROWS := [["hp", "ID_textHp2", "ID_textHp2_1"], ["atk", "ID_textAp2", "ID_textAp2_1"], ["def", "ID_textDp2", "ID_textDp2_1"], ["rec", "ID_textRe2", "ID_textRe2_1"], ["max_mp", "ID_textMana2", "ID_textMana2_1"]]
@@ -72,15 +76,22 @@ func _borrow_box() -> void:
 		c.size.y -= LIST_CUT
 
 
-static func stone_icon(st: Dictionary, size: float = 92.0) -> Control:
+static func stone_icon(st: Dictionary, size: float = 92.0, bare := false) -> Control:
 	var box := Control.new()
 	box.custom_minimum_size = Vector2(size, size)
 	box.size = Vector2(size, size)
 	box.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	var s := size / 92.0
-	var bg := UI.image(UI.tex("betaUI00/B_monEmpty_04.png"), Vector2(size, size))
-	bg.size = Vector2(size, size)
-	box.add_child(bg)
+	if not bare:
+		var bg := Panel.new()
+		var sb := StyleBoxFlat.new()
+		sb.bg_color = TILE_DARK
+		sb.set_corner_radius_all(int(12 * s))
+		bg.add_theme_stylebox_override("panel", sb)
+		bg.position = Vector2(4, 4) * s
+		bg.size = Vector2(84, 84) * s
+		bg.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		box.add_child(bg)
 	var path := "res://assets/stone_icons/%s.png" % String(st.type)
 	for r in range(clampi(int(st.rank), 0, 6), MagicStones.RANKS.size()):
 		var graded := "res://assets/stone_icons/%s_%s.png" % [String(st.type), MagicStones.RANKS[r]]
@@ -95,18 +106,20 @@ static func stone_icon(st: Dictionary, size: float = 92.0) -> Control:
 	if art == null:
 		gem.self_modulate = TYPE_TINT.get(String(st.type), Color.WHITE)
 	box.add_child(gem)
-	var frame := UI.image(UI.tex("betaUI00/M_attStone_01.png"), Vector2(size, size))
-	frame.size = Vector2(size, size)
-	box.add_child(frame)
-	var badge := UI.image(MagicStones.badge(int(st.rank)), Vector2(44, 38) * s)
-	badge.size = Vector2(44, 38) * s
-	badge.position = Vector2(-4, 58) * s
+	if not bare:
+		var frame := UI.image(UI.tex("betaUI00/M_attStone_01.png"), Vector2(size, size))
+		frame.size = Vector2(size, size)
+		box.add_child(frame)
+	var badge := UI.image(MagicStones.badge(int(st.rank)), Vector2(30, 30) * s)
+	badge.size = Vector2(30, 30) * s
+	badge.position = Vector2(3, 3) * s
 	box.add_child(badge)
 	var v := int(st.get("variant", 0))
 	if v > 0:
-		var l := UI.label(MagicStones.VARIANTS[v], int(18 * s), Color.WHITE)
+		var l := UI.label(MagicStones.VARIANTS[v], int(18 * s), VARIANT_GREEN)
 		l.add_theme_constant_override("outline_size", 4)
-		l.position = Vector2(64, 4) * s
+		l.add_theme_color_override("font_outline_color", Color("1c3b0c"))
+		l.position = Vector2(66, 2) * s
 		box.add_child(l)
 	return box
 
@@ -165,7 +178,7 @@ func _refresh() -> void:
 
 func _refresh_bar() -> void:
 	_box.text("ID_numText", str(Save.free_stones().size()))
-	_box.text("ID_maxText", "/%d" % int(Save.data.stone_cap))
+	_box.text("ID_maxText", " / %d" % int(Save.data.stone_cap))
 	var stack := _picked_stack()
 	_box.node("ID_btnSell").modulate = Color.WHITE if not stack.is_empty() else Color(0.6, 0.6, 0.6)
 
@@ -190,25 +203,12 @@ func _sorted(list: Array) -> Array:
 	match SORTS[_sort]:
 		"Rank":
 			out.sort_custom(func(a, b): return int(a.rank) > int(b.rank) or (int(a.rank) == int(b.rank) and String(a.type) < String(b.type)))
-		"Type":
+		"Stats":
 			out.sort_custom(func(a, b): return String(a.type) < String(b.type) or (String(a.type) == String(b.type) and int(a.rank) > int(b.rank)))
 		_:
 			out.sort_custom(func(a, b): return int(a.uid) > int(b.uid))
 	return out
 
-
-func _by_recipe(list: Array) -> Array:
-	var order := MagicStones.TYPES.keys()
-	var out := list.duplicate()
-	out.sort_custom(func(a, b):
-		var ta := order.find(a.type)
-		var tb := order.find(b.type)
-		if ta != tb:
-			return ta < tb
-		if int(a.rank) != int(b.rank):
-			return int(a.rank) < int(b.rank)
-		return int(a.get("variant", 0)) < int(b.get("variant", 0)))
-	return out
 
 
 func _picked_stack() -> Dictionary:
@@ -242,49 +242,74 @@ func _set_cat(c: String) -> void:
 	_refresh_craft()
 
 
-func _craft_stacks() -> Array:
+func _recipes() -> Array:
 	var out := []
-	for s in Save.stone_stacks(_by_recipe(Save.free_stones())):
-		var st: Dictionary = s.stone
-		if String(MagicStones.TYPES[st.type].cat) != _cat:
+	for t in MagicStones.TYPES:
+		if String(MagicStones.TYPES[t].cat) != _cat:
 			continue
-		if _rank > 0 and int(st.rank) != _rank - 1:
-			continue
-		out.append(s)
+		for r in range(1, MagicStones.RANKS.size()):
+			if _rank > 0 and r != _rank - 1:
+				continue
+			for v in ([0] if r < MagicStones.B else [1, 2, 3]):
+				out.append({"type": t, "rank": r, "variant": v})
 	return out
+
+
+static func recipe_key(st: Dictionary) -> String:
+	return "%s|%d|%d" % [st.type, int(st.rank), int(st.get("variant", 0))]
+
+
+static func material_of(st: Dictionary) -> Dictionary:
+	var r := int(st.rank) - 1
+	return {"type": st.type, "rank": r, "variant": int(st.variant) if r >= MagicStones.B else 0}
+
+
+func _owned(st: Dictionary) -> Array:
+	var k := recipe_key(st)
+	return Save.free_stones().filter(func(x): return recipe_key(x) == k)
+
+
+func _recipe(key: String) -> Dictionary:
+	for st in _recipes():
+		if recipe_key(st) == key:
+			return st
+	return {}
 
 
 func _refresh_craft() -> void:
 	lay.text("ID_LABEL_4", RANK_FILTERS[_rank])
-	var stacks := _craft_stacks()
-	var keys := stacks.map(func(s): return s.key)
+	var recipes := _recipes()
+	var keys := recipes.map(recipe_key)
 	if not _pick in keys:
 		_pick = keys[0] if not keys.is_empty() else ""
 	var rows := []
-	for s in stacks:
-		rows.append(_stone_row(s.stone, s.uids.size(), s.key == _pick, _select_group.bind(s.key)))
+	for st in recipes:
+		var locked: bool = not MagicStones.craft_requirements(material_of(st), int(Save.data.tower_floor)).ok
+		rows.append(_stone_row(st, _owned(st).size(), recipe_key(st) == _pick, locked, _select_group.bind(recipe_key(st))))
 	if rows.is_empty():
-		var what := "" if _rank == 0 else "rank %s " % RANK_FILTERS[_rank]
-		var l := _brown(UI.label("No %s%s stones.\nClear Sky Tower floors to find Magic Stones." % [what, _cat], 20), 20)
+		var l := _brown(UI.label("Rank E stones can't be crafted.\nFind them in the Sky Tower.", 20), 20)
 		l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		l.custom_minimum_size = Vector2(400, 120)
 		l.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 		rows.append(l)
 	lay.list_into("ID_arrayPosition", rows, 2)
-	_fill_craft(_picked_stack())
+	_fill_craft(_recipe(_pick))
 	_refresh_bar()
 
 
-func _stone_row(st: Dictionary, count: int, selected: bool, on_tap: Callable) -> Control:
+func _stone_row(st: Dictionary, count: int, selected: bool, locked: bool, on_tap: Callable) -> Control:
 	var s := Layout.instance("R_comStoneSlot")
-	s.text("ID_stoneName", MagicStones.label(st))
+	s.text("ID_stoneName", MagicStones.name_of(st))
 	(s.node("ID_stoneName") as Label).autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	_brown(s.node("ID_stoneName") as Label, 19)
-	s.text("ID_numText", "x%d" % count)
+	var n := s.text("ID_numText", str(count))
+	if n:
+		n.add_theme_color_override("font_color", COUNT_OK)
 	s.put("ID_stoneIcon_70%", stone_icon(st, 64))
 	s.show("ID_select", selected)
-	s.hide_all(["ID_stoneLock", "ID_tagNew"])
+	s.show("ID_stoneLock", locked)
+	s.show("ID_tagNew", false)
 	(s.node("ID_stoneSlot") as BaseButton).pressed.connect(on_tap)
 	return s.root
 
@@ -295,14 +320,7 @@ func _select_group(k: String) -> void:
 	_refresh_craft()
 
 
-func _craft_result(st: Dictionary) -> Dictionary:
-	if int(st.rank) >= MagicStones.SP:
-		return st
-	var next := int(st.rank) + 1
-	return {"type": st.type, "rank": next, "variant": 0 if next == MagicStones.B else int(st.get("variant", 0))}
-
-
-func _fill_craft(stack: Dictionary) -> void:
+func _fill_craft(st: Dictionary) -> void:
 	var holder := lay.node("ID_previewStone")
 	for c in holder.get_children():
 		if c.has_meta("icon"):
@@ -312,96 +330,69 @@ func _fill_craft(stack: Dictionary) -> void:
 		for c in m.get_children():
 			c.queue_free()
 		lay.show("ID_Matl_%d" % (k + 1), false)
-	if stack.is_empty():
+	if st.is_empty():
 		lay.text("ID_txtStoneName", "-")
 		lay.text("ID_txtStoneDes", "")
 		lay.text("ID_txtCondition", "")
 		lay.text("ID_goldText", "0")
 		lay.node("ID_btnCreate").modulate = Color(0.55, 0.55, 0.55)
 		return
-	var st: Dictionary = stack.stone
-	var have: int = stack.uids.size()
-	var top := int(st.rank) >= MagicStones.SP
-	var result := _craft_result(st)
-	var icon := stone_icon(result, 120)
+	var mat := material_of(st)
+	var have := _owned(mat).size()
+	var icon := stone_icon(st, 120, true)
 	icon.set_meta("icon", true)
 	icon.position = Vector2(22, 18)
 	holder.add_child(icon)
-	UI.fit_text(lay.text("ID_txtStoneName", MagicStones.label(result)), 22, 14)
-	var lines := "- " + MagicStones.describe(result).replace(",  ", "\n- ")
-	if int(result.rank) == MagicStones.B and not top:
-		lines += "\n- Pick I, II or III when crafting"
-	var des := _brown(lay.text("ID_txtStoneDes", lines), 16)
+	UI.fit_text(lay.text("ID_txtStoneName", MagicStones.name_of(st)), 22, 14)
+	var des := _brown(lay.text("ID_txtStoneDes", MagicStones.describe(st).replace(",  ", "\n")), 16)
 	des.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	lay.text("ID_txtMatl", "Material")
-	var req := MagicStones.craft_requirements(st, int(Save.data.tower_floor))
-	var need := int(req.get("count", 0))
+	var req := MagicStones.craft_requirements(mat, int(Save.data.tower_floor))
+	var need := int(req.get("count", MagicStones.CRAFT_COUNT[int(st.rank)]))
 	var cond := lay.text("ID_txtCondition", "")
-	if top:
-		cond.text = "Highest rank. It can't be crafted further."
-		_brown(cond, 20)
-	elif not req.ok:
-		cond.text = "Required Skytower's floor : %d" % int(req.get("floor", 0))
+	if not req.ok:
+		cond.text = "Requirement: Sky Tower F%d" % int(req.get("floor", 0))
 		cond.add_theme_color_override("font_color", Color("e0301a"))
-	else:
-		cond.text = "Can craft: %d" % (have / need if need > 0 else 0)
-		_brown(cond, 20)
-	if not top:
-		need = int(req.get("count", MagicStones.CRAFT_COUNT[int(st.rank) + 1]))
-	var boxes := need if need <= 4 else 1
 	for k in 4:
-		var show := k < boxes
-		lay.show("ID_Matl_%d" % (k + 1), show)
-		if not show:
-			continue
-		var per := 1 if need <= 4 else need
-		lay.put("ID_Matl%d" % (k + 1), stone_icon(st, 92))
-		var got := (1 if have > k else 0) if need <= 4 else have
-		lay.show("ID_txtNumCan_%d" % (k + 1), got >= per)
-		lay.show("ID_txtNumCant_%d" % (k + 1), got < per)
-		lay.text("ID_txtNumCan_%d" % (k + 1), "%d/%d" % [got, per])
-		lay.text("ID_txtNumCant_%d" % (k + 1), "%d/%d" % [got, per])
-		(lay.node("ID_txtNumCant_%d" % (k + 1)) as Label).add_theme_color_override("font_color", Color("ff6a5a"))
-	lay.text("ID_goldText", Screen._thousands(int(req.get("cost", 0))) if not top else "-")
+		lay.show("ID_Matl_%d" % (k + 1), true)
+		if k > 0:
+			lay.show("ID_txtNumCan_%d" % (k + 1), false)
+			lay.show("ID_txtNumCant_%d" % (k + 1), false)
+	lay.put("ID_Matl1", stone_icon(mat, 92))
+	var count := "%02d/%02d" % [have, need]
+	lay.show("ID_txtNumCan_1", have >= need)
+	lay.show("ID_txtNumCant_1", have < need)
+	lay.text("ID_txtNumCan_1", count)
+	lay.text("ID_txtNumCant_1", count)
+	(lay.node("ID_txtNumCan_1") as Label).add_theme_color_override("font_color", COUNT_OK)
+	(lay.node("ID_txtNumCant_1") as Label).add_theme_color_override("font_color", COUNT_SHORT)
+	lay.text("ID_goldText", str(int(req.get("cost", MagicStones.CRAFT_COST[int(st.rank)]))))
 	lay.node("ID_btnCreate").modulate = Color.WHITE if req.ok and have >= need else Color(0.55, 0.55, 0.55)
 
 
 func _craft() -> void:
-	var stack := _picked_stack()
-	if stack.is_empty():
+	var st := _recipe(_pick)
+	if st.is_empty():
 		return
-	var st: Dictionary = stack.stone
-	var req := MagicStones.craft_requirements(st, int(Save.data.tower_floor))
+	var mat := material_of(st)
+	var req := MagicStones.craft_requirements(mat, int(Save.data.tower_floor))
 	if not req.ok:
 		UI.notice(self, "Notice", String(req.reason) + ".")
 		return
-	if stack.uids.size() < int(req.count):
-		UI.notice(self, "Notice", "You need %d of this stone to craft." % int(req.count))
+	var stock := _owned(mat)
+	if stock.size() < int(req.count):
+		UI.notice(self, "Notice", "Not enough material.")
 		return
 	if int(Save.data.gold) < int(req.cost):
 		UI.notice(self, "Notice", "Not enough Gold.")
 		return
-	if int(req.rank) == MagicStones.B:
-		var body := VBoxContainer.new()
-		var buttons := []
-		for v in range(1, 4):
-			var t := {"type": st.type, "rank": MagicStones.B, "variant": v}
-			body.add_child(_brown(UI.label("%s:  %s" % [MagicStones.label(t), MagicStones.describe(t)], 18)))
-			buttons.append({"text": MagicStones.VARIANTS[v], "color": "yellow", "cb": _do_craft.bind(int(st.uid), v)})
-		buttons.append({"text": "Cancel", "color": "blue"})
-		UI.dialog(self, "Choose a type", body, buttons)
-		return
-	_do_craft(int(st.uid), int(st.get("variant", 0)))
-
-
-func _do_craft(stone_uid: int, variant: int) -> void:
-	var r := Save.craft_stone(stone_uid, variant)
+	var r := Save.craft_stone(int(stock[0].uid), int(st.variant))
 	if not r.ok:
 		UI.notice(self, "Notice", String(r.reason))
 		return
 	Sfx.play("buff_big")
 	_refresh_craft()
-	UI.notice(self, "Craft", "Crafted %s!" % MagicStones.label(r.stone))
+	UI.notice(self, "Notice", "You crafted a Magic Stone.")
 
 
 func _open_sell() -> void:
@@ -512,7 +503,7 @@ func _refresh_equip() -> void:
 			ll.text = ""
 			for c in ll.get_children():
 				if c is Label:
-					(c as Label).text = "%d Gems" % MagicStones.THIRD_SLOT_GEMS
+					(c as Label).text = "Expand"
 		lay.show("ID_stone%dChange" % n, i == _slot and not locked)
 	var sel_uid := _picked_uid()
 	var st_sel := Save.get_stone(sel_uid) if sel_uid >= 0 else {}
@@ -559,8 +550,10 @@ func _refresh_equip() -> void:
 		l.clip_text = true
 		l.size.x = w
 	var cost: int = MagicStones.EQUIP_COST[int(st_sel.rank)] if not st_sel.is_empty() else 0
-	lay.text("ID_goldText", Screen._thousands(cost))
+	lay.text("ID_goldText", str(cost) if cost > 0 else "")
 	lay.node("ID_btnEquip").modulate = Color.WHITE if not st_sel.is_empty() else Color(0.55, 0.55, 0.55)
+	for c in lay.node("ID_btnEquip").find_children("*", "Label", true, false):
+		(c as Label).text = "Equip" if not st_sel.is_empty() else "Select"
 
 
 func _fit_effects(fx: Label, extra: Array) -> void:
