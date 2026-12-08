@@ -59,6 +59,19 @@ func _ready() -> void:
 					break
 	check(off.is_empty() and checked > 1000, "every percentage in %d skill descriptions is in its effects %s" % [checked, off.slice(0, 8)])
 
+	print("evolution trees")
+	var treeless := []
+	for id in DB.monsters:
+		var m: Dictionary = DB.monsters[id]
+		if String(m.get("evolves_into", "")) == "" and String(m.get("evolves_from", "")) == "":
+			continue
+		var tree: Array = m.get("evolution_tree", [])
+		if tree.size() < 2 or not tree.any(func(s): return s.monster == id):
+			treeless.append(id)
+	check(treeless.is_empty(), "every monster in an evolution line has its tree %s" % [treeless])
+	var skel: Array = DB.monster("skeleme").evolution_tree.map(func(s): return s.monster)
+	check(skel == ["skulme", "skelme", "skeleme"] and DB.monster("skelme").evolve_material == "skelme", "Skulme > Skelme > Skeleme line")
+
 	print("sky tower bought drops")
 	var bad_floors := []
 	for f in range(1, SkyTower.FLOORS + 1):

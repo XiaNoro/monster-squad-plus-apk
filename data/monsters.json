@@ -190,8 +190,24 @@
 	"ami": {
 		"class": "B",
 		"element": "normal",
-		"evolution_tree": [],
-		"evolve_material": "",
+		"evolution_tree": [
+			{
+				"material": "cubat",
+				"monster": "ami",
+				"quantity": 1
+			},
+			{
+				"material": "cuburak",
+				"monster": "amia",
+				"quantity": 1
+			},
+			{
+				"material": "",
+				"monster": "amiyom",
+				"quantity": 1
+			}
+		],
+		"evolve_material": "cubat",
 		"evolve_quantity": 1,
 		"evolves_from": "",
 		"evolves_into": "amia",
@@ -296,8 +312,24 @@
 	"amia": {
 		"class": "B",
 		"element": "normal",
-		"evolution_tree": [],
-		"evolve_material": "",
+		"evolution_tree": [
+			{
+				"material": "cubat",
+				"monster": "ami",
+				"quantity": 1
+			},
+			{
+				"material": "cuburak",
+				"monster": "amia",
+				"quantity": 1
+			},
+			{
+				"material": "",
+				"monster": "amiyom",
+				"quantity": 1
+			}
+		],
+		"evolve_material": "cuburak",
 		"evolve_quantity": 1,
 		"evolves_from": "ami",
 		"evolves_into": "amiyom",
@@ -3481,7 +3513,7 @@
 				"quantity": 1
 			},
 			{
-				"material": "d_fruit",
+				"material": "p_drank",
 				"monster": "spike_bonk",
 				"quantity": 1
 			},
@@ -3698,7 +3730,33 @@
 	"astral_eldragon": {
 		"class": "S",
 		"element": "normal",
-		"evolution_tree": [],
+		"evolution_tree": [
+			{
+				"material": "cubi",
+				"monster": "star_eldrake",
+				"quantity": 1
+			},
+			{
+				"material": "",
+				"monster": "meteor_eldragon",
+				"quantity": 1
+			},
+			{
+				"material": "",
+				"monster": "void_eldragon",
+				"quantity": 1
+			},
+			{
+				"material": "",
+				"monster": "astral_eldragon",
+				"quantity": 1
+			},
+			{
+				"material": "",
+				"monster": "stellar_eldragon",
+				"quantity": 1
+			}
+		],
 		"evolve_material": "",
 		"evolve_quantity": 1,
 		"evolves_from": "void_eldragon",
@@ -8167,16 +8225,6 @@
 		"evolution_tree": [
 			{
 				"material": "",
-				"monster": "blue_snake",
-				"quantity": 1
-			},
-			{
-				"material": "",
-				"monster": "water_snake",
-				"quantity": 1
-			},
-			{
-				"material": "",
 				"monster": "imuki",
 				"quantity": 1
 			},
@@ -9791,8 +9839,24 @@
 	"burdon": {
 		"class": "A",
 		"element": "normal",
-		"evolution_tree": [],
-		"evolve_material": "",
+		"evolution_tree": [
+			{
+				"material": "torni",
+				"monster": "burdon",
+				"quantity": 1
+			},
+			{
+				"material": "tornido",
+				"monster": "gusdon",
+				"quantity": 1
+			},
+			{
+				"material": "",
+				"monster": "katadon",
+				"quantity": 1
+			}
+		],
+		"evolve_material": "torni",
 		"evolve_quantity": 1,
 		"evolves_from": "",
 		"evolves_into": "gusdon",
@@ -21057,9 +21121,20 @@
 	"drakoon": {
 		"class": "S",
 		"element": "nature",
-		"evolution_tree": [],
-		"evolve_material": "",
-		"evolve_quantity": 1,
+		"evolution_tree": [
+			{
+				"material": "naturus",
+				"monster": "drakoon",
+				"quantity": 7
+			},
+			{
+				"material": "",
+				"monster": "drakan",
+				"quantity": 1
+			}
+		],
+		"evolve_material": "naturus",
+		"evolve_quantity": 7,
 		"evolves_from": "",
 		"evolves_into": "drakan",
 		"id": "drakoon",
@@ -21184,8 +21259,24 @@
 	"dratula": {
 		"class": "A",
 		"element": "normal",
-		"evolution_tree": [],
-		"evolve_material": "",
+		"evolution_tree": [
+			{
+				"material": "sir_swoosh",
+				"monster": "dratula",
+				"quantity": 1
+			},
+			{
+				"material": "torni",
+				"monster": "tramula",
+				"quantity": 1
+			},
+			{
+				"material": "",
+				"monster": "trapula",
+				"quantity": 1
+			}
+		],
+		"evolve_material": "sir_swoosh",
 		"evolve_quantity": 1,
 		"evolves_from": "",
 		"evolves_into": "tramula",
@@ -25797,7 +25888,18 @@
 	"fire_sprite": {
 		"class": "A",
 		"element": "fire",
-		"evolution_tree": [],
+		"evolution_tree": [
+			{
+				"material": "",
+				"monster": "fire_sprite",
+				"quantity": 1
+			},
+			{
+				"material": "",
+				"monster": "flame_sprite",
+				"quantity": 1
+			}
+		],
 		"evolve_material": "",
 		"evolve_quantity": 1,
 		"evolves_from": "",
@@ -26234,7 +26336,7 @@
 				"quantity": 1
 			},
 			{
-				"material": "firukis",
+				"material": "",
 				"monster": "firukis",
 				"quantity": 1
 			}
@@ -26356,7 +26458,7 @@
 				"quantity": 1
 			},
 			{
-				"material": "firukis",
+				"material": "",
 				"monster": "firukis",
 				"quantity": 1
 			}
@@ -26491,7 +26593,7 @@
 				"quantity": 1
 			},
 			{
-				"material": "firukis",
+				"material": "",
 				"monster": "firukis",
 				"quantity": 1
 			}
@@ -27367,7 +27469,18 @@
 	"flame_sprite": {
 		"class": "S",
 		"element": "fire",
-		"evolution_tree": [],
+		"evolution_tree": [
+			{
+				"material": "",
+				"monster": "fire_sprite",
+				"quantity": 1
+			},
+			{
+				"material": "",
+				"monster": "flame_sprite",
+				"quantity": 1
+			}
+		],
 		"evolve_material": "",
 		"evolve_quantity": 1,
 		"evolves_from": "fire_sprite",
@@ -29050,7 +29163,7 @@
 				"quantity": 1
 			},
 			{
-				"material": "goldbat",
+				"material": "",
 				"monster": "fortina",
 				"quantity": 1
 			}
@@ -29146,8 +29259,29 @@
 	"forina": {
 		"class": "B",
 		"element": "normal",
-		"evolution_tree": [],
-		"evolve_material": "",
+		"evolution_tree": [
+			{
+				"material": "cubat",
+				"monster": "forin",
+				"quantity": 1
+			},
+			{
+				"material": "cuburak",
+				"monster": "forina",
+				"quantity": 1
+			},
+			{
+				"material": "goldbat",
+				"monster": "forinas",
+				"quantity": 1
+			},
+			{
+				"material": "",
+				"monster": "fortina",
+				"quantity": 1
+			}
+		],
+		"evolve_material": "cuburak",
 		"evolve_quantity": 1,
 		"evolves_from": "forin",
 		"evolves_into": "forinas",
@@ -29258,8 +29392,29 @@
 	"forinas": {
 		"class": "B",
 		"element": "normal",
-		"evolution_tree": [],
-		"evolve_material": "",
+		"evolution_tree": [
+			{
+				"material": "cubat",
+				"monster": "forin",
+				"quantity": 1
+			},
+			{
+				"material": "cuburak",
+				"monster": "forina",
+				"quantity": 1
+			},
+			{
+				"material": "goldbat",
+				"monster": "forinas",
+				"quantity": 1
+			},
+			{
+				"material": "",
+				"monster": "fortina",
+				"quantity": 1
+			}
+		],
+		"evolve_material": "goldbat",
 		"evolve_quantity": 1,
 		"evolves_from": "forina",
 		"evolves_into": "fortina",
@@ -32143,7 +32298,7 @@
 				"quantity": 1
 			},
 			{
-				"material": "woods_kong",
+				"material": "",
 				"monster": "ghoulbloom",
 				"quantity": 1
 			}
@@ -35044,7 +35199,7 @@
 				"quantity": 1
 			},
 			{
-				"material": "granubis",
+				"material": "",
 				"monster": "granubis",
 				"quantity": 1
 			}
@@ -37582,17 +37737,17 @@
 				"quantity": 3
 			},
 			{
-				"material": "guardhunt",
+				"material": "guardwolf",
 				"monster": "guardwolf",
 				"quantity": 2
 			},
 			{
-				"material": "guardwolf",
+				"material": "aquarell",
 				"monster": "kaowolf",
 				"quantity": 1
 			},
 			{
-				"material": "aquarell",
+				"material": "",
 				"monster": "kaolycan",
 				"quantity": 1
 			}
@@ -40878,7 +41033,18 @@
 	"imuki": {
 		"class": "A",
 		"element": "water",
-		"evolution_tree": [],
+		"evolution_tree": [
+			{
+				"material": "",
+				"monster": "imuki",
+				"quantity": 1
+			},
+			{
+				"material": "",
+				"monster": "blue_dragongod",
+				"quantity": 1
+			}
+		],
 		"evolve_material": "",
 		"evolve_quantity": 1,
 		"evolves_from": "",
@@ -51756,7 +51922,7 @@
 			{
 				"material": "naturus",
 				"monster": "megaboom",
-				"quantity": 2
+				"quantity": 1
 			},
 			{
 				"material": "",
@@ -53086,7 +53252,23 @@
 	"memew": {
 		"class": "A",
 		"element": "normal",
-		"evolution_tree": [],
+		"evolution_tree": [
+			{
+				"material": "no_kong",
+				"monster": "memew",
+				"quantity": 1
+			},
+			{
+				"material": "nono_kong",
+				"monster": "charmew",
+				"quantity": 1
+			},
+			{
+				"material": "",
+				"monster": "charismew",
+				"quantity": 1
+			}
+		],
 		"evolve_material": "no_kong",
 		"evolve_quantity": 1,
 		"evolves_from": "",
@@ -53406,7 +53588,33 @@
 	"meteor_eldragon": {
 		"class": "A",
 		"element": "normal",
-		"evolution_tree": [],
+		"evolution_tree": [
+			{
+				"material": "cubi",
+				"monster": "star_eldrake",
+				"quantity": 1
+			},
+			{
+				"material": "",
+				"monster": "meteor_eldragon",
+				"quantity": 1
+			},
+			{
+				"material": "",
+				"monster": "void_eldragon",
+				"quantity": 1
+			},
+			{
+				"material": "",
+				"monster": "astral_eldragon",
+				"quantity": 1
+			},
+			{
+				"material": "",
+				"monster": "stellar_eldragon",
+				"quantity": 1
+			}
+		],
 		"evolve_material": "",
 		"evolve_quantity": 1,
 		"evolves_from": "star_eldrake",
@@ -55574,7 +55782,23 @@
 	"minohawk": {
 		"class": "B",
 		"element": "normal",
-		"evolution_tree": [],
+		"evolution_tree": [
+			{
+				"material": "seree",
+				"monster": "minohawket",
+				"quantity": 1
+			},
+			{
+				"material": "seruus",
+				"monster": "minohawker",
+				"quantity": 1
+			},
+			{
+				"material": "",
+				"monster": "minohawk",
+				"quantity": 1
+			}
+		],
 		"evolve_material": "",
 		"evolve_quantity": 1,
 		"evolves_from": "minohawker",
@@ -55670,8 +55894,24 @@
 	"minohawker": {
 		"class": "B",
 		"element": "normal",
-		"evolution_tree": [],
-		"evolve_material": "",
+		"evolution_tree": [
+			{
+				"material": "seree",
+				"monster": "minohawket",
+				"quantity": 1
+			},
+			{
+				"material": "seruus",
+				"monster": "minohawker",
+				"quantity": 1
+			},
+			{
+				"material": "",
+				"monster": "minohawk",
+				"quantity": 1
+			}
+		],
+		"evolve_material": "seruus",
 		"evolve_quantity": 1,
 		"evolves_from": "minohawket",
 		"evolves_into": "minohawk",
@@ -55778,7 +56018,7 @@
 				"quantity": 1
 			},
 			{
-				"material": "seruus",
+				"material": "",
 				"monster": "minohawk",
 				"quantity": 1
 			}
@@ -59809,9 +60049,9 @@
 				"quantity": 2
 			},
 			{
-				"material": "necro_horn",
+				"material": "",
 				"monster": "necro_moncer",
-				"quantity": 2
+				"quantity": 1
 			}
 		],
 		"evolve_material": "necro_horn",
@@ -60086,7 +60326,7 @@
 			{
 				"material": "",
 				"monster": "necro_moncer",
-				"quantity": 2
+				"quantity": 1
 			}
 		],
 		"evolve_material": "",
@@ -63808,7 +64048,7 @@
 		"element": "nature",
 		"evolution_tree": [
 			{
-				"material": "sir_swoosh",
+				"material": "sir_woosh",
 				"monster": "pandy",
 				"quantity": 1
 			},
@@ -71978,7 +72218,7 @@
 			{
 				"material": "rollin_coral",
 				"monster": "rollin_coral",
-				"quantity": 1
+				"quantity": 2
 			},
 			{
 				"material": "rushin_coral",
@@ -74083,7 +74323,7 @@
 			{
 				"material": "skeldrip",
 				"monster": "sharp_ena",
-				"quantity": 1
+				"quantity": 2
 			},
 			{
 				"material": "skeledrip",
@@ -74102,7 +74342,7 @@
 			}
 		],
 		"evolve_material": "skeldrip",
-		"evolve_quantity": 1,
+		"evolve_quantity": 2,
 		"evolves_from": "",
 		"evolves_into": "frost_ena",
 		"id": "sharp_ena",
@@ -74209,7 +74449,7 @@
 			{
 				"material": "skelfire",
 				"monster": "sharp_hy",
-				"quantity": 1
+				"quantity": 2
 			},
 			{
 				"material": "skelefire",
@@ -74228,7 +74468,7 @@
 			}
 		],
 		"evolve_material": "skelfire",
-		"evolve_quantity": 1,
+		"evolve_quantity": 2,
 		"evolves_from": "",
 		"evolves_into": "flame_hy",
 		"id": "sharp_hy",
@@ -76599,7 +76839,23 @@
 	"skeleme": {
 		"class": "A",
 		"element": "normal",
-		"evolution_tree": [],
+		"evolution_tree": [
+			{
+				"material": "skulme",
+				"monster": "skulme",
+				"quantity": 3
+			},
+			{
+				"material": "skelme",
+				"monster": "skelme",
+				"quantity": 2
+			},
+			{
+				"material": "",
+				"monster": "skeleme",
+				"quantity": 1
+			}
+		],
 		"evolve_material": "",
 		"evolve_quantity": 1,
 		"evolves_from": "skelme",
@@ -76789,9 +77045,25 @@
 	"skelme": {
 		"class": "A",
 		"element": "normal",
-		"evolution_tree": [],
-		"evolve_material": "",
-		"evolve_quantity": 1,
+		"evolution_tree": [
+			{
+				"material": "skulme",
+				"monster": "skulme",
+				"quantity": 3
+			},
+			{
+				"material": "skelme",
+				"monster": "skelme",
+				"quantity": 2
+			},
+			{
+				"material": "",
+				"monster": "skeleme",
+				"quantity": 1
+			}
+		],
+		"evolve_material": "skelme",
+		"evolve_quantity": 2,
 		"evolves_from": "skulme",
 		"evolves_into": "skeleme",
 		"id": "skelme",
@@ -77164,9 +77436,25 @@
 	"skulme": {
 		"class": "A",
 		"element": "normal",
-		"evolution_tree": [],
-		"evolve_material": "",
-		"evolve_quantity": 1,
+		"evolution_tree": [
+			{
+				"material": "skulme",
+				"monster": "skulme",
+				"quantity": 3
+			},
+			{
+				"material": "skelme",
+				"monster": "skelme",
+				"quantity": 2
+			},
+			{
+				"material": "",
+				"monster": "skeleme",
+				"quantity": 1
+			}
+		],
+		"evolve_material": "skulme",
+		"evolve_quantity": 3,
 		"evolves_from": "",
 		"evolves_into": "skelme",
 		"id": "skulme",
@@ -80409,6 +80697,21 @@
 				"material": "",
 				"monster": "meteor_eldragon",
 				"quantity": 1
+			},
+			{
+				"material": "",
+				"monster": "void_eldragon",
+				"quantity": 1
+			},
+			{
+				"material": "",
+				"monster": "astral_eldragon",
+				"quantity": 1
+			},
+			{
+				"material": "",
+				"monster": "stellar_eldragon",
+				"quantity": 1
 			}
 		],
 		"evolve_material": "cubi",
@@ -80504,7 +80807,33 @@
 	"stellar_eldragon": {
 		"class": "S+",
 		"element": "normal",
-		"evolution_tree": [],
+		"evolution_tree": [
+			{
+				"material": "cubi",
+				"monster": "star_eldrake",
+				"quantity": 1
+			},
+			{
+				"material": "",
+				"monster": "meteor_eldragon",
+				"quantity": 1
+			},
+			{
+				"material": "",
+				"monster": "void_eldragon",
+				"quantity": 1
+			},
+			{
+				"material": "",
+				"monster": "astral_eldragon",
+				"quantity": 1
+			},
+			{
+				"material": "",
+				"monster": "stellar_eldragon",
+				"quantity": 1
+			}
+		],
 		"evolve_material": "",
 		"evolve_quantity": 1,
 		"evolves_from": "astral_eldragon",
@@ -82165,9 +82494,9 @@
 				"quantity": 3
 			},
 			{
-				"material": "prism_kong",
+				"material": "",
 				"monster": "slayergal",
-				"quantity": 3
+				"quantity": 1
 			}
 		],
 		"evolve_material": "prism_kong",
@@ -84919,7 +85248,7 @@
 		"element": "fire",
 		"evolution_tree": [
 			{
-				"material": "lil_swoosh",
+				"material": "lil_fwoosh",
 				"monster": "trama",
 				"quantity": 1
 			},
@@ -85651,7 +85980,23 @@
 	"trapula": {
 		"class": "A",
 		"element": "normal",
-		"evolution_tree": [],
+		"evolution_tree": [
+			{
+				"material": "sir_swoosh",
+				"monster": "dratula",
+				"quantity": 1
+			},
+			{
+				"material": "torni",
+				"monster": "tramula",
+				"quantity": 1
+			},
+			{
+				"material": "",
+				"monster": "trapula",
+				"quantity": 1
+			}
+		],
 		"evolve_material": "",
 		"evolve_quantity": 1,
 		"evolves_from": "tramula",
@@ -90432,7 +90777,33 @@
 	"void_eldragon": {
 		"class": "A",
 		"element": "normal",
-		"evolution_tree": [],
+		"evolution_tree": [
+			{
+				"material": "cubi",
+				"monster": "star_eldrake",
+				"quantity": 1
+			},
+			{
+				"material": "",
+				"monster": "meteor_eldragon",
+				"quantity": 1
+			},
+			{
+				"material": "",
+				"monster": "void_eldragon",
+				"quantity": 1
+			},
+			{
+				"material": "",
+				"monster": "astral_eldragon",
+				"quantity": 1
+			},
+			{
+				"material": "",
+				"monster": "stellar_eldragon",
+				"quantity": 1
+			}
+		],
 		"evolve_material": "",
 		"evolve_quantity": 1,
 		"evolves_from": "meteor_eldragon",
@@ -93955,7 +94326,23 @@
 	"wolverin": {
 		"class": "S",
 		"element": "normal",
-		"evolution_tree": [],
+		"evolution_tree": [
+			{
+				"material": "sir_swoosh",
+				"monster": "wolverin",
+				"quantity": 1
+			},
+			{
+				"material": "marell",
+				"monster": "armorin",
+				"quantity": 1
+			},
+			{
+				"material": "",
+				"monster": "goldverin",
+				"quantity": 1
+			}
+		],
 		"evolve_material": "sir_swoosh",
 		"evolve_quantity": 1,
 		"evolves_from": "",
