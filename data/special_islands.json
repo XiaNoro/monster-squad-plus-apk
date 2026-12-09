@@ -2709,7 +2709,7 @@
                     "rare": [
                         {
                             "id": "bern",
-                            "chance": 0.1
+                            "chance": 0.01
                         }
                     ]
                 }

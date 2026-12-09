@@ -13,7 +13,8 @@ const FIRST_CLEAR_GEMS := [2, 3, 4, 4, 4, 7, 7, 7]
 const ISLAND_CLEAR_GEMS := [10, 20, 20, 40, 60, 100, 120, 150]
 const DROP_CHANCE := 0.12
 const BOSS_DROP_CHANCE := 0.05
-const SPECIAL_BOSS_DROP_CHANCE := 0.35
+const SPECIAL_DROP_CHANCE := 0.05
+const SPECIAL_BOSS_DROP_CHANCE := 0.04
 const STAGE_BACKDROPS := {
 	"sprout_island": [[3, "sprout_trail"], [6, "sprout_meadow"]],
 	"lake_island": [[4, "lake_river"], [12, "lake_pond"]],
@@ -128,6 +129,7 @@ static func special_quest(special: Dictionary, index: int) -> Dictionary:
 		"red_cube_chance": float(q.get("red_cube_chance", 0.0)),
 		"exp": float(q.get("exp", 50.0 + 17.0 * order_equiv)) * Events.mult("xp", special.id),
 		"drops": (kind != "exp" and kind != "gold") or q.has("drops"),
+		"drop_chance": SPECIAL_DROP_CHANCE,
 		"boss_drop_chance": SPECIAL_BOSS_DROP_CHANCE,
 		"drop_mult": Events.mult("cube", special.id) * float(q.get("drop_mult", 1.0)),
 		"drop_level": q.get("drop_level", [1, 1]),
@@ -218,7 +220,7 @@ static func roll_kill(quest: Dictionary, state: Dictionary, id: String, first_cl
 	if not forced and not pool.is_empty() and not pool.has(id) and not rare.has(id):
 		return {}
 	var is_boss: bool = id == quest.boss and not state.boss_dropped
-	var chance: float = (float(quest.boss_drop_chance) if is_boss else DROP_CHANCE) * float(quest.get("drop_mult", 1.0))
+	var chance: float = (float(quest.boss_drop_chance) if is_boss else float(quest.get("drop_chance", DROP_CHANCE))) * float(quest.get("drop_mult", 1.0))
 	if Save.item_boost_left("drop") > 0:
 		chance *= 2.0
 	if is_boss and first_clear and quest.first_clear_drop:

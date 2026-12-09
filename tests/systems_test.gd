@@ -268,6 +268,17 @@ func _ready() -> void:
 	var four: Dictionary = DB.special("elemental_island").quests[4]
 	var cao: Array = Array(four.rare).filter(func(r): return String(r.id) == "caocao")
 	check(Array(four.drops).has("caocao") and cao.size() == 1 and float(cao[0].chance) < 0.01, "Temple of Four Elements can rarely drop CaoCao")
+	var mat_q := StageBuilder.special_quest(DB.special("material_island"), 11)
+	mat_q.drop_mult = 1.0
+	var mat_rng := RandomNumberGenerator.new()
+	mat_rng.seed = 7
+	var mat_boss := 0
+	var mat_boxes := 0
+	for i in 4000:
+		var got := StageBuilder.roll_drops(mat_q, ["o_drank", "o_drank", "o_fruit", "o_fruit", "o_drank", "o_fruit", "o_drank", String(mat_q.boss)], false, mat_rng)
+		mat_boxes += got.size()
+		mat_boss += got.filter(func(d): return String(d.id) == String(mat_q.boss)).size()
+	check(abs(mat_boss / 4000.0 - 0.04) < 0.01 and abs(mat_boxes / 4000.0 - 0.39) < 0.05, "special island drops: 5%% per enemy, 4%% boss (%d boss, %.2f boxes/run)" % [mat_boss, mat_boxes / 4000.0])
 	var spawns := 0
 	var trng := RandomNumberGenerator.new()
 	trng.seed = 4
