@@ -111,6 +111,7 @@ var _fever_button: BaseButton
 var _fever_glow: FrameFx
 var _fever_stage := 0
 var _tower_stones: Array = []
+var _tower_extra: Array = []
 var _box_at: Dictionary = {}
 var _kill_count := 0
 var _box_row: HBoxContainer
@@ -149,6 +150,7 @@ func build() -> void:
 	if quest.kind == "tower":
 		_bg_tex = load("res://assets/battle_bg/sky_tower.png")
 		UI.background(self, _bg_tex)
+		SkyTower.tint_sky(self, int(quest.floor))
 	else:
 		var bg_id := String(island.id) if quest.kind == "story" else String(quest.get("bg", ""))
 		if bg_id == "":
@@ -1966,6 +1968,19 @@ func _win_tower() -> void:
 	Save.data.gold = int(Save.data.gold) + gold
 	Save.track("tower")
 	var first := Save.mark_floor_cleared(floor)
+	_tower_extra = []
+	if first:
+		for fr in SkyTower.send_first_clear(floor):
+			_tower_extra.append(fr.reward)
+	else:
+		var drop := SkyTower.collab_drop(floor, rng)
+		if drop != "":
+			var full := Save.inventory_full()
+			if full:
+				Mail.send("Sky Tower", {"monster": drop}, "%s dropped %s!" % [SkyTower.floor_name(floor), DB.monster(drop).name], true)
+			else:
+				Save.add_monster(drop, 1)
+			_tower_extra.append({"monster": drop, "dropped": true, "mailed": full})
 	var best := float(Save.data.best_times.get(quest.key, 0.0))
 	var new_best := best <= 0.0 or engine.time < best
 	if new_best:
@@ -2008,6 +2023,21 @@ func _win_tower() -> void:
 		r.root.queue_free()
 		_reveal_stones(got, 0, floor))
 	Sfx.play("buff_big")
+	if not opening and not _tower_extra.is_empty():
+		UI.dialog(self, "%s Cleared!" % SkyTower.floor_name(floor), _tower_extra_list(), [{"text": "OK", "color": "yellow"}], true)
+
+
+func _tower_extra_list() -> VBoxContainer:
+	var list := VBoxContainer.new()
+	list.add_theme_constant_override("separation", 6)
+	for r in _tower_extra:
+		var row := HBoxContainer.new()
+		row.add_theme_constant_override("separation", 10)
+		row.add_child(Mail.icon(r, Vector2(64, 64)))
+		var dropped := bool(r.get("dropped", false))
+		row.add_child(_result_line("%s%s\n%s" % ["Rare drop: " if dropped else "First clear: ", Mail.text(r), "Joined your squad" if dropped and not bool(r.get("mailed", false)) else "Sent to your Mail"]))
+		list.add_child(row)
+	return list
 
 
 func _reveal_stones(got: Array, i: int, floor: int) -> void:
@@ -2024,7 +2054,9 @@ func _reveal_stones(got: Array, i: int, floor: int) -> void:
 			row.add_child(StonesScreen.stone_icon(st, 64))
 			row.add_child(_result_line("%s\n%s" % [MagicStones.label(st), MagicStones.describe(st)]))
 			list.add_child(row)
-		UI.dialog(self, "Floor %d Cleared!" % floor, list, buttons, true)
+		if not _tower_extra.is_empty():
+			list.add_child(_tower_extra_list())
+		UI.dialog(self, "%s Cleared!" % SkyTower.floor_name(floor), list, buttons, true)
 		return
 	var st: Dictionary = got[i]
 	var shade := ColorRect.new()

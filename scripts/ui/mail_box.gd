@@ -62,12 +62,53 @@ static func _receive(parent: Control, lay: Layout, id: int) -> void:
 	if m.is_empty():
 		return
 	if not Mail.can_claim(m):
-		UI.toast(parent, "Your monster box is full", Color("ff8080"))
+		UI.toast(parent, Mail.blocked_text(m), Color("ff8080"))
+		return
+	if Mail.needs_choice(m.reward):
+		_choose(parent, lay, m)
 		return
 	var r := Mail.claim(id)
 	Sfx.play("buff")
 	_fill(parent, lay)
 	_received_popup(parent, String(m.from), r)
+
+
+static func _choose(parent: Control, lay: Layout, m: Dictionary) -> void:
+	var r: Dictionary = m.reward
+	var options := []
+	if r.has("pick"):
+		for id in r.pick:
+			options.append({"monster": String(id)})
+	else:
+		for t in MagicStones.TYPES:
+			options.append({"stone": {"type": t, "rank": int(r.stone_pick), "variant": 1}})
+	var grid := GridContainer.new()
+	grid.columns = mini(5, options.size())
+	grid.add_theme_constant_override("h_separation", 10)
+	grid.add_theme_constant_override("v_separation", 10)
+	var holder := {}
+	for o in options:
+		var icon := Mail.icon(o, Vector2(92, 92))
+		var hit := Button.new()
+		hit.flat = true
+		hit.custom_minimum_size = Vector2(92, 120)
+		hit.tooltip_text = Mail.text(o) + ("\n" + MagicStones.describe(o.stone) if o.has("stone") else "")
+		hit.add_child(icon)
+		var caption := UI.label(String(MagicStones.TYPES[o.stone.type].name) if o.has("stone") else String(DB.monster(String(o.monster)).name), 16)
+		caption.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		caption.position = Vector2(-10, 94)
+		caption.size = Vector2(112, 24)
+		caption.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		hit.add_child(caption)
+		hit.pressed.connect(func():
+			holder.overlay.queue_free()
+			var got := Mail.claim_choice(int(m.id), o)
+			Sfx.play("buff")
+			_fill(parent, lay)
+			_received_popup(parent, String(m.from), got))
+		grid.add_child(hit)
+	holder.overlay = UI.dialog(parent, "Choose your reward", grid, [{"text": "Later", "color": "blue"}])
+	holder.overlay.z_index = 70
 
 
 static func _received_popup(parent: Control, from: String, r: Dictionary) -> void:

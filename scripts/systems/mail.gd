@@ -20,6 +20,10 @@ static func inbox() -> Array:
 
 
 static func item_texture(r: Dictionary) -> Texture2D:
+	if r.has("stone"):
+		return SkyTower.box_texture(r.stone)
+	if r.has("stone_pick"):
+		return SkyTower.box_texture({"rank": int(r.stone_pick)})
 	if r.has("cube"):
 		return Layout.texture(Layout.CUBE_ICONS.get(String(r.cube), "I_cube_02.png"))
 	for k in ITEM_ICONS:
@@ -93,18 +97,41 @@ static func claim(id: int) -> Dictionary:
 static func claim_all() -> Array:
 	var got := []
 	for m in inbox().duplicate():
-		if m.reward.has("cube") or m.reward.has("monster"):
+		if m.reward.has("cube") or m.reward.has("monster") or needs_choice(m.reward) or m.reward.has("stone"):
 			continue
 		got.append(claim(int(m.id)))
 	return got
 
 
 static func _monster_blocked(r: Dictionary) -> bool:
-	return r.has("monster") and Save.inventory_full()
+	return (r.has("monster") or r.has("pick")) and Save.inventory_full()
+
+
+static func _stone_blocked(r: Dictionary) -> bool:
+	return (r.has("stone") or r.has("stone_pick")) and Save.stone_box_full()
 
 
 static func can_claim(m: Dictionary) -> bool:
-	return not _monster_blocked(m.reward)
+	return not _monster_blocked(m.reward) and not _stone_blocked(m.reward)
+
+
+static func blocked_text(m: Dictionary) -> String:
+	return "Your stone box is full" if _stone_blocked(m.reward) else "Your monster box is full"
+
+
+static func needs_choice(r: Dictionary) -> bool:
+	return r.has("pick") or r.has("stone_pick")
+
+
+static func claim_choice(id: int, chosen: Dictionary) -> Dictionary:
+	var box := inbox()
+	for i in box.size():
+		if int(box[i].id) == id:
+			box.remove_at(i)
+			_grant(chosen)
+			Save.save_game()
+			return chosen
+	return {}
 
 
 static func _grant(r: Dictionary) -> void:
@@ -115,12 +142,21 @@ static func _grant(r: Dictionary) -> void:
 		Save.data.honor = int(Save.data.get("honor", 0)) + int(r.honor)
 	if r.has("monster"):
 		Save.add_monster(String(r.monster), int(r.get("level", 1)))
+	if r.has("stone"):
+		Save.add_stone(r.stone)
 
 
 static func icon(r: Dictionary, size: Vector2) -> Control:
 	var c: Control
 	if r.has("monster"):
 		c = UI.monster_card(String(r.monster), int(r.get("level", 1)), 0, size)
+	elif r.has("pick"):
+		c = UI.monster_card(String(r.pick[0]), 0, 0, size)
+	elif r.has("stone"):
+		c = StonesScreen.stone_icon(r.stone, size.x)
+	elif r.has("stone_pick"):
+		c = UI.image(item_texture(r), size)
+		c.size = size
 	else:
 		c = Layout.reward_icon(r)
 		var k := minf(size.x / c.size.x, size.y / c.size.y)
@@ -131,6 +167,12 @@ static func icon(r: Dictionary, size: Vector2) -> Control:
 
 
 static func text(r: Dictionary) -> String:
+	if r.has("pick"):
+		return "Choice of " + " / ".join(PackedStringArray(r.pick.map(func(id): return String(DB.monster(String(id)).name))))
+	if r.has("stone"):
+		return MagicStones.label(r.stone)
+	if r.has("stone_pick"):
+		return "Rank %s Magic Stone (your choice)" % MagicStones.RANKS[int(r.stone_pick)]
 	if r.has("monster"):
 		return "%s Lv.%d" % [DB.monster(String(r.monster)).name, int(r.get("level", 1))]
 	if r.has("fp"):

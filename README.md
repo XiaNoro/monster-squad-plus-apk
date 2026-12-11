@@ -21,7 +21,7 @@ Debug flags (pass after `--`):
 - `--test-auto` turns on auto battle at x4. `--test-repeat` turns on Auto Repeat.
 - `--test-team=id,id,...` and `--test-level=N` set the test squad.
 - `--test-special=<island_id>:<quest>` plays a special-island quest directly.
-- `--test-tower=<floor>` plays a Sky Tower floor directly. `--test-raid=<raid_id>:<room>` fills the box and fights a raid room. `--test-arena=<rival index>` fights an arena rival. `--test-stones` adds sample stones, and `--test-log` prints each battle's result.
+- `--test-tower=<floor>` plays a Sky Tower floor directly (1-400; 51+ are Tiers II-VIII). `--test-raid=<raid_id>:<room>` fills the box and fights a raid room. `--test-arena=<rival index>` fights an arena rival. `--test-stones` adds sample stones, and `--test-log` prints each battle's result.
 - `--test-args=<json>` passes arguments to the start screen.
 - `--shot=<file.png>@<seconds>` saves a screenshot and quits.
 
@@ -53,4 +53,3 @@ godot --headless --path . res://tests/sim_battle.tscn               # balance re
 ```
 
 `research/build_report.txt` lists skill descriptions the parser couldn't read. Those skills fall back to an effect guessed from the skill's icon.
-

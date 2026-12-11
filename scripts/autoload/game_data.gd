@@ -49,7 +49,7 @@ var _dex: Dictionary = {}
 
 func dex_number(id: String) -> int:
 	if _dex.is_empty():
-		var bases := ids_where(func(m): return String(m.get("evolves_from", "")) == "")
+		var bases := ids_where(func(m): return String(m.get("evolves_from", "")) == "", true)
 		bases.sort_custom(_family_order)
 		var n := 1
 		for b in bases:
@@ -192,6 +192,8 @@ const EXP_TABLE := [
 ]
 const BOOST_CHANCE := [1.0, 0.8, 0.4, 0.2, 0.1, 0.05]
 const BOOST_PT := [0, 32, 16, 6, 2, 0]
+const BOOST_CHANCE_EVENT := [1.0, 0.9, 0.6, 0.4, 0.3, 0.1]
+const BOOST_PT_EVENT := [0, 64, 32, 16, 8, 4]
 const BOOST_COST := [
 	[576, 657, 1472, 2451, 3591],
 	[747, 853, 1912, 3185, 4668],
@@ -229,13 +231,15 @@ func _boost_diff(target_id: String, material_id: String) -> int:
 func boost_chance(target_id: String, material_id: String) -> float:
 	if bool(monster(material_id).get("boost_fail", false)):
 		return 0.0
-	return BOOST_CHANCE[_boost_diff(target_id, material_id)]
+	var table: Array = BOOST_CHANCE_EVENT if Events.has("boost_chance") else BOOST_CHANCE
+	return table[_boost_diff(target_id, material_id)]
 
 
 func boost_pt_on_fail(target_id: String, material_id: String) -> int:
 	if bool(monster(material_id).get("boost_fail", false)):
 		return 0
-	return BOOST_PT[_boost_diff(target_id, material_id)]
+	var table: Array = BOOST_PT_EVENT if Events.has("boost_chance") else BOOST_PT
+	return table[_boost_diff(target_id, material_id)]
 
 
 func boost_cost(target_id: String, current_boost: int) -> int:
@@ -391,12 +395,26 @@ func element_color(element: String) -> Color:
 	return {"fire": Color("e85a2a"), "water": Color("2f8fe8"), "nature": Color("4fb83a"), "normal": Color("c9a24a")}.get(element, Color.WHITE)
 
 
-func ids_where(filter: Callable) -> Array:
+func ids_where(filter: Callable, include_collab: bool = false) -> Array:
 	var out := []
 	for id in monsters:
-		if filter.call(monsters[id]):
+		if (include_collab or not is_collab(id)) and filter.call(monsters[id]):
 			out.append(id)
 	return out
+
+
+var _collab: Dictionary = {}
+
+
+func is_collab(id: String) -> bool:
+	if _collab.is_empty():
+		_collab["_"] = false
+		for c in SkyTower.collab_ids():
+			_collab[c] = true
+		for m in monsters:
+			if String(monsters[m].get("location", "")).begins_with("Korean collab"):
+				_collab[m] = true
+	return bool(_collab.get(id, false))
 
 
 func _compute_fallbacks() -> void:

@@ -86,11 +86,13 @@ func _ready() -> void:
 	print("boost")
 	var t := Save.add_monster("balrog", 30)
 	check(DB.boost_chance("balrog", "balrog") == 1.0, "same rank 100%")
-	check(is_equal_approx(DB.boost_chance("balrog", "flarepaw"), 0.4), "2 stars lower 40%")
+	var two_lower := 0.6 if Events.has("boost_chance") else 0.4
+	check(is_equal_approx(DB.boost_chance("balrog", "flarepaw"), two_lower), "2 stars lower %d%%" % roundi(two_lower * 100))
 	check(DB.boost_cost("balrog", 0) == 1431 and DB.boost_cost("pink_bean", 4) == 11487, "cost table (5★ +1 = 1,431; 6★ +5 = 11,487)")
 	var mat := Save.add_monster("firbal", 1)
 	var r := Save.boost(int(t.uid), int(mat.uid))
-	check(r.ok and (r.success or int(r.boost_pt) == 2), "low material: success or +2 Boost PT")
+	var low_pt := 8 if Events.has("boost_chance") else 2
+	check(r.ok and (r.success or int(r.boost_pt) == low_pt), "low material: success or +%d Boost PT" % low_pt)
 
 	print("feed")
 	var target := Save.add_monster("firepaw", 1)
@@ -223,11 +225,11 @@ func _ready() -> void:
 
 	print("tower floors")
 	var drops_known := 0
-	for fl in range(1, SkyTower.FLOORS + 1):
+	for fl in range(1, SkyTower.TIER_FLOORS + 1):
 		if SkyTower.known(fl).has("drops"):
 			drops_known += 1
 	var f31 := SkyTower.floor_quest(31)
-	check(drops_known == SkyTower.FLOORS and f31.boss == "yakkelder" and f31.enemies.has("yakkadin"), "every floor has a footage Drop List; floor 31 rooms use its footage enemies")
+	check(drops_known == SkyTower.TIER_FLOORS and f31.boss == "yakkelder" and f31.enemies.has("yakkadin"), "every floor has a footage Drop List; floor 31 rooms use its footage enemies")
 
 	print("friends")
 	Save.data.friends = Friends.starting_friends()
@@ -344,9 +346,73 @@ func _ready() -> void:
 	check(int(Save.data.energy_cap) == 41, "Sky Tower floor 5 adds 1 energy cap")
 	Save.mark_floor_cleared(5)
 	check(int(Save.data.energy_cap) == 41, "re-clearing floor 5 adds nothing")
-	for fl in range(6, SkyTower.FLOORS + 1):
+	for fl in range(6, SkyTower.TIER_FLOORS + 1):
 		Save.mark_floor_cleared(fl)
 	check(int(Save.data.energy_cap) == 50 and Save.earned_energy_cap() == 50, "all 50 Sky Tower floors give +10 energy cap")
+	for fl in range(SkyTower.TIER_FLOORS + 1, SkyTower.FLOORS + 1):
+		Save.mark_floor_cleared(fl)
+	check(int(Save.data.energy_cap) == 64 and Save.earned_energy_cap() == 64, "Tiers II-VIII add +2 energy cap each, not +1 per 5 floors")
+
+	print("sky tower tiers")
+	check(SkyTower.FLOORS == 400 and SkyTower.tier_of(50) == 1 and SkyTower.tier_of(51) == 2 and SkyTower.local_floor(233) == 33 and SkyTower.floor_name(233) == "Tier V · Floor 33", "8 tiers of 50, floor 233 = Tier V floor 33")
+	var t1 := SkyTower.floor_quest(1)
+	var t2 := SkyTower.floor_quest(51)
+	var t8 := SkyTower.floor_quest(400)
+	check(t2.boss == t1.boss and int(t2.level) == DB.MAX_LEVEL and is_equal_approx(float(t2.hp_mult), 3.25) and is_equal_approx(float(t2.atk_mult), 1.4), "Tier II floor 1: floor 1 boss at Lv30, x3.25 HP, x1.4 ATK")
+	check(is_equal_approx(float(t8.hp_mult), 22.0) and is_equal_approx(float(t8.atk_mult), 5.55), "Tier VIII floor 50: x22 HP, x5.55 ATK")
+	check(SkyTower.floor_quest(51).boss_traits.size() == 1 and SkyTower.floor_quest(101).boss_traits.size() == 2 and SkyTower.floor_quest(251).boss_traits.size() == 3, "boss traits: 1 in Tier II, 2 from III, 3 from VI")
+	var bumped := true
+	for fl in range(1, SkyTower.TIER_FLOORS + 1):
+		var base := SkyTower.possible_drops(fl)
+		var up := SkyTower.possible_drops(fl + 50 * 5)
+		for k in base.size():
+			if int(up[k].rank) != mini(MagicStones.S, int(base[k].rank) + 3) and int(base[k].rank) < MagicStones.S:
+				bumped = false
+			if int(up[k].rank) >= MagicStones.B and int(up[k].variant) == 0:
+				bumped = false
+	check(bumped, "Tier VI drop lists are the footage lists three ranks up (cap S), with a variant from B")
+	var srng := RandomNumberGenerator.new()
+	srng.seed = 5
+	var splus := 0
+	var zero_boxes := 0
+	for i in 2000:
+		var got := SkyTower.roll_stones(391, srng)
+		zero_boxes += 1 if got.is_empty() else 0
+		for st in got:
+			splus += 1 if int(st.rank) == MagicStones.SP else 0
+	check(splus > 0 and zero_boxes == 0, "Tier VIII floors 41-50 can drop S+ and always give a box (%d S+)" % splus)
+	check(SkyTower.cube_reward(50) == "" and SkyTower.cube_reward(55) == "blue" and SkyTower.cube_reward(70) == "yellow" and SkyTower.cube_reward(205) == "yellow" and SkyTower.cube_reward(210) == "red" and SkyTower.cube_reward(215) == "yellow" and SkyTower.cube_reward(57) == "", "cube schedule: blue 55-65, yellow from 70, red every 10 from 210")
+	var r160 := SkyTower.first_clear_rewards(160)
+	check(r160.size() == 1 and String(r160[0].reward.get("monster", "")) == "park_ilpyo" and SkyTower.floor_quest(160).boss == "park_ilpyo", "Tier IV floor 10: Park Ilpyo boss and first-clear reward instead of a cube")
+	var r300 := SkyTower.first_clear_rewards(300)
+	check(r300.size() == 2 and r300[0].reward.get("cube", "") == "red" and int(r300[1].reward.stone.rank) == MagicStones.S, "floor 300: red cube + Rank S stone")
+	var r400 := SkyTower.first_clear_rewards(400)
+	check(r400.size() == 2 and String(r400[0].reward.get("monster", "")) == "raizel" and int(r400[1].reward.stone_pick) == MagicStones.SP, "floor 400: Raizel + S+ stone of your choice")
+	var missing_ok := true
+	for fl in [200, 360, 370, 380]:
+		var q := SkyTower.floor_quest(fl)
+		if not DB.has_monster(String(q.boss)):
+			missing_ok = false
+	check(missing_ok, "collab floors whose monster is not added yet keep their footage boss")
+	var leaked := DB.ids_where(func(_m): return true).filter(func(id): return DB.is_collab(id))
+	check(leaked.is_empty() and DB.ids_where(func(_m): return true, true).has("raizel"), "collab monsters stay out of cube, fusion and enemy pools")
+	var tops: Array = SkyTower.rank_list().map(func(r): return int(r.floor))
+	check(tops.max() <= SkyTower.FLOORS and tops.max() > SkyTower.TIER_FLOORS, "rivals climb past Tier I")
+	Save.data.mail = []
+	Save.data.stones = []
+	Mail.send("Sky Tower", {"stone_pick": MagicStones.SP}, "pick", true)
+	var pick_id := int(Mail.inbox()[0].id)
+	check(Mail.claim_all().is_empty() and Mail.inbox().size() == 1, "Receive All leaves choice rewards in the box")
+	Mail.claim_choice(pick_id, {"stone": {"type": "bravery", "rank": MagicStones.SP, "variant": 1}})
+	check(Mail.inbox().is_empty() and Save.data.stones.size() == 1 and int(Save.data.stones[0].rank) == MagicStones.SP, "choosing a stone adds it to the stone box")
+	Save.data.stones = []
+	Save.data.mail = []
+	Save.data.tower_floor = 170
+	Save.data.erase("tower_collab_sent")
+	SkyTower.send_first_clear(160)
+	check(SkyTower.catch_up_collab() == 1 and Mail.inbox()[0].reward.get("monster", "") == "yu_mira" and SkyTower.catch_up_collab() == 0, "collab floors cleared before their monster arrived are sent once later")
+	Save.data.mail = []
+	Save.data.tower_floor = 0
 
 	Save.data.tower_floor = 0
 	Save.data.raid_cleared = {}

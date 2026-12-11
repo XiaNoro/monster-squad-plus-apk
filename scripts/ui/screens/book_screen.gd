@@ -48,7 +48,7 @@ func _next_sort() -> void:
 
 
 func _refresh() -> void:
-	var ids := DB.ids_where(func(m): return _filter == "all" or m.element == _filter)
+	var ids := DB.ids_where(func(m): return _filter == "all" or m.element == _filter, true)
 	ids.sort_custom(func(a, b): return _number[a] < _number[b])
 	var owned := 0
 	for id in ids:

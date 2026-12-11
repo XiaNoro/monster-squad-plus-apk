@@ -1,10 +1,15 @@
 class_name TowerScreen
 extends Screen
 
+const FLOOR_ROW := 80
+
 var lay: Layout
 var floor_sel := 1
 var _tab := "floors"
 var _slots: Dictionary = {}
+var _tier := 1
+var _tier_btn: Button
+var _strip_tint: Array = []
 
 
 static func unlocked() -> bool:
@@ -15,7 +20,11 @@ func build() -> void:
 	UI.background(self, UI.tex("res://assets/apk/images/Forest_1.png"), 0.25)
 	lay = Layout.load_into(self, "R_towerEnterPage")
 	add_top_bar("2", "Sky Tower", "hub")
-	floor_sel = clampi(int(args.get("floor", int(Save.data.tower_floor) + 1)), 1, SkyTower.FLOORS)
+	var top := int(Save.data.tower_floor) + 1
+	floor_sel = clampi(int(args.get("floor", Save.data.get("tower_last", top))), 1, mini(top, SkyTower.FLOORS))
+	Save.data.tower_last = floor_sel
+	_tier = SkyTower.tier_of(floor_sel)
+	_build_tier_button()
 	for i in [1, 2]:
 		lay.on("ID_tapFloorList%d" % i, _set_tab.bind("floors"))
 		lay.on("ID_tapOverall%d" % i, _set_tab.bind("overall"))
@@ -36,6 +45,12 @@ func build() -> void:
 	_refresh_info()
 	_refresh_tickets()
 	_refresh_fever()
+	if SkyTower.catch_up_collab() > 0:
+		UI.notice(self, "Notice", "New Sky Tower rewards were sent to your Mail.")
+
+
+func _exit_tree() -> void:
+	Save.save_game()
 
 
 func _set_tab(tab: String) -> void:
@@ -56,24 +71,162 @@ func _refresh_fever() -> void:
 		g.visible = f > 0
 
 
+func _build_tier_button() -> void:
+	var strip: Control = lay.node("ID_background")
+	if not SkyTower.tiers_shown():
+		return
+	if _tier_btn == null:
+		_tier_btn = UI.button("", _show_tiers, "orange", Vector2(132, 46), 20)
+		_tier_btn.position = Vector2(12, 12)
+		_tier_btn.z_index = 2
+		strip.get_parent().add_child(_tier_btn)
+	_tier_btn.text = "Tier %s ▾" % SkyTower.TIER_NAMES[_tier - 1]
+
+
+func _show_tiers() -> void:
+	var row_h := 128
+	var scroll := ScrollContainer.new()
+	scroll.custom_minimum_size = Vector2(612, row_h * 3 + 20)
+	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	var list := VBoxContainer.new()
+	list.add_theme_constant_override("separation", 4)
+	scroll.add_child(list)
+	var holder := {}
+	for t in range(1, SkyTower.TIERS + 1):
+		list.add_child(_tier_banner(t, func():
+			holder.overlay.queue_free()
+			_pick_tier(t)))
+	holder.overlay = UI.dialog(self, "Ascension", scroll, [{"text": "Close", "color": "blue"}])
+	_close_on_outside_tap(holder.overlay)
+	scroll.set_deferred("scroll_vertical", maxi(0, (_tier - 2) * (row_h + 4)))
+
+
+func _tier_banner(t: int, pick: Callable) -> Control:
+	var best := int(Save.data.tower_floor)
+	var first := SkyTower.total_floor(t, 1)
+	var last := SkyTower.total_floor(t, SkyTower.TIER_FLOORS)
+	var open := best + 1 >= first
+	var s := Layout.instance("R_fieldSlot")
+	s.text("ID_LABEL_1", "Progress")
+	var done := clampi(best - first + 1, 0, SkyTower.TIER_FLOORS)
+	var prog := s.text("ID_rankText2", "Cleared" if done >= SkyTower.TIER_FLOORS else ("%d/%d" % [done, SkyTower.TIER_FLOORS] if open else "Locked"))
+	prog.add_theme_font_size_override("font_size", 18)
+	prog.add_theme_color_override("font_color", Color("ffe14a") if done >= SkyTower.TIER_FLOORS else UI.CREAM)
+	s.text("ID_LABEL_1_1", "Reward")
+	var cube := "blue" if t <= 2 else ("yellow" if t <= 4 else "red")
+	s.show("ID_IMAGE_red", false)
+	s.set_image("ID_IMAGE_3", Layout.texture(Layout.CUBE_ICONS[cube]))
+	s.on("ID_rewardCube", func(): UI.toast(self, _tier_reward_text(t)))
+	s.node("ID_IMAGE_2").self_modulate = Color(1, 1, 1, 0)
+	s.show("ID_IMAGE_1", false)
+	s.show("ID_IMAGE_crystal", false)
+	s.show("ID_penalty", false)
+	s.show("ID_reward", false)
+	var floors := s.text("ID_ePoint", "%d – %d" % [first, last])
+	floors.add_theme_font_size_override("font_size", 18)
+	floors.size.x = 120
+	floors.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
+	var theme: Dictionary = SkyTower.THEMES.get(t, {})
+	var name := "Tier %s" % SkyTower.TIER_NAMES[t - 1]
+	if not theme.is_empty():
+		name += "  ·  " + String(theme.name)
+	var title := s.text("ID_fieldName", name)
+	UI.fit_text(title, 24, 16, 230.0)
+	s.root.tree_entered.connect(func():
+		(func():
+			if is_instance_valid(floors) and is_instance_valid(title):
+				floors.global_position.x = title.global_position.x).call_deferred(), CONNECT_ONE_SHOT)
+	s.show("ID_new", open and done < SkyTower.TIER_FLOORS)
+	var art := s.node("ID_fieldImage") as TextureRect
+	art.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	art.stretch_mode = TextureRect.STRETCH_SCALE
+	art.texture = _banner_art(art.size)
+	art.material = _rounded_material()
+	art.self_modulate = SkyTower.sky_tint(SkyTower.total_floor(t, SkyTower.TIER_FLOORS / 2), 1.3) if t > 1 else Color.WHITE
+	var boss := UI.monster_card(String(SkyTower.floor_quest(last).boss), 0, 0, Vector2(92, 92))
+	boss.mouse_filter = MOUSE_FILTER_IGNORE
+	s.put("ID_monIcon", boss)
+	if t == _tier:
+		s.node("ID_slot").self_modulate = Color("fff6a0")
+	if not open:
+		s.node("ID_slot").modulate = Color(0.6, 0.6, 0.6)
+	s.on("ID_slot", pick if open else func(): UI.toast(self, "Clear Tier %s first" % SkyTower.TIER_NAMES[t - 2]))
+	if open:
+		s.sound(["ID_slot"], "stage_select")
+	return s.root
+
+
+func _tier_reward_text(t: int) -> String:
+	if t == 1:
+		return "Tier I: Magic Stones from the footage Drop Lists"
+	var cubes := "Blue then Yellow" if t == 2 else ("Yellow" if t <= 4 else "Yellow and Red")
+	return "Tier %s: %s Cubes every 5 floors, stones up %d rank%s" % [SkyTower.TIER_NAMES[t - 1], cubes, SkyTower.RANK_BUMP[t - 1], "" if SkyTower.RANK_BUMP[t - 1] == 1 else "s"]
+
+
+static var _rounded: ShaderMaterial
+static var _banner: Texture2D
+
+
+static func _banner_art(size: Vector2) -> Texture2D:
+	if _banner == null:
+		var img: Image = load("res://assets/battle_bg/sky_tower.png").get_image()
+		if img.is_compressed():
+			img.decompress()
+		var h := mini(img.get_height(), roundi(img.get_width() * size.y / size.x))
+		var top := clampi(roundi(img.get_height() * 0.12), 0, img.get_height() - h)
+		_banner = ImageTexture.create_from_image(img.get_region(Rect2i(0, top, img.get_width(), h)))
+	return _banner
+
+
+static func _rounded_material() -> ShaderMaterial:
+	if _rounded == null:
+		var sh := Shader.new()
+		sh.code = preload("res://scripts/ui/screens/islands_screen.gd").ROUNDED
+		_rounded = ShaderMaterial.new()
+		_rounded.shader = sh
+	return _rounded
+
+
+func _close_on_outside_tap(overlay: Control) -> void:
+	overlay.mouse_filter = Control.MOUSE_FILTER_STOP
+	overlay.gui_input.connect(func(e: InputEvent):
+		if UI.tapped(e) and is_instance_valid(overlay):
+			overlay.queue_free())
+
+
+func _pick_tier(t: int) -> void:
+	_tier = t
+	var best := int(Save.data.tower_floor)
+	floor_sel = clampi(best + 1, SkyTower.total_floor(t, 1), SkyTower.total_floor(t, SkyTower.TIER_FLOORS))
+	Save.data.tower_last = floor_sel
+	Sfx.play("click")
+	_build_tier_button()
+	_fill_floor_list()
+	_refresh_info()
+
+
 func _fill_floor_list() -> void:
 	_slots.clear()
 	var best := int(Save.data.tower_floor)
 	var friends := {}
+	var counts := {}
 	for f in Save.data.friends:
 		var ff := SkyTower.friend_floor(String(f.name))
+		counts[ff] = int(counts.get(ff, 0)) + 1
 		if not friends.has(ff):
 			friends[ff] = f
 	var rows := []
-	for f in range(SkyTower.FLOORS, 0, -1):
+	var base := SkyTower.total_floor(_tier, 1) - 1
+	for f in range(base + SkyTower.TIER_FLOORS, base, -1):
 		var s := Layout.instance("R_towerFloorSlot")
-		s.text("ID_txtFloorNum", "Floor %d" % f)
+		s.text("ID_txtFloorNum", "Floor %d" % (f - base))
+		s.root.modulate = SkyTower.sky_tint(f, 0.6)
 		s.show("ID_lock", f > best + 1)
 		s.show("ID_tagNew", f == best + 1)
 		s.show("ID_selection", f == floor_sel)
+		s.show("ID_IMAGE_2", int(counts.get(f, 0)) > 1)
 		if friends.has(f):
 			var fr: Dictionary = friends[f]
-			s.show("ID_IMAGE_2", false)
 			var pic := UI.monster_card(String(fr.monster), 0, 0, Vector2(56, 56))
 			pic.mouse_filter = MOUSE_FILTER_IGNORE
 			pic.tooltip_text = String(fr.name)
@@ -85,19 +238,25 @@ func _fill_floor_list() -> void:
 		rows.append(s.root)
 	var list := lay.list_into("ID_arrayPosition1", rows, 0)
 	var scroll := list.get_parent() as ScrollContainer
+	var holder := scroll.get_parent() as Control
+	scroll.size.y = FLOOR_ROW * floori(holder.size.y / FLOOR_ROW)
+	scroll.position.y = floorf((holder.size.y - scroll.size.y) / 2.0)
+	scroll.scroll_ended.connect(func():
+		create_tween().tween_property(scroll, "scroll_vertical", roundi(scroll.scroll_vertical / float(FLOOR_ROW)) * FLOOR_ROW, 0.12))
 	await get_tree().process_frame
-	scroll.scroll_vertical = maxi(0, (SkyTower.FLOORS - floor_sel) * 80 - 120)
+	scroll.scroll_vertical = maxi(0, (base + SkyTower.TIER_FLOORS - floor_sel - 1) * FLOOR_ROW)
 
 
 func _on_floor(e: InputEvent, f: int) -> void:
 	if not UI.tapped(e):
 		return
 	if f > int(Save.data.tower_floor) + 1:
-		UI.toast(self, "Clear Floor %d first" % (f - 1))
+		UI.toast(self, "Clear %s first" % SkyTower.floor_name(f - 1))
 		return
 	if _slots.has(floor_sel):
 		_slots[floor_sel].show("ID_selection", false)
 	floor_sel = f
+	Save.data.tower_last = f
 	_slots[f].show("ID_selection", true)
 	Sfx.play("click")
 	_refresh_info()
@@ -133,7 +292,9 @@ func _rank_slot(r: Dictionary) -> Control:
 static func _floor_text(r: Dictionary) -> String:
 	if int(r.floor) <= 0:
 		return "No floor cleared"
-	return "Floor %d (%.1f Seconds)" % [int(r.floor), float(r.secs)]
+	if int(r.floor) <= SkyTower.TIER_FLOORS:
+		return "Floor %d (%.1f Seconds)" % [int(r.floor), float(r.secs)]
+	return "Tier %s · %d (%d) · %.1fs" % [SkyTower.TIER_NAMES[SkyTower.tier_of(int(r.floor)) - 1], SkyTower.local_floor(int(r.floor)), int(r.floor), float(r.secs)]
 
 
 func _show_my_rank() -> void:
@@ -199,7 +360,12 @@ func _skill_icon(holder: String, icon_file: String, text: String) -> void:
 
 func _refresh_info() -> void:
 	var q := SkyTower.floor_quest(floor_sel)
-	lay.text("ID_txtFloorNum", "Floor %d" % floor_sel)
+	var title := lay.text("ID_txtFloorNum", SkyTower.floor_name(floor_sel))
+	UI.fit_text(title, 28, 18)
+	if _strip_tint.is_empty():
+		var strip := lay.node("ID_background") as TextureRect
+		_strip_tint = SkyTower.tint_layers(strip, strip.texture)
+	SkyTower.apply_tint(_strip_tint, floor_sel)
 	var drops := SkyTower.possible_drops(floor_sel, int(Save.data.get("tower_bought", 0)) > 0)
 	for k in 3:
 		var holder: Control = lay.node("ID_msIcon_%d" % (k + 1))
@@ -235,12 +401,34 @@ func _show_tip_popup() -> void:
 	shade.mouse_filter = MOUSE_FILTER_STOP
 	d.root.add_child(shade)
 	d.root.move_child(shade, 0)
-	var l := d.text("ID_LABEL_1", "\n".join(PackedStringArray(q.tips)))
+	var catcher := Control.new()
+	catcher.set_anchors_and_offsets_preset(PRESET_FULL_RECT)
+	catcher.mouse_filter = MOUSE_FILTER_STOP
+	catcher.z_index = 59
+	add_child(catcher)
+	var close := func():
+		if is_instance_valid(catcher):
+			catcher.queue_free()
+		if is_instance_valid(d.root):
+			d.root.queue_free()
+	catcher.gui_input.connect(func(e: InputEvent):
+		if UI.tapped(e):
+			close.call())
+	shade.gui_input.connect(func(e: InputEvent):
+		if UI.tapped(e):
+			close.call())
+	var text := "\n".join(PackedStringArray(q.tips))
+	var l := d.text("ID_LABEL_1", text)
 	l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	l.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-	l.add_theme_font_size_override("font_size", 20)
-	d.on("ID_btnOK", d.root.queue_free)
+	l.clip_text = true
+	var font := l.get_theme_font("font")
+	var fs := 20
+	while fs > 12 and font.get_multiline_string_size(text, HORIZONTAL_ALIGNMENT_CENTER, l.size.x - 12, fs).y > l.size.y * 0.8:
+		fs -= 1
+	l.add_theme_font_size_override("font_size", fs)
+	d.on("ID_btnOK", close)
 
 
 func _refresh_tickets() -> void:
@@ -270,7 +458,7 @@ func _do_buy() -> void:
 
 func _enter() -> void:
 	if floor_sel > int(Save.data.tower_floor) + 1:
-		UI.toast(self, "Clear Floor %d first" % (floor_sel - 1))
+		UI.toast(self, "Clear %s first" % SkyTower.floor_name(floor_sel - 1))
 		return
 	if Save.team_members().is_empty():
 		UI.toast(self, "Your squad is empty!")

@@ -56,7 +56,7 @@ const ENDLESS := [
 	{"id": "e_quests", "text": "Complete %s Quests", "event": "quest", "step": 50, "reward": {"gems": 15}},
 	{"id": "e_index", "text": "[Index] Discover %s Monsters", "event": "state:owned", "goals": [25, 50, 100, 200, 300, 500], "rewards": [{"gems": 4}, {"gems": 8}, {"gems": 12}, {"gems": 20}, {"gems": 30}, {"gems": 50}]},
 	{"id": "e_lv30", "text": "Raise %s different Monsters to Lv.30", "event": "state:maxed", "goals": [5, 15, 30, 60, 100], "rewards": [{"gems": 6}, {"gems": 10}, {"gems": 16}, {"gems": 24}, {"gems": 40}]},
-	{"id": "e_tower", "text": "Reach Sky Tower Floor %s", "event": "state:tower_floor", "goals": [5, 10, 15, 20, 25, 30, 40, 50], "rewards": [{"gems": 10}, {"gems": 20}, {"gems": 40}, {"gems": 80}, {"gems": 160}, {"gems": 320}, {"gems": 640}, {"gems": 1280}]},
+	{"id": "e_tower", "text": "Reach Sky Tower Floor %s", "event": "state:tower_floor", "goals": [5, 10, 15, 20, 25, 30, 40, 50, 100, 150, 200, 250, 300, 350, 400], "rewards": [{"gems": 10}, {"gems": 20}, {"gems": 40}, {"gems": 80}, {"gems": 160}, {"gems": 320}, {"gems": 640}, {"gems": 1280}, {"gems": 150}, {"gems": 200}, {"gems": 250}, {"gems": 325}, {"gems": 400}, {"gems": 500}, {"gems": 750}]},
 	{"id": "e_hell", "text": "[Hell] Clear %s Island(s)", "event": "state:hell_islands", "goals": [1, 3, 5, 8], "rewards": [{"gems": 6}, {"gems": 12}, {"gems": 20}, {"gems": 40}]},
 	{"id": "e_raid", "text": "Clear %s Raid Stages", "event": "raid_room", "goals": [5, 20, 50, 100, 250], "rewards": [{"gems": 4}, {"gems": 8}, {"gems": 12}, {"gems": 20}, {"gems": 30}]},
 	{"id": "e_arena", "text": "Battle at the Arena %s times", "event": "arena", "goals": [10, 50, 150, 300, 600], "rewards": [{"gems": 4}, {"gems": 8}, {"gems": 12}, {"gems": 20}, {"gems": 30}]},

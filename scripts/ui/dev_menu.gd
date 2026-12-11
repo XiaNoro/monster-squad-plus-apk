@@ -147,6 +147,7 @@ func _progress_page() -> Control:
 	var prog := _section(p, "Story & Tutorial")
 	_btn(prog, "Unlock all islands", _unlock_islands, "orange", 230)
 	_btn(prog, "Unlock all Sky Tower floors", _unlock_tower, "orange", 320)
+	_btn(prog, "Unlock all Sky Tower tiers", _unlock_tiers, "orange", 320)
 	_btn(prog, "Skip tutorial", _tut.bind(false), "blue")
 	_btn(prog, "Replay tutorial", _tut.bind(true), "blue")
 	var ev := _section(p, "Events")
@@ -344,7 +345,7 @@ func _tut(replay: bool) -> void:
 
 
 func _give_all() -> void:
-	var ids := DB.ids_where(func(_d): return true)
+	var ids := DB.ids_where(func(_d): return true, true)
 	var level := int(_level.value)
 	for id in ids:
 		var m := Save.add_monster(id, level)
@@ -446,8 +447,14 @@ func _unlock_islands() -> void:
 
 
 func _unlock_tower() -> void:
+	Save.mark_floor_cleared(SkyTower.TIER_FLOORS)
+	_saved("All %d Sky Tower floors unlocked" % SkyTower.TIER_FLOORS)
+
+
+func _unlock_tiers() -> void:
 	Save.mark_floor_cleared(SkyTower.FLOORS)
-	_saved("All %d Sky Tower floors unlocked" % SkyTower.FLOORS)
+	SkyTower.catch_up_collab()
+	_saved("All %d Sky Tower tiers (%d floors) unlocked" % [SkyTower.TIERS, SkyTower.FLOORS])
 
 
 func _saved(msg: String) -> void:
@@ -460,7 +467,7 @@ func _refresh_results() -> void:
 	for c in _results.get_children():
 		c.queue_free()
 	var q := _search.text.strip_edges().to_lower()
-	var ids := DB.ids_where(_matches.bind(q))
+	var ids := DB.ids_where(_matches.bind(q), true)
 	ids.sort_custom(_by_stars_then_name)
 	for id in ids.slice(0, MAX_RESULTS):
 		var cell := VBoxContainer.new()

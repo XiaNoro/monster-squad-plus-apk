@@ -11,6 +11,7 @@ const ENERGY_REFILL_GEMS := 5
 const START_ENERGY_CAP := 40
 const ENERGY_CAP_PER_CLEAR := 2
 const TOWER_FLOORS_PER_CAP := 5
+const TOWER_TIER_CAP := 2
 const RAID_FIRST_CLEAR_CAP := 10
 const TEAM_SIZE := 4
 const START_INVENTORY := 60
@@ -323,7 +324,7 @@ func boost_preview(target_uid: int, material_uid: int) -> Dictionary:
 		return {"ok": false, "reason": "Already +%d" % DB.MAX_BOOST}
 	if mat.locked or in_team(material_uid):
 		return {"ok": false, "reason": "Material is locked or in the team"}
-	var chance := minf(1.0, DB.boost_chance(target.id, mat.id) * Events.effect("boost_chance") + float(target.get("boost_pt", 0)) / 200.0)
+	var chance := minf(1.0, DB.boost_chance(target.id, mat.id) + float(target.get("boost_pt", 0)) / 200.0)
 	if bool(DB.monster(mat.id).get("boost_fail", false)):
 		chance = 0.0
 	if dev("dev_boost_100"):
@@ -699,7 +700,7 @@ func cleared_stages(island_id: String, difficulty: String) -> int:
 
 
 func earned_energy_cap() -> int:
-	var cap := START_ENERGY_CAP + int(data.tower_floor) / TOWER_FLOORS_PER_CAP
+	var cap := START_ENERGY_CAP + tower_energy_cap(int(data.tower_floor))
 	for id in data.raid_cleared:
 		if int(data.raid_cleared[id]) > 0:
 			cap += RAID_FIRST_CLEAR_CAP
@@ -805,10 +806,14 @@ func spend_ticket() -> bool:
 	return true
 
 
+func tower_energy_cap(floor: int) -> int:
+	return mini(floor, SkyTower.TIER_FLOORS) / TOWER_FLOORS_PER_CAP + TOWER_TIER_CAP * maxi(0, floor / SkyTower.TIER_FLOORS - 1)
+
+
 func mark_floor_cleared(floor: int) -> bool:
 	if floor <= int(data.tower_floor):
 		return false
-	data.energy_cap = int(data.energy_cap) + floor / TOWER_FLOORS_PER_CAP - int(data.tower_floor) / TOWER_FLOORS_PER_CAP
+	data.energy_cap = int(data.energy_cap) + tower_energy_cap(floor) - tower_energy_cap(int(data.tower_floor))
 	data.tower_floor = floor
 	data.tower_tickets = int(data.tower_tickets) + 1
 	return true
