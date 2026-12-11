@@ -287,7 +287,9 @@ func _ready() -> void:
 	Mail.refresh()
 	Mail.refresh()
 	var hol: Array = Mail.inbox().filter(func(m): return String(m.from) == Mail.HOLIDAY_FROM and int(m.reward.get("gems", 0)) == 1000)
-	check(hol.size() == 1 and String(hol[0].text) == "Happy holidays!", "the 1000-gem holiday gift from XiaNoro is mailed once")
+	var hol_want := 1 if Mail.holiday_open(Time.get_date_string_from_system()) else 0
+	check(hol.size() == hol_want and (hol_want == 0 or String(hol[0].text) == "Happy holidays!"), "the 1000-gem holiday gift from XiaNoro is mailed once")
+	check(Mail.holiday_open("2026-12-11") and Mail.holiday_open("2027-01-15") and not Mail.holiday_open("2027-01-16"), "holiday gift stops after January 15")
 	Save.data.mail = keep_mail
 	trng.seed = 4
 	for i in 20000:

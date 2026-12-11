@@ -6,6 +6,7 @@ const FRIEND_GIFTS := 5
 const TEAM := "Monster Squad Team"
 const HOLIDAY_FROM := "XiaNoro"
 const HOLIDAY_GEMS := 1000
+const HOLIDAY_LAST_DAY := "2027-01-15"
 const ITEM_ICONS := {"gems": "I_crystal_02.png", "gold": "I_money_02.png", "energy": "I_energy_02.png", "fp": "I_fPoint_02.png", "honor": "I_honor_02.png"}
 
 
@@ -51,10 +52,7 @@ static func refresh() -> void:
 		send(TEAM, {"cube": "blue"}, "Here's a Blue Cube. Open it in the Cube Shop!", true)
 		changed = true
 	var today := Time.get_date_string_from_system()
-	if str(Save.data.get("mail_day", "")) != today:
-		Save.data["mail_day"] = today
-		var xia := String(Friends.TEST_FRIEND.name)
-	if not bool(Save.data.get("mail_holiday_2026", false)):
+	if holiday_open(today) and not bool(Save.data.get("mail_holiday_2026", false)):
 		Save.data["mail_holiday_2026"] = true
 		send(HOLIDAY_FROM, {"gems": HOLIDAY_GEMS}, "Happy holidays!", true)
 		changed = true
@@ -76,6 +74,10 @@ static func unread() -> int:
 static func claim(id: int) -> Dictionary:
 	var box := inbox()
 	for i in box.size():
+static func holiday_open(today: String) -> bool:
+	return today <= HOLIDAY_LAST_DAY
+
+
 		if int(box[i].id) == id:
 			var r: Dictionary = box[i].reward
 			box.remove_at(i)
