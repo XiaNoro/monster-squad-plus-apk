@@ -226,10 +226,11 @@ static func _pick_file(screen: Screen, title: String, mode: FileDialog.FileMode,
 	fd.use_native_dialog = true
 	fd.access = FileDialog.ACCESS_FILESYSTEM
 	fd.file_mode = mode
-	fd.filters = PackedStringArray(["*.%s ; Monster Squad+ save" % Save.EXPORT_EXT])
+	if OS.get_name() != "Android":
+		fd.filters = PackedStringArray(["*.%s ; Monster Squad+ save" % Save.EXPORT_EXT])
 	fd.current_dir = OS.get_system_dir(OS.SYSTEM_DIR_DOCUMENTS)
 	if mode == FileDialog.FILE_MODE_SAVE_FILE:
-		fd.current_file = "MonsterSquadPlus_%s.%s" % [Time.get_date_string_from_system(), Save.EXPORT_EXT]
+		fd.current_file = "MonsterSquadPlus_%s.%s" % [Time.get_datetime_string_from_system(false, true).replace(":", "-").replace(" ", "_"), Save.EXPORT_EXT]
 	fd.file_selected.connect(func(path: String):
 		fd.queue_free()
 		cb.call(path))
@@ -241,9 +242,17 @@ static func _pick_file(screen: Screen, title: String, mode: FileDialog.FileMode,
 static func _export_save(screen: Screen) -> void:
 	_pick_file(screen, "Export Save", FileDialog.FILE_MODE_SAVE_FILE, func(path: String):
 		if Save.export_to(path):
-			UI.notice(screen, "Export Save", "Save exported to\n" + path)
+			UI.notice(screen, "Export Save", "Save exported to\n" + _shown_path(path))
 		else:
 			UI.notice(screen, "Export Save", "Couldn't write the save there."))
+
+
+static func _shown_path(path: String) -> String:
+	if not path.begins_with("content://"):
+		return path
+	var p := path.uri_decode()
+	var tail := p.get_slice(":", p.get_slice_count(":") - 1)
+	return tail if tail.contains("/") else "your chosen folder"
 
 
 static func _load_save(screen: Screen) -> void:
