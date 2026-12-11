@@ -319,7 +319,7 @@ static func first_clear_rewards(floor: int) -> Array:
 			out.append({"reward": {"stone_pick": int(box[0])}, "text": "%s cleared! Choose a Rank %s Magic Stone." % [name, MagicStones.RANKS[int(box[0])]]})
 		else:
 			var types := MagicStones.TYPES.keys()
-			var st := {"type": types[(floor * 7) % types.size()], "rank": int(box[0]), "variant": 1 + floor % 3}
+			var st := {"type": types[(floor / 10 * 7) % types.size()], "rank": int(box[0]), "variant": 1 + floor % 3}
 			out.append({"reward": {"stone": st}, "text": "%s cleared! A Rank %s Magic Stone." % [name, MagicStones.RANKS[int(box[0])]]})
 	return out
 

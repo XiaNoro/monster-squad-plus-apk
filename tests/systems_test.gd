@@ -386,6 +386,10 @@ func _ready() -> void:
 	check(r160.size() == 1 and String(r160[0].reward.get("monster", "")) == "park_ilpyo" and SkyTower.floor_quest(160).boss == "park_ilpyo", "Tier IV floor 10: Park Ilpyo boss and first-clear reward instead of a cube")
 	var r300 := SkyTower.first_clear_rewards(300)
 	check(r300.size() == 2 and r300[0].reward.get("cube", "") == "red" and int(r300[1].reward.stone.rank) == MagicStones.S, "floor 300: red cube + Rank S stone")
+	var box_types: Array = [300, 320, 350].map(func(fl): return String(SkyTower.first_clear_rewards(fl).filter(func(x): return x.reward.has("stone"))[0].reward.stone.type))
+	check(box_types == ["bravery", "vitality", "steel"], "floors 300/320/350 give different stone types %s" % [box_types])
+	var tower_mission: Dictionary = Missions.ENDLESS.filter(func(e): return e.id == "e_tower")[0]
+	check(int(tower_mission.goals[-1]) == 400 and int(tower_mission.rewards[-1].gems) == 1280, "reaching floor 400 pays 1280 gems")
 	var r400 := SkyTower.first_clear_rewards(400)
 	check(r400.size() == 2 and String(r400[0].reward.get("monster", "")) == "raizel" and int(r400[1].reward.stone_pick) == MagicStones.SP, "floor 400: Raizel + S+ stone of your choice")
 	var missing_ok := true
