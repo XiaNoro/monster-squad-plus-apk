@@ -12,6 +12,16 @@ const ENTRY_GOAL_GEMS := 30
 const HONOUR_TIERS := [[0.01, 500], [0.05, 350], [0.10, 250], [0.25, 150], [0.50, 80]]
 const WIN_POINTS := 20
 const LOSS_POINTS := 22
+const BRACKETS := [[0, "D"], [100, "C"], [250, "B"], [450, "A"], [700, "S"], [1000, "SS"]]
+const BRACKET_FLOOR := {"B": [5, 0.85], "A": [6, 0.85], "S": [6, 1.5], "SS": [6, 1.5]}
+const SCALE := {"": [0.75, 1.35], "D": [0.6, 0.9], "C": [0.7, 1.0], "B": [0.8, 1.05], "A": [0.9, 1.15]}
+const SCALE_HIGH := [1.0, 1.2]
+const STAT_BOOST := {"S": [1.15, 1.1], "SS": [1.3, 1.2]}
+const SS_RAMP := [0.075, 0.05]
+const SS_RAMP_CAP := 1400
+const TOP_POOL := {"S": 30, "SS": 12}
+const SS_STONES := [[1200, MagicStones.S], [1000, MagicStones.A]]
+const SS_STONE_SET := [["bravery", 1], ["vitality", 2], ["steel", 2]]
 
 const SYLLABLES := ["ka", "ro", "mi", "zen", "lu", "tor", "shi", "nyx", "bel", "dra", "po", "kin", "vee", "max", "ryu", "nol", "ash", "tia", "gor", "eon"]
 
@@ -88,10 +98,22 @@ static func week_progress() -> float:
 	return clampf(1.0 - float(seconds_left_in_week()) / WEEK_SECONDS, 0.0, 1.0)
 
 
-static func rival_team(r: Dictionary, player_power: float) -> Array:
+static func bracket(points: int) -> String:
+	var out := "D"
+	for b in BRACKETS:
+		if points >= int(b[0]):
+			out = String(b[1])
+	return out
+
+
+static func rival_team(r: Dictionary, player_power: float, points: int = -1) -> Array:
 	var rng := RandomNumberGenerator.new()
 	rng.seed = int(r.seed)
-	var target := player_power * lerpf(0.75, 1.35, float(r.skill))
+	var b := bracket(points) if points >= 0 else ""
+	var scale: Array = SCALE.get(b, SCALE[""] if b == "" else SCALE_HIGH)
+	var target := player_power * lerpf(float(scale[0]), float(scale[1]), float(r.skill))
+	if BRACKET_FLOOR.has(b):
+		target = maxf(target, _max_squad_power(int(BRACKET_FLOOR[b][0])) * float(BRACKET_FLOOR[b][1]))
 	var stars := 2
 	for s in range(2, 7):
 		stars = s
@@ -100,6 +122,9 @@ static func rival_team(r: Dictionary, player_power: float) -> Array:
 	var pool := DB.ids_where(func(m): return int(m.stars) == stars and not m.material and m.skills.size() >= 2)
 	var weights := pick_weights()
 	var popular := pool.filter(func(id): return weights.has(id))
+	if TOP_POOL.has(b):
+		pool = _strongest(6).slice(0, int(TOP_POOL[b]))
+		popular = []
 	var team := []
 	var used := {}
 	for i in 4:
@@ -118,10 +143,25 @@ static func rival_team(r: Dictionary, player_power: float) -> Array:
 			m.level = mini(DB.MAX_LEVEL, int(m.level) + 2)
 		elif int(m.boost) < DB.MAX_BOOST:
 			m.boost = int(m.boost) + 1
+	if b == "SS":
+		var rank := MagicStones.A
+		for s in SS_STONES:
+			if points >= int(s[0]):
+				rank = int(s[1])
+				break
+		var set := SS_STONE_SET.map(func(x): return {"type": x[0], "rank": rank, "variant": x[1]})
+		for m in team:
+			m.stones = MagicStones.total_bonuses(set)
+	if STAT_BOOST.has(b):
+		var extra := 0.0 if b != "SS" else float(mini(points, SS_RAMP_CAP) - 1000) / 100.0
+		for m in team:
+			m.hp_mult = float(STAT_BOOST[b][0]) + SS_RAMP[0] * extra
+			m.atk_mult = float(STAT_BOOST[b][1]) + SS_RAMP[1] * extra
 	return team
 
 
 static var _max_power_cache: Dictionary = {}
+static var _strongest_cache: Dictionary = {}
 static var _pick_weights: Dictionary = {}
 
 
@@ -152,6 +192,17 @@ static func _max_squad_power(stars: int) -> float:
 			total += power_of([{"id": ids[i], "level": DB.MAX_LEVEL, "boost": DB.MAX_BOOST}])
 		_max_power_cache[stars] = 4.0 * total / maxf(1.0, float(n))
 	return _max_power_cache[stars]
+
+static func _strongest(stars: int) -> Array:
+	if not _strongest_cache.has(stars):
+		var ids := DB.ids_where(func(m): return int(m.stars) == stars and not m.material and m.skills.size() >= 3)
+		var power := {}
+		for id in ids:
+			power[id] = power_of([{"id": id, "level": DB.MAX_LEVEL, "boost": DB.MAX_BOOST}])
+		ids.sort_custom(func(x, y): return float(power[x]) > float(power[y]))
+		_strongest_cache[stars] = ids
+	return _strongest_cache[stars]
+
 
 static func points_for(win: bool, rival_skill: float) -> int:
 	if win:

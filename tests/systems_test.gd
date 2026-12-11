@@ -221,6 +221,14 @@ func _ready() -> void:
 				popular += 1
 		unique = unique and ids.size() == team.size()
 	check(unique and popular >= 100, "strong rivals field unique, popular footage picks (%d / 120)" % popular)
+	check(Arena.bracket(0) == "D" and Arena.bracket(249) == "C" and Arena.bracket(450) == "A" and Arena.bracket(1000) == "SS", "arena brackets by points")
+	var low_rv := {"skill": 1.0, "seed": 5}
+	check(Arena.power_of(Arena.rival_team(low_rv, 20000.0, 50)) < 20000.0 * 0.95, "D bracket rivals scale below the player's power")
+	var b_team := Arena.rival_team({"skill": 0.0, "seed": 5}, 1000.0, 300)
+	check(Arena.power_of(b_team) >= Arena._max_squad_power(5) * 0.85, "B bracket rivals have a ★5 power floor")
+	var ss_team := Arena.rival_team({"skill": 0.0, "seed": 5}, 1000.0, 1300)
+	var ss_maxed := ss_team.all(func(m): return int(m.level) == DB.MAX_LEVEL and int(m.boost) == DB.MAX_BOOST and int(DB.monster(m.id).stars) == 6 and m.has("stones"))
+	check(ss_maxed and is_equal_approx(float(ss_team[0].hp_mult), 1.525) and is_equal_approx(float(ss_team[0].atk_mult), 1.35), "SS rivals: maxed ★6 with stones, stats raised by points")
 	check(LeagueScreen.rival_league_team(rv, 5000.0).size() == Save.LEAGUE_TEAM, "team rival brings a full team")
 
 	print("tower floors")

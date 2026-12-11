@@ -82,7 +82,8 @@ func _ladder(t: String) -> Array:
 	var out := []
 	if t == "all":
 		for r in Arena.rivals(int(a.week)):
-			out.append({"name": r.name, "points": Arena.rival_points(r, progress), "leader": Arena.rival_team(r, power)[0], "me": false})
+			var pts := Arena.rival_points(r, progress)
+			out.append({"name": r.name, "points": pts, "leader": Arena.rival_team(r, power, pts)[0], "me": false})
 	else:
 		for f in Save.data.get("friends", []):
 			var h := absi(hash(String(f.name)))
@@ -242,7 +243,7 @@ func _show_match() -> void:
 	var a := Save.arena_state()
 	var r: Dictionary = Arena.rivals(int(a.week))[_rival_idx]
 	var mine := Save.team_members()
-	var theirs := Arena.rival_team(r, Arena.power_of(mine))
+	var theirs := Arena.rival_team(r, Arena.power_of(mine), Arena.rival_points(r, Arena.week_progress()))
 	_fill_side(match_lay, "1", String(Save.data.get("name", "Tamer")), mine)
 	_fill_side(match_lay, "2", String(r.name), theirs)
 	match_lay.text("ID_LABEL_5", "All Stats Raised")
@@ -364,7 +365,7 @@ func _start_match() -> void:
 
 
 static func arena_quest(r: Dictionary, power: float) -> Dictionary:
-	var team := Arena.rival_team(r, power)
+	var team := Arena.rival_team(r, power, Arena.rival_points(r, Arena.week_progress()))
 	return {
 		"kind": "arena",
 		"key": "arena",
