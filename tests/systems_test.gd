@@ -279,8 +279,6 @@ func _ready() -> void:
 		mat_boxes += got.size()
 		mat_boss += got.filter(func(d): return String(d.id) == String(mat_q.boss)).size()
 	check(abs(mat_boss / 4000.0 - 0.04) < 0.01 and abs(mat_boxes / 4000.0 - 0.39) < 0.05, "special island drops: 5%% per enemy, 4%% boss (%d boss, %.2f boxes/run)" % [mat_boss, mat_boxes / 4000.0])
-	var spawns := 0
-	var trng := RandomNumberGenerator.new()
 	var keep_mail: Array = Save.data.get("mail", []).duplicate(true)
 	Save.data.mail = []
 	Save.data.erase("mail_holiday_2026")
@@ -291,6 +289,8 @@ func _ready() -> void:
 	check(hol.size() == hol_want and (hol_want == 0 or String(hol[0].text) == "Happy holidays!"), "the 1000-gem holiday gift from XiaNoro is mailed once")
 	check(Mail.holiday_open("2026-12-11") and Mail.holiday_open("2027-01-15") and not Mail.holiday_open("2027-01-16"), "holiday gift stops after January 15")
 	Save.data.mail = keep_mail
+	var spawns := 0
+	var trng := RandomNumberGenerator.new()
 	trng.seed = 4
 	for i in 20000:
 		for wave in StageBuilder.waves_for(four, trng):

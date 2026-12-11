@@ -56,6 +56,9 @@ static func refresh() -> void:
 		Save.data["mail_holiday_2026"] = true
 		send(HOLIDAY_FROM, {"gems": HOLIDAY_GEMS}, "Happy holidays!", true)
 		changed = true
+	if str(Save.data.get("mail_day", "")) != today:
+		Save.data["mail_day"] = today
+		var xia := String(Friends.TEST_FRIEND.name)
 		var friends: Array = Save.data.friends.filter(func(f): return String(f.name) != xia)
 		friends.shuffle()
 		for f in friends.slice(0, FRIEND_GIFTS - 1):
@@ -67,6 +70,10 @@ static func refresh() -> void:
 		Save.save_game()
 
 
+static func holiday_open(today: String) -> bool:
+	return today <= HOLIDAY_LAST_DAY
+
+
 static func unread() -> int:
 	return inbox().size()
 
@@ -74,10 +81,6 @@ static func unread() -> int:
 static func claim(id: int) -> Dictionary:
 	var box := inbox()
 	for i in box.size():
-static func holiday_open(today: String) -> bool:
-	return today <= HOLIDAY_LAST_DAY
-
-
 		if int(box[i].id) == id:
 			var r: Dictionary = box[i].reward
 			box.remove_at(i)
