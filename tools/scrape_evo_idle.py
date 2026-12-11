@@ -13,7 +13,7 @@ from PIL import Image
 
 REF_FRAME = "frames_hd/gDadMfmvPRg/0138.jpg"
 TITLE = (255, 158, 955, 238)
-BOX = (1195, 420, 1775, 945)
+BOX = (1100, 330, 1940, 990)
 NAME_BOX = (1265, 515, 1692, 915)
 SCALES = np.arange(0.22, 1.16, 0.02)
 FOUND = 0.72

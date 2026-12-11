@@ -25600,10 +25600,10 @@
 				"name": "Basic Speed Down"
 			},
 			{
-				"description": "Attacks all with 750% ATK",
+				"description": "Attacks all with 75% ATK",
 				"effects": [
 					{
-						"mult": 7.5,
+						"mult": 0.75,
 						"target": "all_enemies",
 						"type": "damage"
 					}
@@ -47646,9 +47646,9 @@
 		"location": "Nature Spirit's Forest",
 		"material": false,
 		"name": "Leaf Genie",
-		"passive": "Increases Fire Monsters' ATK by 30% *",
+		"passive": "Increases Nature Monsters' ATK by 30%",
 		"passive_effect": {
-			"element": "fire",
+			"element": "nature",
 			"pct": 0.3,
 			"stat": "atk"
 		},
@@ -47681,10 +47681,10 @@
 				],
 				"icon": "Attack All.png",
 				"mp": 60,
-				"name": "Flame Shower *"
+				"name": "Flame Shower"
 			},
 			{
-				"description": "Decreases enemies' ATK by 25% for 20 sec",
+				"description": "Decreases enemies' ATK by 25% for 20s",
 				"effects": [
 					{
 						"duration": 20.0,
@@ -47694,22 +47694,22 @@
 						"type": "debuff"
 					}
 				],
-				"icon": "ATK Up All.png",
+				"icon": "ATK Down All.png",
 				"mp": 100,
-				"name": "Basic Total ATK Down *"
+				"name": "Basic Total ATK Down"
 			},
 			{
-				"description": "Attacks with 200% ATK",
+				"description": "Attacks with 450% ATK",
 				"effects": [
 					{
-						"mult": 2.0,
+						"mult": 4.5,
 						"target": "enemy",
 						"type": "damage"
 					}
 				],
 				"icon": "Attack.png",
 				"mp": 150,
-				"name": "Flaming Burst *"
+				"name": "Flaming Burst"
 			}
 		],
 		"stars": 5,
@@ -47728,18 +47728,18 @@
 		},
 		"support_skill": {
 			"cooldown": 12.0,
-			"description": "Decreases enemies' ATK by 25% for 20 sec",
+			"description": "Decreases enemies' ATK by 50% for 20s",
 			"effects": [
 				{
 					"duration": 20.0,
-					"pct": 0.25,
+					"pct": 0.5,
 					"stat": "atk",
 					"target": "all_enemies",
 					"type": "debuff"
 				}
 			],
-			"icon": "ATK Up All.png",
-			"name": "Total Offense Down *"
+			"icon": "ATK Down All.png",
+			"name": "Total Offense Down"
 		}
 	},
 	"leaf_spirit": {
@@ -92879,9 +92879,9 @@
 		"location": "Undine's Ocean",
 		"material": false,
 		"name": "Water Genie",
-		"passive": "Increases Fire Monsters' ATK by 30%",
+		"passive": "Increases Water Monsters' ATK by 30%",
 		"passive_effect": {
-			"element": "fire",
+			"element": "water",
 			"pct": 0.3,
 			"stat": "atk"
 		},
@@ -92932,10 +92932,10 @@
 				"name": "Basic Total ATK Down"
 			},
 			{
-				"description": "Attacks with 200% ATK",
+				"description": "Attacks with 450% ATK",
 				"effects": [
 					{
-						"mult": 2.0,
+						"mult": 4.5,
 						"target": "enemy",
 						"type": "damage"
 					}

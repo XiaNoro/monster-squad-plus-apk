@@ -618,7 +618,28 @@ def estimate_missing_stats():
         mark(mid, "stats_max", "growth of the closest %d-star profiles %s" % (m["stars"], ", ".join(x["id"] for x in pool)))
 
 
+GENIE_ELEMENTS = {"water_genie": "Water", "leaf_genie": "Nature"}
+
+
+def fix_genies():
+    for s in M["fire_genie"]["skills"]:
+        if s.get("description") == "Attacks all with 750% ATK":
+            s["description"] = "Attacks all with 75% ATK"
+            s["effects"] = [dmg("all_enemies", 0.75)]
+            note("fire_genie", "Flame Shower 750% -> 75%")
+    for mid, element in GENIE_ELEMENTS.items():
+        m = M[mid]
+        skills = copy.deepcopy(M["fire_genie"]["skills"])
+        support = copy.deepcopy(M["fire_genie"]["support_skill"])
+        passive = "Increases %s Monsters' ATK by 30%%" % element
+        effect = {"element": element.lower(), "pct": 0.3, "stat": "atk"}
+        if (m["skills"], m["support_skill"], m["passive"], m["passive_effect"]) != (skills, support, passive, effect):
+            m["skills"], m["support_skill"], m["passive"], m["passive_effect"] = skills, support, passive, effect
+            note(mid, "kit and passive from Fire Genie, %s ATK +30%%" % element)
+
+
 fix_material_flags()
+fix_genies()
 for mid, m in M.items():
     if m.get("material"):
         continue

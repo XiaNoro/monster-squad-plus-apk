@@ -1,7 +1,7 @@
 class_name LevelReward
 extends RefCounted
 
-const GEMS := {1: 3, 2: 3, 3: 3, 4: 5, 5: 10, 6: 15}
+const GEMS := {1: 3, 2: 5, 3: 8, 4: 10, 5: 15, 6: 15}
 const SKIP_SCREENS := ["title", "battle", "starter", "layout"]
 
 

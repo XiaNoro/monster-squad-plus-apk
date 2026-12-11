@@ -54,6 +54,23 @@ def score_at(gray, tmpl, s, loc):
     return float(v), (x0 + l[0], y0 + l[1])
 
 
+def _super(gray, tmpls, fv, floc, s, g):
+    sg = tmpls["superrare"][0]
+    right = floc[0] + g.shape[1] * s
+    best = (0.0, None, s)
+    for k in (0.97, 1.0, 1.03, 1.06, 1.09):
+        ss = s * k
+        x = int(right - sg.shape[1] * ss)
+        if x < 0:
+            continue
+        v, loc = score_at(gray, tmpls["superrare"], ss, (x, floc[1]))
+        if v > best[0]:
+            best = (v, loc, ss)
+    if best[0] >= TH - 0.06:
+        return "superrare", max(fv, best[0]), best[1], best[2], sg
+    return "rare", fv, floc, s, g
+
+
 def find(gray, tmpls, scales):
     f = 0.25 if gray.shape[0] >= 900 else 0.5
     half = cv2.resize(gray, None, fx=f, fy=f, interpolation=cv2.INTER_AREA)
@@ -81,6 +98,8 @@ def find(gray, tmpls, scales):
             uv, uloc = score_at(gray, tmpls["uncommon"], s, (max(0, ux), floc[1]))
             if uv >= fv - 0.03:
                 name, fv, floc, g = "uncommon", uv, uloc, tmpls["uncommon"][0]
+        if name == "rare" and fv >= TH:
+            name, fv, floc, s, g = _super(gray, tmpls, fv, floc, s, g)
         if fv >= TH:
             kept.append((fv, name, s, floc, (floc[0], floc[1], floc[0] + g.shape[1] * s, floc[1] + g.shape[0] * s)))
     return kept
