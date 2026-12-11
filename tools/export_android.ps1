@@ -9,10 +9,19 @@ $name = "MonsterSquadPlus-$ver.apk"
 $out = "$root\build\$name"
 $prev = Get-ChildItem "$root\build\MonsterSquadPlus-*.apk" | Where-Object Name -ne $name | Sort-Object LastWriteTime | Select-Object -Last 1
 
-$pw = Read-Host "Keystore password" -AsSecureString
-$env:GODOT_ANDROID_KEYSTORE_RELEASE_PATH = "$env:USERPROFILE\.android\monstersquadplus-release.keystore"
-$env:GODOT_ANDROID_KEYSTORE_RELEASE_USER = "monstersquadplus"
-$env:GODOT_ANDROID_KEYSTORE_RELEASE_PASSWORD = [Runtime.InteropServices.Marshal]::PtrToStringBSTR([Runtime.InteropServices.Marshal]::SecureStringToBSTR($pw))
+$creds = "$env:USERPROFILE\.android\monstersquadplus-release.txt"
+$kv = @{}
+if (Test-Path $creds) {
+	foreach ($l in Get-Content $creds) { if ($l -match "^(\w+)=(.*)$") { $kv[$Matches[1]] = $Matches[2].Trim() } }
+}
+$env:GODOT_ANDROID_KEYSTORE_RELEASE_PATH = if ($kv.keystore) { $kv.keystore } else { "$env:USERPROFILE\.android\monstersquadplus-release.keystore" }
+$env:GODOT_ANDROID_KEYSTORE_RELEASE_USER = if ($kv.alias) { $kv.alias } else { "monstersquadplus" }
+if ($kv.password) {
+	$env:GODOT_ANDROID_KEYSTORE_RELEASE_PASSWORD = $kv.password
+} else {
+	$pw = Read-Host "Keystore password" -AsSecureString
+	$env:GODOT_ANDROID_KEYSTORE_RELEASE_PASSWORD = [Runtime.InteropServices.Marshal]::PtrToStringBSTR([Runtime.InteropServices.Marshal]::SecureStringToBSTR($pw))
+}
 Write-Host "Exporting $name ..."
 try {
 	& $godot --headless --path $root --export-release Android "build/$name" *> "$root\build\export_$ver.log"
