@@ -4,6 +4,8 @@ extends RefCounted
 const MAX := 50
 const FRIEND_GIFTS := 5
 const TEAM := "Monster Squad Team"
+const HOLIDAY_FROM := "XiaNoro"
+const HOLIDAY_GEMS := 1000
 const ITEM_ICONS := {"gems": "I_crystal_02.png", "gold": "I_money_02.png", "energy": "I_energy_02.png", "fp": "I_fPoint_02.png", "honor": "I_honor_02.png"}
 
 
@@ -52,6 +54,10 @@ static func refresh() -> void:
 	if str(Save.data.get("mail_day", "")) != today:
 		Save.data["mail_day"] = today
 		var xia := String(Friends.TEST_FRIEND.name)
+	if not bool(Save.data.get("mail_holiday_2026", false)):
+		Save.data["mail_holiday_2026"] = true
+		send(HOLIDAY_FROM, {"gems": HOLIDAY_GEMS}, "Happy holidays!", true)
+		changed = true
 		var friends: Array = Save.data.friends.filter(func(f): return String(f.name) != xia)
 		friends.shuffle()
 		for f in friends.slice(0, FRIEND_GIFTS - 1):

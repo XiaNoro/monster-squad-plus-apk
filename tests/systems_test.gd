@@ -281,6 +281,14 @@ func _ready() -> void:
 	check(abs(mat_boss / 4000.0 - 0.04) < 0.01 and abs(mat_boxes / 4000.0 - 0.39) < 0.05, "special island drops: 5%% per enemy, 4%% boss (%d boss, %.2f boxes/run)" % [mat_boss, mat_boxes / 4000.0])
 	var spawns := 0
 	var trng := RandomNumberGenerator.new()
+	var keep_mail: Array = Save.data.get("mail", []).duplicate(true)
+	Save.data.mail = []
+	Save.data.erase("mail_holiday_2026")
+	Mail.refresh()
+	Mail.refresh()
+	var hol: Array = Mail.inbox().filter(func(m): return String(m.from) == Mail.HOLIDAY_FROM and int(m.reward.get("gems", 0)) == 1000)
+	check(hol.size() == 1 and String(hol[0].text) == "Happy holidays!", "the 1000-gem holiday gift from XiaNoro is mailed once")
+	Save.data.mail = keep_mail
 	trng.seed = 4
 	for i in 20000:
 		for wave in StageBuilder.waves_for(four, trng):
