@@ -23,10 +23,11 @@ const CUBE_TEXT := {
 const MYSTERY_COST := 50
 const HIGHLIGHT_SCALE := Vector2(1.333, 1.212)
 const MYSTERY_SIZE := 50
-const MYSTERY_MIX := {5: 5, 4: 15, 3: 25}
+const MYSTERY_MIX := {4: 16, 3: 30}
+const MYSTERY_BANNER := 5
+const MYSTERY_FIVES := 3
 const MYSTERY_RESET_GOLD := 100
 const MYSTERY_RESET_MAX := 30000
-const MYSTERY_FREE_RESET := 30
 const MB_BREATHE := 0.015
 const MB_SWAY := 0.01
 const MB_GLINTS := [Vector2(0.07, 0.2), Vector2(0.9, 0.16), Vector2(0.31, 0.13), Vector2(0.63, 0.46), Vector2(0.96, 0.72)]
@@ -579,30 +580,41 @@ static func offer_purchase(parent: Control, item: String, art: Control, base: St
 	d.on("ID_btnEsc", root.queue_free)
 
 
-static func mystery_featured() -> String:
-	return MYSTERY_ROTATION[Arena.week_id() % MYSTERY_ROTATION.size()]
+static func month_id() -> int:
+	var d := Time.get_date_dict_from_system()
+	return int(d.year) * 12 + int(d.month) - 1
+
+
+func _month_banner() -> Array:
+	var pool: Array = Array(_pools.get(6, [])).duplicate()
+	pool.sort()
+	var r := RandomNumberGenerator.new()
+	r.seed = month_id()
+	var banner := []
+	while banner.size() < MYSTERY_BANNER and not pool.is_empty():
+		banner.append(pool.pop_at(r.randi() % pool.size()))
+	return banner
 
 
 func _box_state() -> Dictionary:
 	var st: Dictionary = Save.data.get("mystery_box", {})
-	if int(st.get("week", -1)) != Arena.week_id() or Array(st.get("banner", [])).size() != 5 or Array(st.get("prizes", [])).size() != MYSTERY_SIZE:
-		var banner := [mystery_featured()]
-		banner.append_array(_roll_box(banner))
-		st = _new_box(banner, mystery_featured(), 0)
+	if int(st.get("month", -1)) != month_id() or Array(st.get("banner", [])).size() != MYSTERY_BANNER or Array(st.get("prizes", [])).size() != MYSTERY_SIZE:
+		var banner := _month_banner()
+		st = _new_box(banner, String(banner[0]), 0)
 		Save.data["mystery_box"] = st
 		Save.save_game()
 	return st
 
 
 func _new_box(banner: Array, featured: String, resets: int) -> Dictionary:
-	var ids := _roll_box(banner)
+	var ids := _roll_box()
 	var prizes := [featured]
 	prizes.append_array(ids)
 	for s in MYSTERY_MIX:
 		for i in int(MYSTERY_MIX[s]):
 			prizes.append(_roll({s: 1}))
 	prizes.shuffle()
-	return {"week": Arena.week_id(), "banner": banner, "featured": featured, "ids": ids, "prizes": prizes, "opened": [], "resets": resets}
+	return {"month": month_id(), "banner": banner, "featured": featured, "ids": ids, "prizes": prizes, "opened": [], "resets": resets}
 
 
 func _box_opened() -> Array:
@@ -617,20 +629,17 @@ func _featured() -> String:
 	return String(_box_state().featured)
 
 
-func _roll_box(avoid: Array) -> Array:
+func _roll_box() -> Array:
 	var ids := []
-	while ids.size() < 4:
-		var id := _roll({5: 75, 6: 25})
-		if not avoid.has(id) and not ids.has(id):
+	while ids.size() < MYSTERY_FIVES:
+		var id := _roll({5: 1})
+		if not ids.has(id):
 			ids.append(id)
 	return ids
 
 
 func _reset_cost() -> int:
-	var st := _box_state()
-	if Array(st.opened).size() >= MYSTERY_FREE_RESET:
-		return 0
-	return mini(MYSTERY_RESET_MAX, MYSTERY_RESET_GOLD * int(pow(2, mini(int(st.get("resets", 0)), 20))))
+	return mini(MYSTERY_RESET_MAX, MYSTERY_RESET_GOLD * int(pow(2, mini(int(_box_state().get("resets", 0)), 20))))
 
 
 static func _on_stair(b: Control, id: String, grow := Vector2(1.0, 0.72)) -> void:
@@ -753,7 +762,7 @@ func _reset_box() -> void:
 	var st := _box_state()
 	var others := Array(st.banner).filter(func(id): return id != st.featured)
 	var featured := String(others[_rng.randi() % others.size()])
-	Save.data["mystery_box"] = _new_box(st.banner, featured, int(st.get("resets", 0)) + (1 if cost > 0 else 0))
+	Save.data["mystery_box"] = _new_box(st.banner, featured, int(st.get("resets", 0)) + 1)
 	Save.save_game()
 	Sfx.play("buff")
 	_show_tab("hot")
