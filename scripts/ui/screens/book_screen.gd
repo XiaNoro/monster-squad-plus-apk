@@ -3,12 +3,16 @@ extends Screen
 const TABS := {"all": "ID_btnAtt1", "fire": "ID_btnAtt2", "water": "ID_btnAtt3", "nature": "ID_btnAtt4", "normal": "ID_btnAtt5"}
 const SORTS := ["All", "Owned", "Missing"]
 const COLS := 7
+const ROW_H := 50.0
 
 var lay: Layout
 var _filter := "all"
 var _sort := 0
 var _number: Dictionary = {}
 var _lv30: Dictionary = {}
+var _stars: Array = []
+var _search := ""
+var _star_btns: Array = []
 
 
 func build() -> void:
@@ -22,6 +26,7 @@ func build() -> void:
 	UI.fit_text(hint, 18, 13, hint.get_meta("area").x)
 	hint.set_deferred("size", hint.get_meta("area"))
 	_number_monsters()
+	_build_filter_row()
 	_lv30 = Save.data.get("maxed", {}).duplicate()
 	for m in Save.data.monsters:
 		if int(m.level) >= DB.MAX_LEVEL:
@@ -36,6 +41,76 @@ func _number_monsters() -> void:
 		_number[id] = DB.dex_number(id)
 
 
+func _build_filter_row() -> void:
+	var box: Control = lay.node("ID_9PATCH_5")
+	var holder: Control = lay.node("ID_ID_arrayPosition")
+	var row := HBoxContainer.new()
+	row.add_theme_constant_override("separation", 6)
+	row.position = box.position + Vector2(0, 2)
+	row.size = Vector2(box.size.x, ROW_H - 8)
+	box.position.y += ROW_H
+	box.size.y -= ROW_H
+	holder.size.y -= ROW_H
+	box.get_parent().add_child(row)
+	for s in range(0, 7):
+		var b := UI.button("All" if s == 0 else "%d★" % s, _toggle_star.bind(s), "yellow", Vector2(62 if s == 0 else 56, ROW_H - 8), 18)
+		row.add_child(b)
+		_star_btns.append(b)
+	var search := LineEdit.new()
+	search.placeholder_text = "Search name or No."
+	search.custom_minimum_size = Vector2(0, ROW_H - 8)
+	search.size_flags_horizontal = SIZE_EXPAND_FILL
+	search.clear_button_enabled = true
+	search.add_theme_font_size_override("font_size", 20)
+	search.add_theme_color_override("font_color", UI.BROWN)
+	search.add_theme_color_override("font_placeholder_color", Color(0.29, 0.16, 0.04, 0.45))
+	search.add_theme_color_override("caret_color", UI.BROWN)
+	var st := StyleBoxFlat.new()
+	st.bg_color = Color("fff4d6")
+	st.border_color = Color("8a5a2a")
+	st.set_border_width_all(3)
+	st.set_corner_radius_all(10)
+	st.content_margin_left = 12
+	st.content_margin_right = 8
+	search.add_theme_stylebox_override("normal", st)
+	search.add_theme_stylebox_override("focus", st)
+	search.text_changed.connect(func(t: String) -> void:
+		_search = t.strip_edges().to_lower()
+		_refresh())
+	row.add_child(search)
+	_style_stars()
+
+
+func _toggle_star(s: int) -> void:
+	if s == 0:
+		_stars.clear()
+	elif s in _stars:
+		_stars.erase(s)
+	else:
+		_stars.append(s)
+	_style_stars()
+	_refresh()
+
+
+func _style_stars() -> void:
+	for i in _star_btns.size():
+		var on: bool = _stars.is_empty() if i == 0 else i in _stars
+		var b: Button = _star_btns[i]
+		for st in ["normal", "hover", "pressed", "disabled"]:
+			b.add_theme_stylebox_override(st, UI._button_box(UI.BUTTON_FILES["green" if on else "yellow"], st))
+		b.modulate = Color.WHITE if on else Color(0.8, 0.8, 0.8)
+
+
+func _matches(id: String) -> bool:
+	if _search == "":
+		return true
+	var q := _search.trim_prefix("no.").trim_prefix("no").trim_prefix("#").strip_edges()
+	if q.is_valid_int():
+		return str(int(_number[id])).begins_with(str(int(q))) or ("%03d" % int(_number[id])).begins_with(q)
+	var visible: bool = Save.data.owned.has(id) or Save.data.seen.has(id)
+	return visible and String(DB.monster(id).name).to_lower().contains(_search)
+
+
 func _set_filter(f: String) -> void:
 	_filter = f
 	lay.select_tab(TABS.values(), TABS[f])
@@ -48,7 +123,7 @@ func _next_sort() -> void:
 
 
 func _refresh() -> void:
-	var ids := DB.ids_where(func(m): return _filter == "all" or m.element == _filter, true)
+	var ids := DB.ids_where(func(m): return (_filter == "all" or m.element == _filter) and (_stars.is_empty() or int(m.stars) in _stars), true)
 	ids.sort_custom(func(a, b): return _number[a] < _number[b])
 	var owned := 0
 	for id in ids:
@@ -62,6 +137,7 @@ func _refresh() -> void:
 			ids = ids.filter(func(id): return Save.data.owned.has(id))
 		"Missing":
 			ids = ids.filter(func(id): return not Save.data.owned.has(id))
+	ids = ids.filter(_matches)
 	var grid := GridContainer.new()
 	grid.columns = COLS
 	grid.add_theme_constant_override("h_separation", 6)
@@ -94,7 +170,7 @@ func _cell(id: String) -> Control:
 		back.size = Vector2(92, 92)
 		box.add_child(back)
 	box.tooltip_text = "No.%03d  %s" % [int(_number[id]), String(DB.monster(id).name) if known or seen else "???"]
-	box.gui_input.connect(_on_cell.bind(id, known or seen))
+	box.gui_input.connect(_on_cell.bind(id))
 	return box
 
 
@@ -113,13 +189,9 @@ static func _grey(c: CanvasItem) -> void:
 			_grey(k)
 
 
-func _on_cell(e: InputEvent, id: String, visible_entry: bool) -> void:
-	if not UI.tapped(e):
-		return
-	if not visible_entry:
-		UI.toast(self, "Not discovered yet")
-		return
-	_show_detail(id)
+func _on_cell(e: InputEvent, id: String) -> void:
+	if UI.tapped(e):
+		_show_detail(id)
 
 
 func _show_detail(id: String) -> void:
@@ -190,6 +262,8 @@ func _show_detail(id: String) -> void:
 	d.show("ID_sLock1", String(sup.get("name", "")) == "")
 	if String(sup.get("name", "")) != "" and known:
 		_book_skill(d, "ID_surportSkill1", String(sup.icon), "%s (every %ds): %s" % [sup.name, int(sup.cooldown), sup.description])
+	if not known:
+		_how_to_get(d, id)
 	d.on("ID_btnEvolution", _flip.bind(d, true))
 	d.on("ID_btnSkill", _flip.bind(d, false))
 	var chain: Array = def.get("evolution_tree", [])
@@ -208,6 +282,37 @@ func _show_detail(id: String) -> void:
 			var mc := UI.monster_card(mat, 0, 0, Vector2(92, 92), not Save.data.owned.has(mat))
 			mc.mouse_filter = MOUSE_FILTER_IGNORE
 			d.put("ID_make%d" % (k + 1), mc)
+
+
+func _how_to_get(d: Layout, id: String) -> void:
+	var panel: Control = d.node("ID_detailSkill")
+	var box := NinePatchRect.new()
+	box.texture = Layout.texture("9_Back_02.png")
+	box.patch_margin_left = 15
+	box.patch_margin_right = 15
+	box.patch_margin_top = 15
+	box.patch_margin_bottom = 15
+	box.position = Vector2(26, 425)
+	box.size = Vector2(416, 112)
+	box.mouse_filter = MOUSE_FILTER_PASS
+	panel.add_child(box)
+	var title := UI.label("How to Get", 18, Color8(130, 75, 20))
+	title.add_theme_constant_override("outline_size", 0)
+	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	title.position = Vector2(0, 2)
+	title.size = Vector2(box.size.x, 24)
+	box.add_child(title)
+	var scroll := ScrollContainer.new()
+	scroll.position = Vector2(14, 28)
+	scroll.size = Vector2(box.size.x - 20, box.size.y - 34)
+	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	box.add_child(scroll)
+	var where := MonsterSources.lines(id)
+	var text := UI.label("\n".join(where.map(func(l): return "- " + l)) if not where.is_empty() else "- Not available right now", 15, Color8(45, 20, 0))
+	text.add_theme_constant_override("outline_size", 0)
+	text.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	text.custom_minimum_size.x = scroll.size.x - 12
+	scroll.add_child(text)
 
 
 func _book_skill(d: Layout, holder: String, icon_file: String, text: String) -> void:
