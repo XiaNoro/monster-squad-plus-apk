@@ -335,12 +335,39 @@ FOOTAGE_SKILLS = {
 }
 
 
+# No skill card for this line survives in footage; kits designed for 0.6.6 in the game's naming style.
+DESIGNED_SKILLS = {
+    "blacky": ([
+        sk("Dark Bite", "Attack.png", 40, [dmg("enemy", 2.0)]),
+        sk("Void Gaze", "ATK Down.png", 60, [debuff("atk", "enemy", 0.25, 20.0)]),
+        sk("Abyss Guard", "Shield All.png", 100, [shield("all_allies", 1, 15.0)]),
+    ], sup("Dark Bite", "Attack.png", [dmg("enemy", 1.5)])),
+    "voidina": ([
+        sk("Void Bite", "Bleed.png", 40, [dmg("enemy", 2.2), dot("bleed", 1, "enemy")], "Attack with 220% ATK; inflicts Stage 1 Bleed"),
+        sk("Void Gaze", "ATK Down All.png", 60, [debuff("atk", "all_enemies", 0.25, 20.0)]),
+        sk("Abyss Guard", "Shield All.png", 100, [shield("all_allies", 2, 15.0)]),
+        sk("Black Hole", "Attack All.png", 150, [dmg("all_enemies", 2.0), debuff("speed", "all_enemies", 0.25, 10.0)], "Attacks all with 200% ATK; Speed Down 25%"),
+    ], sup("Void Gaze", "ATK Down All.png", [debuff("atk", "all_enemies", 0.25, 20.0)])),
+    "darkrake": ([
+        sk("Void Bite", "Bleed.png", 40, [dmg("enemy", 3.4), dot("bleed", 2, "enemy")], "Attack with 340% ATK; inflicts Stage 2 Bleed"),
+        sk("Abyss Gaze", "ATK Down All.png", 60, [debuff("atk", "all_enemies", 0.3, 20.0)]),
+        sk("Abyss Guard", "Shield All.png", 100, [shield("all_allies", 3, 15.0)]),
+        sk("Black Hole", "Stun + Attack All.png", 150, [dmg("all_enemies", 3.4), stun("all_enemies", 2.0, 0.5)], "Attacks all with 340% ATK; 50% chance to Stun for 2s"),
+    ], sup("Abyss Gaze", "ATK Down All.png", [debuff("atk", "all_enemies", 0.3, 20.0)])),
+}
+
+
 def footage_skills():
     for mid, (skills, support) in FOOTAGE_SKILLS.items():
         if mid in M and not M[mid].get("skills"):
             M[mid]["skills"] = copy.deepcopy(skills)
             M[mid]["support_skill"] = copy.deepcopy(support)
             note(mid, "skills from footage card: %s" % ", ".join(s["name"] for s in skills))
+    for mid, (skills, support) in DESIGNED_SKILLS.items():
+        if mid in M and not M[mid].get("skills"):
+            M[mid]["skills"] = copy.deepcopy(skills)
+            M[mid]["support_skill"] = copy.deepcopy(support)
+            note(mid, "designed kit: %s" % ", ".join(s["name"] for s in skills))
     for s in M["e_zakum"]["skills"] + [M["e_zakum"]["support_skill"]]:
         if s["name"] == "Zakum Leech" and s["effects"][0]["mult"] != 2.0:
             s["effects"][0]["mult"] = 2.0

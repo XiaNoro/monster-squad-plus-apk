@@ -7174,7 +7174,50 @@
 		},
 		"quote": "",
 		"rarity": "super_rare",
-		"skills": [],
+		"skills": [
+			{
+				"description": "Attacks 1 enemy with 200% ATK",
+				"effects": [
+					{
+						"mult": 2.0,
+						"target": "enemy",
+						"type": "damage"
+					}
+				],
+				"icon": "Attack.png",
+				"mp": 40,
+				"name": "Dark Bite"
+			},
+			{
+				"description": "1 enemy ATK -25% for 20s",
+				"effects": [
+					{
+						"duration": 20.0,
+						"pct": 0.25,
+						"stat": "atk",
+						"target": "enemy",
+						"type": "debuff"
+					}
+				],
+				"icon": "ATK Down.png",
+				"mp": 60,
+				"name": "Void Gaze"
+			},
+			{
+				"description": "Stage 1 shield to all allies for 15s",
+				"effects": [
+					{
+						"duration": 15.0,
+						"stage": 1,
+						"target": "all_allies",
+						"type": "shield"
+					}
+				],
+				"icon": "Shield All.png",
+				"mp": 100,
+				"name": "Abyss Guard"
+			}
+		],
 		"stars": 4,
 		"stats": {
 			"atk": 350,
@@ -7195,16 +7238,16 @@
 		},
 		"support_skill": {
 			"cooldown": 12.0,
-			"description": "",
+			"description": "Attacks 1 enemy with 150% ATK",
 			"effects": [
 				{
-					"mult": 1.0,
-					"target": "all_enemies",
+					"mult": 1.5,
+					"target": "enemy",
 					"type": "damage"
 				}
 			],
-			"icon": "Attack All.png",
-			"name": ""
+			"icon": "Attack.png",
+			"name": "Dark Bite"
 		}
 	},
 	"blaze_bot": {
@@ -18381,7 +18424,76 @@
 		},
 		"quote": "When I stare into the abyss, the abyss stares back at me",
 		"rarity": "legendary",
-		"skills": [],
+		"skills": [
+			{
+				"description": "Attack with 340% ATK; inflicts Stage 2 Bleed",
+				"effects": [
+					{
+						"mult": 3.4,
+						"target": "enemy",
+						"type": "damage"
+					},
+					{
+						"duration": 10.0,
+						"kind": "bleed",
+						"stage": 2,
+						"target": "enemy",
+						"type": "dot"
+					}
+				],
+				"icon": "Bleed.png",
+				"mp": 40,
+				"name": "Void Bite"
+			},
+			{
+				"description": "All enemies ATK -30% for 20s",
+				"effects": [
+					{
+						"duration": 20.0,
+						"pct": 0.3,
+						"stat": "atk",
+						"target": "all_enemies",
+						"type": "debuff"
+					}
+				],
+				"icon": "ATK Down All.png",
+				"mp": 60,
+				"name": "Abyss Gaze"
+			},
+			{
+				"description": "Stage 3 shield to all allies for 15s",
+				"effects": [
+					{
+						"duration": 15.0,
+						"stage": 3,
+						"target": "all_allies",
+						"type": "shield"
+					}
+				],
+				"icon": "Shield All.png",
+				"mp": 100,
+				"name": "Abyss Guard"
+			},
+			{
+				"description": "Attacks all with 340% ATK; 50% chance to Stun for 2s",
+				"effects": [
+					{
+						"mult": 3.4,
+						"target": "all_enemies",
+						"type": "damage"
+					},
+					{
+						"chance": 0.5,
+						"duration": 2.0,
+						"target": "all_enemies",
+						"type": "stun"
+					}
+				],
+				"icon": "Stun + Attack All.png",
+				"mp": 150,
+				"name": "Black Hole"
+			}
+		],
 		"stars": 6,
 		"stats": {
 			"atk": 830,
@@ -18408,16 +18520,18 @@
 		},
 		"support_skill": {
 			"cooldown": 12.0,
-			"description": "",
+			"description": "All enemies ATK -30% for 20s",
 			"effects": [
 				{
-					"mult": 1.0,
+					"duration": 20.0,
+					"pct": 0.3,
+					"stat": "atk",
 					"target": "all_enemies",
-					"type": "damage"
+					"type": "debuff"
 				}
 			],
-			"icon": "Attack All.png",
-			"name": ""
+			"icon": "ATK Down All.png",
+			"name": "Abyss Gaze"
 		}
 	},
 	"darkteim": {
@@ -91783,7 +91897,77 @@
 		},
 		"quote": "I come from a deep space",
 		"rarity": "epic",
-		"skills": [],
+		"skills": [
+			{
+				"description": "Attack with 220% ATK; inflicts Stage 1 Bleed",
+				"effects": [
+					{
+						"mult": 2.2,
+						"target": "enemy",
+						"type": "damage"
+					},
+					{
+						"duration": 10.0,
+						"kind": "bleed",
+						"stage": 1,
+						"target": "enemy",
+						"type": "dot"
+					}
+				],
+				"icon": "Bleed.png",
+				"mp": 40,
+				"name": "Void Bite"
+			},
+			{
+				"description": "All enemies ATK -25% for 20s",
+				"effects": [
+					{
+						"duration": 20.0,
+						"pct": 0.25,
+						"stat": "atk",
+						"target": "all_enemies",
+						"type": "debuff"
+					}
+				],
+				"icon": "ATK Down All.png",
+				"mp": 60,
+				"name": "Void Gaze"
+			},
+			{
+				"description": "Stage 2 shield to all allies for 15s",
+				"effects": [
+					{
+						"duration": 15.0,
+						"stage": 2,
+						"target": "all_allies",
+						"type": "shield"
+					}
+				],
+				"icon": "Shield All.png",
+				"mp": 100,
+				"name": "Abyss Guard"
+			},
+			{
+				"description": "Attacks all with 200% ATK; Speed Down 25%",
+				"effects": [
+					{
+						"mult": 2.0,
+						"target": "all_enemies",
+						"type": "damage"
+					},
+					{
+						"duration": 10.0,
+						"pct": 0.25,
+						"stat": "speed",
+						"target": "all_enemies",
+						"type": "debuff"
+					}
+				],
+				"icon": "Attack All.png",
+				"mp": 150,
+				"name": "Black Hole"
+			}
+		],
 		"stars": 5,
 		"stats": {
 			"atk": 550,
@@ -91804,16 +91988,18 @@
 		},
 		"support_skill": {
 			"cooldown": 12.0,
-			"description": "",
+			"description": "All enemies ATK -25% for 20s",
 			"effects": [
 				{
-					"mult": 1.0,
+					"duration": 20.0,
+					"pct": 0.25,
+					"stat": "atk",
 					"target": "all_enemies",
-					"type": "damage"
+					"type": "debuff"
 				}
 			],
-			"icon": "Attack All.png",
-			"name": ""
+			"icon": "ATK Down All.png",
+			"name": "Void Gaze"
 		}
 	},
 	"volcanic_ape": {
