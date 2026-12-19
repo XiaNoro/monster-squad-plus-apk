@@ -3,7 +3,8 @@ extends Screen
 const TABS := {"all": "ID_btnAtt1", "fire": "ID_btnAtt2", "water": "ID_btnAtt3", "nature": "ID_btnAtt4", "normal": "ID_btnAtt5"}
 const SORTS := ["All", "Owned", "Missing"]
 const COLS := 7
-const ROW_H := 50.0
+const ROW_H := 48.0
+const CHIP_H := 40.0
 
 var lay: Layout
 var _filter := "all"
@@ -45,43 +46,74 @@ func _build_filter_row() -> void:
 	var box: Control = lay.node("ID_9PATCH_5")
 	var holder: Control = lay.node("ID_ID_arrayPosition")
 	var row := HBoxContainer.new()
-	row.add_theme_constant_override("separation", 6)
-	row.position = box.position + Vector2(0, 2)
-	row.size = Vector2(box.size.x, ROW_H - 8)
+	row.add_theme_constant_override("separation", 5)
+	row.position = box.position + Vector2(2, 0)
+	row.size = Vector2(box.size.x - 4, CHIP_H)
 	box.position.y += ROW_H
 	box.size.y -= ROW_H
 	holder.size.y -= ROW_H
 	box.get_parent().add_child(row)
 	for s in range(0, 7):
-		var b := UI.button("All" if s == 0 else "%d★" % s, _toggle_star.bind(s), "yellow", Vector2(62 if s == 0 else 56, ROW_H - 8), 18)
+		var b := Button.new()
+		b.text = "All" if s == 0 else str(s)
+		b.custom_minimum_size = Vector2(62 if s == 0 else 64, CHIP_H)
+		b.focus_mode = FOCUS_NONE
+		b.add_theme_font_size_override("font_size", 19)
+		if s > 0:
+			b.icon = Layout.texture("I_grade_01.png")
+			b.expand_icon = true
+			b.add_theme_constant_override("icon_max_width", 22)
+			b.icon_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+			b.add_theme_constant_override("h_separation", 2)
+		b.pressed.connect(_toggle_star.bind(s))
 		row.add_child(b)
 		_star_btns.append(b)
+	var pill := PanelContainer.new()
+	pill.size_flags_horizontal = SIZE_EXPAND_FILL
+	pill.custom_minimum_size.y = CHIP_H
+	pill.add_theme_stylebox_override("panel", _patch("9_Back_03.png", 18, 14, 6))
+	row.add_child(pill)
+	var inner := HBoxContainer.new()
+	inner.add_theme_constant_override("separation", 4)
+	pill.add_child(inner)
+	var glass := TextureRect.new()
+	glass.texture = Layout.texture("K_search_01.png")
+	glass.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	glass.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	glass.custom_minimum_size = Vector2(24, 24)
+	inner.add_child(glass)
 	var search := LineEdit.new()
-	search.placeholder_text = "Search name or No."
-	search.custom_minimum_size = Vector2(0, ROW_H - 8)
+	search.placeholder_text = "Name or No."
 	search.size_flags_horizontal = SIZE_EXPAND_FILL
 	search.clear_button_enabled = true
-	search.add_theme_font_size_override("font_size", 20)
-	search.add_theme_color_override("font_color", UI.BROWN)
-	search.add_theme_color_override("font_placeholder_color", Color(0.29, 0.16, 0.04, 0.45))
-	search.add_theme_color_override("caret_color", UI.BROWN)
-	var st := StyleBoxFlat.new()
-	st.bg_color = Color("fff4d6")
-	st.border_color = Color("8a5a2a")
-	st.set_border_width_all(3)
-	st.set_corner_radius_all(10)
-	st.content_margin_left = 12
-	st.content_margin_right = 8
-	search.add_theme_stylebox_override("normal", st)
-	search.add_theme_stylebox_override("focus", st)
+	search.add_theme_font_size_override("font_size", 19)
+	search.add_theme_color_override("font_color", UI.CREAM)
+	search.add_theme_color_override("font_placeholder_color", Color(1, 0.9, 0.7, 0.45))
+	search.add_theme_color_override("caret_color", UI.CREAM)
+	search.add_theme_color_override("clear_button_color", Color(1, 0.9, 0.7, 0.7))
+	var empty := StyleBoxEmpty.new()
+	for st in ["normal", "focus", "read_only"]:
+		search.add_theme_stylebox_override(st, empty)
 	search.text_changed.connect(func(t: String) -> void:
 		_search = t.strip_edges().to_lower()
 		_refresh())
-	row.add_child(search)
+	inner.add_child(search)
 	_style_stars()
 
 
+static func _patch(file: String, margin: float, pad_x: float, pad_y: float) -> StyleBoxTexture:
+	var st := StyleBoxTexture.new()
+	st.texture = Layout.texture(file)
+	st.set_texture_margin_all(margin)
+	st.content_margin_left = pad_x
+	st.content_margin_right = pad_x
+	st.content_margin_top = pad_y
+	st.content_margin_bottom = pad_y
+	return st
+
+
 func _toggle_star(s: int) -> void:
+	Sfx.play("click")
 	if s == 0:
 		_stars.clear()
 	elif s in _stars:
@@ -93,12 +125,24 @@ func _toggle_star(s: int) -> void:
 
 
 func _style_stars() -> void:
+	var on_box := StyleBoxFlat.new()
+	on_box.bg_color = Color("f59a1c")
+	on_box.border_color = Color("6a3208")
+	on_box.set_border_width_all(3)
+	on_box.border_width_bottom = 5
+	on_box.set_corner_radius_all(20)
+	on_box.content_margin_left = 8
+	on_box.content_margin_right = 8
+	var off_box := _patch("9_Back_08.png", 16, 8, 0)
 	for i in _star_btns.size():
 		var on: bool = _stars.is_empty() if i == 0 else i in _stars
 		var b: Button = _star_btns[i]
-		for st in ["normal", "hover", "pressed", "disabled"]:
-			b.add_theme_stylebox_override(st, UI._button_box(UI.BUTTON_FILES["green" if on else "yellow"], st))
-		b.modulate = Color.WHITE if on else Color(0.8, 0.8, 0.8)
+		for st in ["normal", "hover", "pressed", "hover_pressed", "disabled"]:
+			b.add_theme_stylebox_override(st, on_box if on else off_box)
+		for c in ["font_color", "font_hover_color", "font_pressed_color", "font_hover_pressed_color", "font_focus_color"]:
+			b.add_theme_color_override(c, Color.WHITE if on else UI.BROWN)
+		b.add_theme_color_override("font_outline_color", Color("6a2a00") if on else Color(0, 0, 0, 0))
+		b.add_theme_constant_override("outline_size", 5 if on else 0)
 
 
 func _matches(id: String) -> bool:
