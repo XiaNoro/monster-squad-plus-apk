@@ -85,6 +85,7 @@ func _migrate_starter_cube() -> void:
 
 const EVOLVED_FROM_STARS := 3
 const CUBE_MATERIALS := ["goldbat"]
+const AWAKEN_MATERIALS := ["luxhopper", "aquahopper", "terahopper", "noxhopper"]
 
 
 func _build_pools() -> void:
@@ -491,6 +492,8 @@ static func _duration(seconds: int) -> String:
 
 static func honour_special(stars: int, material: bool) -> String:
 	var pool := DB.ids_where(func(m): return int(m.stars) == stars and bool(m.material) == material and (material or String(m.evolves_into) != ""))
+	if stars == 6 and material:
+		pool = AWAKEN_MATERIALS.filter(func(id): return DB.has_monster(id))
 	pool.sort()
 	if pool.is_empty():
 		return MYSTERY_ROTATION[0]
