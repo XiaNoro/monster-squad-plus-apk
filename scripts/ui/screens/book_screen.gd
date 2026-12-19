@@ -151,7 +151,7 @@ func _matches(id: String) -> bool:
 	var q := _search.trim_prefix("no.").trim_prefix("no").trim_prefix("#").strip_edges()
 	if q.is_valid_int():
 		return str(int(_number[id])).begins_with(str(int(q))) or ("%03d" % int(_number[id])).begins_with(q)
-	var visible: bool = Save.data.owned.has(id) or Save.data.seen.has(id)
+	var visible: bool = MonsterSources.saw(id)
 	return visible and String(DB.monster(id).name).to_lower().contains(_search)
 
 
@@ -171,16 +171,16 @@ func _refresh() -> void:
 	ids.sort_custom(func(a, b): return _number[a] < _number[b])
 	var owned := 0
 	for id in ids:
-		if Save.data.owned.has(id):
+		if MonsterSources.owns(id):
 			owned += 1
 	lay.text("ID_numText", str(owned))
 	lay.text("ID_maxText", "/%d" % ids.size())
 	lay.text("ID_LABEL_4", SORTS[_sort]).add_theme_font_size_override("font_size", 20)
 	match SORTS[_sort]:
 		"Owned":
-			ids = ids.filter(func(id): return Save.data.owned.has(id))
+			ids = ids.filter(func(id): return MonsterSources.owns(id))
 		"Missing":
-			ids = ids.filter(func(id): return not Save.data.owned.has(id))
+			ids = ids.filter(func(id): return not MonsterSources.owns(id))
 	ids = ids.filter(_matches)
 	var grid := GridContainer.new()
 	grid.columns = COLS
@@ -192,8 +192,8 @@ func _refresh() -> void:
 
 
 func _cell(id: String) -> Control:
-	var known: bool = Save.data.owned.has(id)
-	var seen: bool = Save.data.seen.has(id)
+	var known: bool = MonsterSources.owns(id)
+	var seen: bool = MonsterSources.saw(id)
 	var box := Control.new()
 	box.custom_minimum_size = Vector2(92, 92)
 	box.mouse_filter = MOUSE_FILTER_STOP
@@ -203,7 +203,7 @@ func _cell(id: String) -> Control:
 		if not known:
 			_grey(c)
 		box.add_child(c)
-		if _lv30.has(id):
+		if _lv30.has(id) and not MonsterSources.hidden():
 			var badge := UI.image(Layout.texture("K_level30_01.png"), Vector2(36, 36))
 			badge.size = Vector2(36, 36)
 			badge.position = Vector2(56, 56)
@@ -247,7 +247,7 @@ func _show_detail(id: String) -> void:
 	dim.mouse_filter = MOUSE_FILTER_STOP
 	add_child(dim)
 	var d := Layout.load_into(dim, "B_detailPage")
-	var known: bool = Save.data.owned.has(id)
+	var known: bool = MonsterSources.owns(id)
 	dim.gui_input.connect(_close_detail.bind(dim))
 	for p in ["ID_team1", "ID_detailSkill", "ID_detailEvolution"]:
 		d.node(p).mouse_filter = MOUSE_FILTER_STOP
@@ -261,7 +261,7 @@ func _show_detail(id: String) -> void:
 	var art: Control = UI.living(tex, drawn) if known else UI.image(tex, drawn)
 	art.size = drawn
 	art.position = Vector2(sh.position.x + sh.size.x / 2.0 - drawn.x / 2.0, sh.position.y + sh.size.y * 0.55 - drawn.y)
-	var seen: bool = known or Save.data.seen.has(id)
+	var seen: bool = MonsterSources.saw(id)
 	if not seen:
 		art.modulate = Color(0.05, 0.05, 0.08, 0.9)
 	elif not known:
@@ -317,13 +317,13 @@ func _show_detail(id: String) -> void:
 		d.show("ID_step%d" % (k + 1), not has)
 		if has:
 			var cid := String(chain[k].monster)
-			var c := UI.monster_card(cid, 0, 0, Vector2(92, 92), not Save.data.owned.has(cid))
+			var c := UI.monster_card(cid, 0, 0, Vector2(92, 92), not MonsterSources.owns(cid))
 			c.mouse_filter = MOUSE_FILTER_IGNORE
 			d.put("ID_monIcon%d" % (k + 1), c)
 	var mat := String(def.get("evolve_material", ""))
 	if mat != "" and String(def.evolves_into) != "":
 		for k in mini(3, maxi(1, int(def.get("evolve_quantity", 1)))):
-			var mc := UI.monster_card(mat, 0, 0, Vector2(92, 92), not Save.data.owned.has(mat))
+			var mc := UI.monster_card(mat, 0, 0, Vector2(92, 92), not MonsterSources.owns(mat))
 			mc.mouse_filter = MOUSE_FILTER_IGNORE
 			d.put("ID_make%d" % (k + 1), mc)
 

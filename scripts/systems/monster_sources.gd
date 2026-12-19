@@ -8,6 +8,18 @@ const MONTHS := ["January", "February", "March", "April", "May", "June", "July",
 static var _index: Dictionary = {}
 
 
+static func hidden() -> bool:
+	return bool(Save.data.get("dev_index_hidden", false))
+
+
+static func owns(id: String) -> bool:
+	return not hidden() and Save.data.owned.has(id)
+
+
+static func saw(id: String) -> bool:
+	return not hidden() and (Save.data.seen.has(id) or Save.data.owned.has(id))
+
+
 static func lines(id: String) -> Array:
 	if _index.is_empty():
 		_build()
@@ -22,7 +34,7 @@ static func lines(id: String) -> Array:
 
 
 static func _name(id: String) -> String:
-	return String(DB.monster(id).name) if Save.data.seen.has(id) or Save.data.owned.has(id) else "a ★%d monster" % int(DB.monster(id).stars)
+	return String(DB.monster(id).name) if saw(id) else "a ★%d monster" % int(DB.monster(id).stars)
 
 
 static func _add(id: String, key: String, text: String) -> void:

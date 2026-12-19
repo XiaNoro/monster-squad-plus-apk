@@ -150,6 +150,10 @@ func _progress_page() -> Control:
 	_btn(prog, "Unlock all Sky Tower tiers", _unlock_tiers, "orange", 320)
 	_btn(prog, "Skip tutorial", _tut.bind(false), "blue")
 	_btn(prog, "Replay tutorial", _tut.bind(true), "blue")
+	p.add_child(_ink("Index", 22))
+	var idx := HFlowContainer.new()
+	p.add_child(idx)
+	_switch(idx, "Hide index unlocks", "Index shows every monster as undiscovered (your monsters are kept)", "dev_index_hidden", "").pressed.connect(func(): _dirty = true)
 	var ev := _section(p, "Events")
 	_btn(ev, "Next event day", _event_shift.bind("day"), "green", 210)
 	_btn(ev, "Next event week", _event_shift.bind("week"), "green", 220)
@@ -189,7 +193,7 @@ func _battle_page() -> Control:
 	return p
 
 
-func _switch(parent: Container, title: String, desc: String, key: String, engine_prop: String) -> void:
+func _switch(parent: Container, title: String, desc: String, key: String, engine_prop: String) -> TextureButton:
 	var row := HBoxContainer.new()
 	row.add_theme_constant_override("separation", 14)
 	row.custom_minimum_size.x = 470
@@ -236,6 +240,7 @@ func _switch(parent: Container, title: String, desc: String, key: String, engine
 		Sfx.play("click"))
 	row.add_child(b)
 	parent.add_child(row)
+	return b
 
 
 func _monsters_page() -> Control:
