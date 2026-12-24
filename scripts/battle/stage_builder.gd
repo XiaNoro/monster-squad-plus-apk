@@ -170,7 +170,7 @@ static func waves_for(quest: Dictionary, rng: RandomNumberGenerator) -> Array:
 	for r in quest.get("rare", []):
 		if rng.randf() < float(r.chance):
 			var wave: Array = waves[rng.randi() % maxi(1, count - 1)]
-			wave[wave.size() - 1] = {"id": String(r.id), "level": level, "boss": false, "hp_mult": quest.get("hp_mult", 1.0), "atk_mult": quest.get("atk_mult", 1.0), "boost": int(quest.get("boost", 0))}
+			wave[wave.size() - 1] = {"id": String(r.id), "level": level, "boss": false, "rare": true, "hp_mult": quest.get("hp_mult", 1.0), "atk_mult": quest.get("atk_mult", 1.0), "boost": int(quest.get("boost", 0))}
 			break
 	return waves
 
@@ -197,9 +197,9 @@ static func island_clear_gems(quest: Dictionary) -> int:
 	return ISLAND_CLEAR_GEMS[clampi(int(quest.island_order), 0, ISLAND_CLEAR_GEMS.size() - 1)]
 
 
-static func roll_drops(quest: Dictionary, kills: Array, first_clear: bool, rng: RandomNumberGenerator) -> Array:
+static func roll_drops(quest: Dictionary, kills: Array, first_clear: bool, rng: RandomNumberGenerator, waves: Array = []) -> Array:
 	var drops := []
-	var state := drop_state(quest)
+	var state := drop_state(quest, waves)
 	for id in kills:
 		var d := roll_kill(quest, state, id, first_clear, rng)
 		if not d.is_empty():
@@ -207,8 +207,13 @@ static func roll_drops(quest: Dictionary, kills: Array, first_clear: bool, rng: 
 	return drops
 
 
-static func drop_state(quest: Dictionary) -> Dictionary:
-	return {"boss_dropped": false, "rare": Array(quest.get("rare", [])).map(func(r): return String(r.id))}
+static func drop_state(quest: Dictionary, waves: Array = []) -> Dictionary:
+	var rare := []
+	for w in waves:
+		for e in w:
+			if bool(e.get("rare", false)):
+				rare.append(String(e.id))
+	return {"boss_dropped": false, "rare": rare}
 
 
 static func roll_kill(quest: Dictionary, state: Dictionary, id: String, first_clear: bool, rng: RandomNumberGenerator) -> Dictionary:

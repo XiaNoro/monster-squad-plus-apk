@@ -227,7 +227,7 @@ func build() -> void:
 		if Tutorial.enabled() and quest.kind == "story" and island.id == "sprout_island" and _first_clear:
 			_drop_quest = quest.duplicate()
 			_drop_quest.first_clear_drop = true
-		_drop_state = StageBuilder.drop_state(_drop_quest)
+		_drop_state = StageBuilder.drop_state(_drop_quest, waves)
 	if quest.kind == "league":
 		engine.setup_league(quest.league_team, quest.league_enemy, 0, LeagueSeasons.season(int(quest.season)) if quest.has("season") else {})
 	else:

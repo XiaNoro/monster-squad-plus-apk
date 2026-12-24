@@ -308,6 +308,21 @@ func _ready() -> void:
 				if String(e.id) == "caocao":
 					spawns += 1
 	check(spawns > 40 and spawns < 160, "CaoCao shows up in about 0.5%% of temple runs (%d / 20000)" % spawns)
+	var panda := 0
+	var panda_kills := 0
+	var prng := RandomNumberGenerator.new()
+	prng.seed = 9
+	var four_q := StageBuilder.special_quest(DB.special("elemental_island"), 4)
+	four_q.drop_mult = 0.15
+	for i in 4000:
+		var waves := StageBuilder.waves_for(four_q, prng)
+		var kills := []
+		for w in waves:
+			for e in w:
+				kills.append(String(e.id))
+		panda_kills += kills.count("pandabond")
+		panda += StageBuilder.roll_drops(four_q, kills, false, prng, waves).filter(func(d): return String(d.id) == "pandabond").size()
+	check(panda < 4000 * 0.06, "temple rare list only guarantees a monster that spawned as the rare (%d Pandabond in 4000 Hell runs, %d kills)" % [panda, panda_kills])
 
 	Save.data.stones = []
 	Save.data.stone_cap = MagicStones.START_STONE_CAP
