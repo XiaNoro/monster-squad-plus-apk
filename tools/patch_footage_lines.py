@@ -44,6 +44,8 @@ TEMPLE_LIST = ["fortina", "pentacorn", "slayergal", "pandabond", "whalduke", "an
                "frozen_eldragon", "neo_eldragon", "void_eldragon", "pyro_eldragon", "polar_eldragon", "nurture_eldragon",
                "meteor_eldragon", "fire_eldrake"]
 TEMPLE_RARE = {"fortina": 0.01, "pentacorn": 0.01, "slayergal": 0.01, "pandabond": 0.01, "whalduke": 0.01, "ant_queen": 0.01}
+LIST_ONLY_RARE = {"elemental_island": 0.01}
+LIST_ONLY_DEFAULT = 0.03
 
 DROPS = {
     ("magic_island", "Voxus (★4)"): (["voxus", "voidina", "blacky", "stonn", "rokk"], {"voidina": 0.03, "blacky": 0.05}),
@@ -113,6 +115,12 @@ def main():
                 q["drops"] = TEMPLE_LIST + extra
                 have = {r["id"] for r in q.get("rare", [])}
                 q["rare"] = q.get("rare", []) + [{"id": i, "chance": c} for i, c in TEMPLE_RARE.items() if i not in have]
+            spawn = {q["boss"], *q["enemies"], *q.get("boss_wave", []), *[e for w in q.get("wave_pools", []) for e in w]}
+            have = {r["id"] for r in q.get("rare", [])}
+            for e in q.get("drops", []):
+                if e not in spawn and e not in have:
+                    q.setdefault("rare", []).append({"id": e, "chance": LIST_ONLY_RARE.get(s["id"], LIST_ONLY_DEFAULT)})
+                    have.add(e)
             for e in [q["boss"]] + q["enemies"] + q.get("drops", []) + [r["id"] for r in q.get("rare", [])]:
                 if e not in mons:
                     print("UNKNOWN", s["id"], e)

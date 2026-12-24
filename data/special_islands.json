@@ -1615,6 +1615,10 @@
                         {
                             "id": "turto_papa",
                             "chance": 0.05
+                        },
+                        {
+                            "id": "mini_coral",
+                            "chance": 0.03
                         }
                     ],
                     "drops": [
@@ -1830,6 +1834,10 @@
                         {
                             "id": "chibi_lorel",
                             "chance": 0.05
+                        },
+                        {
+                            "id": "mini_coral",
+                            "chance": 0.03
                         }
                     ],
                     "drops": [
@@ -2021,6 +2029,34 @@
                         {
                             "id": "ant_queen",
                             "chance": 0.01
+                        },
+                        {
+                            "id": "pheona",
+                            "chance": 0.01
+                        },
+                        {
+                            "id": "torch_eldragon",
+                            "chance": 0.01
+                        },
+                        {
+                            "id": "frozen_eldragon",
+                            "chance": 0.01
+                        },
+                        {
+                            "id": "neo_eldragon",
+                            "chance": 0.01
+                        },
+                        {
+                            "id": "void_eldragon",
+                            "chance": 0.01
+                        },
+                        {
+                            "id": "pyro_eldragon",
+                            "chance": 0.01
+                        },
+                        {
+                            "id": "meteor_eldragon",
+                            "chance": 0.01
                         }
                     ]
                 },
@@ -2088,6 +2124,34 @@
                         },
                         {
                             "id": "ant_queen",
+                            "chance": 0.01
+                        },
+                        {
+                            "id": "pheona",
+                            "chance": 0.01
+                        },
+                        {
+                            "id": "torch_eldragon",
+                            "chance": 0.01
+                        },
+                        {
+                            "id": "neo_eldragon",
+                            "chance": 0.01
+                        },
+                        {
+                            "id": "void_eldragon",
+                            "chance": 0.01
+                        },
+                        {
+                            "id": "pyro_eldragon",
+                            "chance": 0.01
+                        },
+                        {
+                            "id": "nurture_eldragon",
+                            "chance": 0.01
+                        },
+                        {
+                            "id": "fire_eldrake",
                             "chance": 0.01
                         }
                     ]
@@ -2162,6 +2226,34 @@
                         {
                             "id": "ant_queen",
                             "chance": 0.01
+                        },
+                        {
+                            "id": "frozen_eldragon",
+                            "chance": 0.01
+                        },
+                        {
+                            "id": "neo_eldragon",
+                            "chance": 0.01
+                        },
+                        {
+                            "id": "void_eldragon",
+                            "chance": 0.01
+                        },
+                        {
+                            "id": "polar_eldragon",
+                            "chance": 0.01
+                        },
+                        {
+                            "id": "nurture_eldragon",
+                            "chance": 0.01
+                        },
+                        {
+                            "id": "meteor_eldragon",
+                            "chance": 0.01
+                        },
+                        {
+                            "id": "fire_eldrake",
+                            "chance": 0.01
                         }
                     ]
                 },
@@ -2228,6 +2320,34 @@
                         },
                         {
                             "id": "ant_queen",
+                            "chance": 0.01
+                        },
+                        {
+                            "id": "pheona",
+                            "chance": 0.01
+                        },
+                        {
+                            "id": "torch_eldragon",
+                            "chance": 0.01
+                        },
+                        {
+                            "id": "frozen_eldragon",
+                            "chance": 0.01
+                        },
+                        {
+                            "id": "pyro_eldragon",
+                            "chance": 0.01
+                        },
+                        {
+                            "id": "polar_eldragon",
+                            "chance": 0.01
+                        },
+                        {
+                            "id": "nurture_eldragon",
+                            "chance": 0.01
+                        },
+                        {
+                            "id": "fire_eldrake",
                             "chance": 0.01
                         }
                     ]
@@ -2298,6 +2418,38 @@
                         },
                         {
                             "id": "ant_queen",
+                            "chance": 0.01
+                        },
+                        {
+                            "id": "pheona",
+                            "chance": 0.01
+                        },
+                        {
+                            "id": "frozen_eldragon",
+                            "chance": 0.01
+                        },
+                        {
+                            "id": "neo_eldragon",
+                            "chance": 0.01
+                        },
+                        {
+                            "id": "pyro_eldragon",
+                            "chance": 0.01
+                        },
+                        {
+                            "id": "polar_eldragon",
+                            "chance": 0.01
+                        },
+                        {
+                            "id": "nurture_eldragon",
+                            "chance": 0.01
+                        },
+                        {
+                            "id": "meteor_eldragon",
+                            "chance": 0.01
+                        },
+                        {
+                            "id": "fire_eldrake",
                             "chance": 0.01
                         }
                     ],
@@ -2497,7 +2649,13 @@
                         "guardwolf",
                         "kaowolf"
                     ],
-                    "bg": "k9_cliffs"
+                    "bg": "k9_cliffs",
+                    "rare": [
+                        {
+                            "id": "chilie",
+                            "chance": 0.03
+                        }
+                    ]
                 },
                 {
                     "name": "Fierce Dog",
@@ -2544,7 +2702,13 @@
                         "shivairy"
                     ],
                     "bg": "k9_cliffs",
-                    "say": "All I want is to be surrounded by screams of pain!"
+                    "say": "All I want is to be surrounded by screams of pain!",
+                    "rare": [
+                        {
+                            "id": "shivvie",
+                            "chance": 0.03
+                        }
+                    ]
                 },
                 {
                     "name": "Alpha Dog",
@@ -2592,7 +2756,13 @@
                         "ghoulflash"
                     ],
                     "bg": "k9_garden",
-                    "say": "You truly think you can win with those weaklings?"
+                    "say": "You truly think you can win with those weaklings?",
+                    "rare": [
+                        {
+                            "id": "chilairy",
+                            "chance": 0.03
+                        }
+                    ]
                 },
                 {
                     "name": "Sigma Dog",
@@ -3422,7 +3592,21 @@
                         "smish",
                         "smee"
                     ],
-                    "drop_mult": 0.5
+                    "drop_mult": 0.5,
+                    "rare": [
+                        {
+                            "id": "e_zakum",
+                            "chance": 0.03
+                        },
+                        {
+                            "id": "e_magnus",
+                            "chance": 0.03
+                        },
+                        {
+                            "id": "e_pink_bean",
+                            "chance": 0.03
+                        }
+                    ]
                 },
                 {
                     "name": "Magnus(Chaos)",
@@ -3447,7 +3631,21 @@
                         "e_magnus",
                         "e_pink_bean"
                     ],
-                    "drop_mult": 0.5
+                    "drop_mult": 0.5,
+                    "rare": [
+                        {
+                            "id": "e_zakum",
+                            "chance": 0.03
+                        },
+                        {
+                            "id": "e_magnus",
+                            "chance": 0.03
+                        },
+                        {
+                            "id": "e_pink_bean",
+                            "chance": 0.03
+                        }
+                    ]
                 },
                 {
                     "name": "Pink Bean(Chaos)",
